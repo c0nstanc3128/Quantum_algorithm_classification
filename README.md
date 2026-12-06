@@ -15,4 +15,7 @@ The goal of this tool is to have an easy-to-use comparing tool to visualize the 
 - Hardware platform (if referenced)
 - Hardware platform proof level
 
+To use the tool, you need to open the .html file, and import from the page the .json file containing data of all quantum algorithms.
+You may create or edit your own .json file to experiment with the tool.
+
 All sources may be found in the https://github.com/c0nstanc3128/Quantum_algorithm_classification/edit/main/Sources.md file.
