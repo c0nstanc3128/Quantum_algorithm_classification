@@ -29,35 +29,10 @@
         setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
     });
 
-    navigation.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-            setMenuOpen(false);
-        }
-    });
-
-    document.addEventListener("click", (event) => {
-        if (
-            !navigation.hidden &&
-            !navigation.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
-            setMenuOpen(false);
-        }
-    });
-
     addCardButton.addEventListener("click", () => {
         window.location.hash = "add";
     });
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            setMenuOpen(false);
-        }
-    });
-
-    window.addEventListener("hashchange", () => {
-        showPage();
-        setMenuOpen(false);
-    });
+    window.addEventListener("hashchange", showPage);
     showPage();
 })();
