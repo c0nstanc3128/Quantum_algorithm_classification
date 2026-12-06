@@ -4,15 +4,26 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Quantum Algorithm Classification</title>
         <link rel="stylesheet" href="style.css">
+        <script src="code.js" defer></script>
     </head>
 
     <body>
         <header>
-            <nav aria-label="Main navigation">
-                <a href="#main">Quantum Algorithm Classification</a>
+            <button
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="site-navigation"
+                aria-expanded="false"
+            >&#9776;</button>
+            <nav id="site-navigation" class="side-menu" aria-label="Main navigation" hidden>
+                <a href="#intro">Quantum Algorithm Classification</a>
                 <a href="#filters">Filters</a>
                 <a href="#results">Browse cards</a>
+                <a href="#graph">Graph</a>
+                <a href="#add">Add card</a>
                 <a href="#help">Help</a>
+                <a href="#references">References</a>
             </nav>
 
             <h1>Classification - Quantum edition</h1>
@@ -33,7 +44,7 @@
                 <label for="import-file">Import a JSON file</label>
                 <input id="import-file" name="import-file" type="file" accept=".json,application/json">
                 <button type="button">Export</button>
-                <button type="button">Add card</button>
+                <button id="add-card-button" type="button">Add card</button>
             </section>
         </header>
             
@@ -292,6 +303,10 @@
                 </form>
             </section>
 
+            <section id="graph" aria-labelledby="graph" hidden>
+                GRAPHHHH
+            </section>
+
             <section id="references" aria-labelledby="refs" hidden>
                 REFERENCES A AJOUTER
             </section>
@@ -333,5 +348,4 @@
         
     </body>
 
-    <link rel="" href="code.js">
 </html>
