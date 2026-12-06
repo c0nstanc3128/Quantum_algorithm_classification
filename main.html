@@ -1,0 +1,339 @@
+<html lang ="en">
+    <head>
+        <meta charset="uft-8">
+        <meta name="viewport" 
+            content=`width=device-width,
+                    initial-scale=1`>
+        <title>Quantum Algorithm Classification</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header>
+            <nav aria-label="Main navigation">
+                <a href="#main">Quantum Algorithm Classification</a>
+                <a href="#filters">Filters</a>
+                <a href="#results">Browse cards</a>
+                <a href="#help">Help</a>
+            </nav>
+
+            <h1>Classification - Quantum edition</h1>
+            <p>Explore and compare quantum algorithms by their properties and evidence.</p>
+
+            <form action="#" method="get" role="search">
+                <label for="q">Search this collection</label>
+                <input
+                    id="q"
+                    name="q"
+                    type="search"
+                    placeholder="Search names, descriptions, references…"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <section aria-label="Card collection actions">
+                <label for="import-file">Import a JSON file</label>
+                <input id="import-file" name="import-file" type="file" accept=".json,application/json">
+                <button type="button">Export</button>
+                <button type="button">Add card</button>
+            </section>
+        </header>
+            
+
+        <main id="main">
+            <section id="intro" aria-labelledby="intro-heading">
+                <h2 id="intro-heading">Explore the collection</h2>
+                <p>
+                    Use the filters to narrow the cards. You can combine classification,
+                    year, confidence, and evidence filters.
+                </p>
+            </section>
+            
+            <aside id="filters" aria-labelledby="filters-heading" hidden>
+                <h2 id="filters-heading">Filters</h2>
+                <p>Combine filters to narrow the results.</p>
+
+                <form action="#results" method="get">
+                    <fieldset>
+                        <legend>Classification</legend>
+
+                        <label for="match-mode">Match selected values</label>
+                        <select id="match-mode" name="match-mode">
+                            <option value="any">Any selected value</option>
+                            <option value="all">All selected values</option>
+                        </select>
+
+                        <label for="axis">Classification axis</label>
+                        <select id="axis" name="axis">
+                            <option value="">All axes</option>
+                            <option value="category">Category</option>
+                            <option value="technique">Technique</option>
+                            <option value="speedup-class">Speedup class</option>
+                            <option value="complexity-framework">Complexity framework</option>
+                            <option value="application-domain">Application domain</option>
+                            <option value="hardware-regime">Hardware regime</option>
+                            <option value="computational-model">Computational model</option>
+                            <option value="material-domain">Material & technology</option>
+                        </select>
+
+                        <label for="classification-value">Classification value</label>
+                        
+                        <input
+                        id="classification-value"
+                        name="classification-value"
+                        type="search"
+                        placeholder="Enter a category, technique, or other value"
+                        >
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Year</legend>
+
+                        <label for="year-from">From</label>
+                        <input id="year-from" name="year-from" type="number" inputmode="numeric">
+
+                        <label for="year-to">To</label>
+                        <input id="year-to" name="year-to" type="number" inputmode="numeric">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Confidence</legend>
+                        <label>
+                            <input type="checkbox" name="confidence" value="high">
+                            High
+                        </label>
+                        <label>
+                            <input type="checkbox" name="confidence" value="medium">
+                            Medium
+                        </label>
+                        <label>
+                            <input type="checkbox" name="confidence" value="low">
+                            Low
+                        </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Evidence and status</legend>
+
+                        <label for="speedup-proven">Speedup evidence</label>
+                        <select id="speedup-proven" name="speedup-proven">
+                            <option value="">Any</option>
+                            <option value="proven">Proven</option>
+                            <option value="not-proven">Not proven</option>
+                            <option value="conditional">Conditional or other</option>
+                        </select>
+
+                        <label for="material-domain">Materials & technology</label>
+                        <select id="material-domain" name="material-domain">
+                            <option value="">Any</option>
+                            <option value="supra">Supraconductor</option>
+                            <option value="trap-ion">Trapped Ions</option>
+                            <option value="neutral-atom">Neutral Atom</option>
+                            <option value="photo">Photonic</option>
+                            <option value="spins">Spins</option>
+                            <option value="topo">Topological</option>
+                        </select>
+
+                        <label for="related-links">Related links</label>
+                        <select id="related-links" name="related-links">
+                            <option value="">Any</option>
+                            <option value="has-links">Has related links</option>
+                            <option value="no-links">No related links</option>
+                        </select>
+
+                        <label for="references">References</label>
+                        <select id="references" name="references">
+                            <option value="">Any</option>
+                            <option value="has-references">Has references</option>
+                            <option value="no-references">No references</option>
+                        </select>
+
+                        <label for="status">Status contains</label>
+                        <input id="status" name="status" type="search" placeholder="Enter status text">
+                    </fieldset>
+
+                    <button type="submit">Apply filters</button>
+                    <button type="reset">Clear filters</button>
+                </form>
+
+                <section aria-labelledby="active-filters-heading">
+                    <h3 id="active-filters-heading">Active filters</h3>
+                    <p>No filters selected.</p>
+                </section>
+            </aside>
+
+            <section id="results" aria-labelledby="results-heading" hidden>
+                <h2 id="results-heading">Algorithm cards</h2>
+                <p aria-live="polite">Results will appear here.</p>
+
+                <section aria-label="Card display options">
+                    <label for="sort">Sort by</label>
+                    <select id="sort" name="sort">
+                        <option value="name">Name</option>
+                        <option value="category">Category</option>
+                        <option value="year">Year</option>
+                        <option value="confidence">Confidence</option>
+                    </select>
+
+                    <label for="view">Display</label>
+                    <select id="view" name="view">
+                        <option value="grid">Grid</option>
+                        <option value="table">Table</option>
+                    </select>
+                </section>
+
+                <p>No cards to display yet. Import a collection or add a card to get started.</p>
+            </section>
+            
+            <section id="help" aria-labelledby="help-heading" hidden>
+                <h2 id="help-heading">Help</h2>
+                <details>
+                    <summary>How do filters work?</summary>
+                    <p>
+                        Select classification values or use the fields above to narrow the
+                        collection. Filters can be combined.
+                    </p>
+                </details>
+                <details>
+                    <summary>What can I import?</summary>
+                    <p>Choose a JSON file containing quantum algorithm cards.</p>
+                </details>
+                <details>
+                    <summary>Adding cards? How does it work.</summary>
+                    <p>
+                        A new algorithm is discovered/developped? Create a card in the dedicated page.
+                        (Any created cards will be added to the `..\Data\pending.json` as to not pollute already verified cards)
+                    </p>
+                </details>
+                <details>
+                    <summary>Why the network graph?</summary>
+                    <p>
+                        We as students found that there existed no reliable way to evaluate similitude 
+                        (of multiple parameters and caracteristics) between quantum algorithms.
+                    </p>
+                </details>
+            </section>
+
+            <section id="add" aria-labelledby="add-heading" hidden>
+                <h2 id="add-heading">Add an algorithm card</h2>
+                <p>Enter the algorithm details and its classification evidence.</p>
+
+                <form action="#add" method="get">
+                    <fieldset>
+                        <legend>Algorithm details</legend>
+
+                        <label for="algorithm-name">Name</label>
+                        <input id="algorithm-name" name="name" type="text" required>
+
+                        <label for="algorithm-description">Description</label>
+                        <textarea id="algorithm-description" name="description" rows="4"></textarea>
+
+                        <label for="algorithm-year">Year</label>
+                        <input id="algorithm-year" name="year" type="number" inputmode="numeric">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Classification</legend>
+
+                        <label for="algorithm-category">Category</label>
+                        <input id="algorithm-category" name="category" type="text">
+
+                        <label for="algorithm-technique">Technique</label>
+                        <input id="algorithm-technique" name="technique" type="text">
+
+                        <label for="algorithm-speedup-class">Speedup class</label>
+                        <input id="algorithm-speedup-class" name="speedup-class" type="text">
+
+                        <label for="algorithm-complexity-framework">Complexity framework</label>
+                        <input id="algorithm-complexity-framework" name="complexity-framework" type="text">
+
+                        <label for="algorithm-application-domain">Application domain</label>
+                        <input id="algorithm-application-domain" name="application-domain" type="text">
+
+                        <label for="algorithm-hardware-regime">Hardware regime</label>
+                        <input id="algorithm-hardware-regime" name="hardware-regime" type="text">
+
+                        <label for="algorithm-computational-model">Computational model</label>
+                        <input id="algorithm-computational-model" name="computational-model" type="text">
+
+                        <label for="algorithm-material-domain">Materials &amp; technology</label>
+                        <input id="algorithm-material-domain" name="material-domain" type="text">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Evidence and references</legend>
+
+                        <label for="algorithm-confidence">Confidence</label>
+                        <select id="algorithm-confidence" name="confidence">
+                            <option value="">Select confidence</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+
+                        <label for="algorithm-speedup-evidence">Speedup evidence</label>
+                        <select id="algorithm-speedup-evidence" name="speedup-proven">
+                            <option value="">Select evidence status</option>
+                            <option value="proven">Proven</option>
+                            <option value="not-proven">Not proven</option>
+                            <option value="conditional">Conditional or other</option>
+                        </select>
+
+                        <label for="algorithm-status">Status</label>
+                        <input id="algorithm-status" name="status" type="text">
+
+                        <label for="algorithm-related-links">Related links</label>
+                        <textarea id="algorithm-related-links" name="related-links" rows="3"></textarea>
+
+                        <label for="algorithm-references">References</label>
+                        <textarea id="algorithm-references" name="references" rows="3"></textarea>
+                    </fieldset>
+
+                    <button type="submit">Save card</button>
+                    <a href="#main">Cancel</a>
+                </form>
+            </section>
+
+            <section id="references" aria-labelledby="refs" hidden>
+                REFERENCES A AJOUTER
+            </section>
+
+        </main>
+
+        <footer>
+            <div>
+                <a href="/" aria-label="Your site name — home">Your Site Name</a>
+                <p>A short description of your website.</p>
+            </div>
+
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <ul>
+                <li><a href="/about">About</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-label="Legal">
+                <h2>Legal</h2>
+                <ul>
+                <li><a href="/privacy">Privacy policy</a></li>
+                <li><a href="/terms">Terms of use</a></li>
+                </ul>
+            </nav>
+
+            <address>
+                <h2>Get in touch</h2>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+
+            <p>
+                <small>&copy; 2026 Your Site Name. All rights reserved.</small>
+            </p>
+        </footer>
+        
+    </body>
+
+    <link rel="" href="code.js">
+</html>
