@@ -4,6 +4,8 @@
         minShared: 2,
         colorAxis: "category",
         scope: "deck",
+        confidence: "",
+        hardwareEvidence: "",
         hide: false,
         positions: new Map(),
         view: { x: 0, y: 0, width: 1000, height: 640 },
@@ -337,22 +339,42 @@
     function renderSide(side, stats, options, metricNodes, metricEdges) {
         const selected = metricNodes.find((node) => node.key === graph.selected);
         const matches = graph.nodes.filter((node) => node.matches).length;
+        const details = selected ? [
+            ["Year", selected.card.year],
+            ["Confidence", selected.card.confidence],
+            ["Evidence basis", selected.card.evidence_basis],
+            ["Hardware regime", selected.card.hardware_regime],
+            ["Hardware evidence level", selected.card.hardware?.evidence_max]
+        ].filter(([, value]) => value != null && value !== "") : [];
         side.innerHTML = `${selected
-            ? `<h3>${esc(selected.card.name)}</h3><p>${esc(selected.deckName)} · ${selected.degree} connections</p>
+            ? `<h3>${esc(selected.card.name)}</h3>
+                <p>
+                    ${esc(selected.deckName)} · ${selected.degree} connections
+                </p>
+                ${details.length ? `<ul>
+                    ${details.map(([label, value]) => `
+                    <li><strong>${esc(label)}:</strong> ${esc(value)}</li>`).join("")}
+                </ul>` : ""}
                 <button type="button" data-open>Open card</button>
-                <button type="button" data-path-from>Path from</button><button type="button" data-path-to>Path to</button>`
+                <button type="button" data-path-from>Path from</button>
+                <button type="button" data-path-to>Path to</button>`
             : "<p>Click a node to select it; double-click a node to open its card.</p>"}
-            <h3>Graph metrics</h3><ul><li>${metricNodes.length} nodes · ${metricEdges.length} edges</li>
-            <li>${stats.components} components (largest ${stats.largest})</li><li>${stats.isolated} isolated nodes</li>
-            <li>${matches} cards pass the active filters</li>
-            <li>Density ${(stats.density * 100).toFixed(1)}% · average degree ${stats.averageDegree.toFixed(2)}</li>
-            <li>Largest-component diameter ${stats.diameter == null ? "skipped for large graph" : stats.diameter}</li></ul>
+            <h3>Graph metrics</h3>
+            <ul>
+                <li>${metricNodes.length} nodes · ${metricEdges.length} edges</li>
+                <li>${stats.components} components (largest ${stats.largest})</li>
+                <li>${stats.isolated} isolated nodes</li>
+                <li>${matches} cards pass the active filters</li>
+                <li>Density ${(stats.density * 100).toFixed(1)}% · average degree ${stats.averageDegree.toFixed(2)}</li>
+                <li>Largest-component diameter ${stats.diameter == null ? "skipped for large graph" : stats.diameter}</li>
+            </ul>
             <h3>Highest betweenness</h3>${stats.centralityAvailable
                 ? `<ol>${metricNodes.filter((node) => stats.betweenness.get(node.key) > 0)
                     .sort((a, b) => stats.betweenness.get(b.key) - stats.betweenness.get(a.key))
                     .slice(0, 5).map((node) => `<li>${esc(node.card.name)} (${stats.betweenness.get(node.key).toFixed(1)})</li>`).join("") || "<li>None</li>"}</ol>`
                 : "<p>Skipped for large graph.</p>"}
-            <h3>Shortest path</h3><p>${graphPathText()}</p>
+            <h3>Shortest path</h3>
+            <p>${graphPathText()}</p>
             ${(graph.from || graph.to) ? '<button type="button" data-clear-path>Clear path</button>' : ""}
             <h3>Legend · click to stage a filter</h3><div class="qc-graph-legend">${graph.values.map((value) => {
                 const tag = `${graph.colorAxis}::${value}`;
@@ -459,6 +481,24 @@
                 vx: 0, vy: 0, degree: 0
             };
         }));
+        const allCards = options.groups.flatMap((group) => group.cards);
+        const unspecified = "__unspecified__";
+        const filterOptions = (getValue, selected) => {
+            const values = [...new Set(allCards
+                .map(getValue)
+                .filter((value) => value != null && value !== "")
+                .map(String))].sort();
+            if (selected && selected !== unspecified && !values.includes(selected)) values.push(selected);
+            return `<option value="" ${selected === "" ? "selected" : ""}>Any</option>
+                ${values.map((value) => `<option value="${esc(value)}" ${selected === value ? "selected" : ""}>${esc(value)}</option>`).join("")}
+                <option value="${unspecified}" ${selected === unspecified ? "selected" : ""}>Not specified</option>`;
+        };
+        const matchesFilter = (value, selected) => !selected ||
+            (selected === unspecified ? value == null || value === "" : String(value) === selected);
+        const passesGraphFilters = (node) =>
+            matchesFilter(node.card.confidence, graph.confidence) &&
+            matchesFilter(node.card.hardware?.evidence_max, graph.hardwareEvidence);
+        const graphFiltersActive = Boolean(graph.confidence || graph.hardwareEvidence);
         graph.edges = makeEdges(graph.nodes);
         const nodesByKey = new Map(graph.nodes.map((node) => [node.key, node]));
         graph.edges.forEach((edge) => {
@@ -472,7 +512,9 @@
         });
         graph.adjacency = adjacency;
         graph.nodes.forEach((node) => { node.degree = adjacency.get(node.key).size; });
-        const drawnNodes = graph.nodes.filter((node) => !graph.hide || node.matches);
+        const drawnNodes = graph.nodes.filter((node) =>
+            passesGraphFilters(node) && (!graph.hide || node.matches)
+        );
         const visibleKeys = new Set(drawnNodes.map((node) => node.key));
         const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
         const visibleAdjacency = new Map(drawnNodes.map((node) => [node.key, new Set()]));
@@ -481,13 +523,13 @@
             visibleAdjacency.get(edge.to.key).add(edge.from.key);
         });
         drawnNodes.forEach((node) => {
-            node.degree = (graph.hide ? visibleAdjacency : adjacency).get(node.key).size;
+            node.degree = (graph.hide || graphFiltersActive ? visibleAdjacency : adjacency).get(node.key).size;
         });
         graph.layoutNodes = drawnNodes;
         graph.layoutEdges = drawnEdges;
-        graph.adjacency = graph.hide ? visibleAdjacency : adjacency;
-        const metricNodes = graph.hide ? drawnNodes : graph.nodes;
-        const metricEdges = graph.hide ? drawnEdges : graph.edges;
+        graph.adjacency = graph.hide || graphFiltersActive ? visibleAdjacency : adjacency;
+        const metricNodes = graph.hide || graphFiltersActive ? drawnNodes : graph.nodes;
+        const metricEdges = graph.hide || graphFiltersActive ? drawnEdges : graph.edges;
         const stats = statsFor(metricNodes, metricEdges);
         graph.values = [...new Set(graph.nodes.map((node) => node.card[graph.colorAxis]).filter(Boolean))].sort();
         target.innerHTML = `
@@ -496,12 +538,17 @@
                 <label>Minimum shared values <input data-min type="number" min="1" max="8" value="${graph.minShared}"></label>
                 <label>Colour by <select data-color>${options.axes.map(([key, label]) => `<option value="${key}">${label}</option>`).join("")}</select></label>
                 <label>Scope <select data-scope><option value="deck">This deck</option><option value="all">All decks</option></select></label>
-                <label><input data-hide type="checkbox" ${graph.hide ? "checked" : ""}> Hide non-matching</label>
+                <label>Confidence <select data-confidence>${filterOptions((card) => card.confidence, graph.confidence)}</select></label>
+                <label>Hardware evidence <select data-hardware-evidence>${filterOptions((card) => card.hardware?.evidence_max, graph.hardwareEvidence)}</select></label>
+                <label>
+                    <input data-hide type="checkbox" ${graph.hide ? "checked" : ""}> 
+                    Hide non-matching
+                </label>
                 <button type="button" data-fit>Fit view</button><button type="button" data-out aria-label="Zoom out">−</button>
                 <button type="button" data-in aria-label="Zoom in">+</button><button type="button" data-layout>Re-layout</button>
                 <button type="button" data-export>Export edges CSV</button>
             </div>
-            <p aria-live="polite">${graph.nodes.filter((node) => node.matches).length} of ${graph.nodes.length} cards pass active filters${graph.hide ? " (others hidden)" : " (others dimmed)"}</p>
+            <p aria-live="polite">${drawnNodes.length} of ${graph.nodes.length} cards shown; ${graph.nodes.filter((node) => node.matches).length} pass active card filters${graph.hide ? " (other card-filter mismatches hidden)" : " (other card-filter mismatches dimmed)"}</p>
             <div class="qc-graph-layout"><svg class="qc-graph-svg" viewBox="0 0 1000 640" role="img" aria-label="Graph of quantum algorithm cards"></svg><aside class="qc-graph-side"></aside></div>
         `;
         graph.svg = target.querySelector(".qc-graph-svg");
@@ -572,12 +619,18 @@
         source.value = graph.source;
         colorSelect.value = graph.colorAxis;
         scope.value = graph.scope;
+        const confidence = target.querySelector("[data-confidence]");
+        const hardwareEvidence = target.querySelector("[data-hardware-evidence]");
+        confidence.value = graph.confidence;
+        hardwareEvidence.value = graph.hardwareEvidence;
         source.onchange = (event) => { graph.source = event.target.value; render(target, options); };
         target.querySelector("[data-min]").onchange = (event) => {
             graph.minShared = Math.max(1, Number(event.target.value) || 1);
             render(target, options);
         };
         colorSelect.onchange = (event) => { graph.colorAxis = event.target.value; render(target, options); };
+        confidence.onchange = (event) => { graph.confidence = event.target.value; render(target, options); };
+        hardwareEvidence.onchange = (event) => { graph.hardwareEvidence = event.target.value; render(target, options); };
         scope.onchange = (event) => { graph.scope = event.target.value; graph.selected = null; render(target, options); };
         target.querySelector("[data-hide]").onchange = (event) => { graph.hide = event.target.checked; render(target, options); };
         target.querySelector("[data-fit]").onclick = fit;
