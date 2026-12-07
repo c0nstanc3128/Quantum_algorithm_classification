@@ -557,7 +557,7 @@
         graph.svg.innerHTML = `
             <g>${drawnEdges.map((edge) => {
                 const explanation = esc(edgeExplanation(edge));
-                return `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/><line data-edge="${esc(edge.key)}" data-edge-hit="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="transparent" stroke-width="58" pointer-events="all"/>`;
+                return `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/><line data-edge="${esc(edge.key)}" data-edge-hit="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="transparent" stroke-width="158" pointer-events="all"/>`;
             }).join("")}</g>
             <g>${drawnNodes.map((node) => `<g class="qc-graph-node" data-node="${esc(node.key)}" transform="translate(${node.x},${node.y})" opacity="${node.matches ? 1 : .16}">
                 <circle r="${6 + Math.min(10, node.degree * 1.2)}" fill="${color(node.card[graph.colorAxis], graph.values)}" stroke="currentColor" stroke-width="1.5"></circle>
