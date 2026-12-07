@@ -557,7 +557,7 @@
         graph.svg.innerHTML = `
             <g>${drawnEdges.map((edge) => {
                 const explanation = esc(edgeExplanation(edge));
-                                return `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/><line data-edge="${esc(edge.key)}" data-edge-hit="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="transparent" stroke-width="258" pointer-events="all"/>`;
+                return `<line data-edge="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/>`;
             }).join("")}</g>
             <g>${drawnNodes.map((node) => `<g class="qc-graph-node" data-node="${esc(node.key)}" transform="translate(${node.x},${node.y})" opacity="${node.matches ? 1 : .16}">
                 <circle r="${6 + Math.min(10, node.degree * 1.2)}" fill="${color(node.card[graph.colorAxis], graph.values)}" stroke="currentColor" stroke-width="1.5"></circle>
@@ -594,17 +594,14 @@
             edgeTooltip.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - edgeTooltip.offsetWidth - 8))}px`;
             edgeTooltip.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - edgeTooltip.offsetHeight - 8))}px`;
         };
-        graph.svg.querySelectorAll("[data-edge-hit]").forEach((element) => {
-            const edge = drawnEdges.find((item) => item.key === element.dataset.edgeHit);
+        graph.svg.querySelectorAll("[data-edge]").forEach((element) => {
+            const edge = drawnEdges.find((item) => item.key === element.dataset.edge);
             if (!edge) return;
             element.addEventListener("pointerdown", (event) => event.preventDefault());
             element.addEventListener("click", (event) => {
                 event.preventDefault();
                 event.stopPropagation();
             });
-            element.addEventListener("pointerenter", (event) => showEdgeTooltip(edge, event, element));
-            element.addEventListener("pointermove", (event) => showEdgeTooltip(edge, event, element));
-            element.addEventListener("pointerleave", hideEdgeTooltip);
             element.addEventListener("focus", () => showEdgeTooltip(edge, null, element));
             element.addEventListener("blur", hideEdgeTooltip);
         });
@@ -623,11 +620,44 @@
             });
         });
         graph.svg.addEventListener("pointermove", (event) => {
-            if (!graph.drag) return;
             const point = graph.svg.createSVGPoint();
             point.x = event.clientX;
             point.y = event.clientY;
             const local = point.matrixTransform(graph.svg.getScreenCTM().inverse());
+            if (!graph.drag) {
+                if (event.target.closest?.("[data-node]")) {
+                    hideEdgeTooltip();
+                    return;
+                }
+                const rect = graph.svg.getBoundingClientRect();
+                if (!rect.width || !rect.height) {
+                    hideEdgeTooltip();
+                    return;
+                }
+                const tolerance = 18 * Math.max(graph.view.width / rect.width, graph.view.height / rect.height);
+                let nearest = null;
+                let nearestDistance = Infinity;
+                drawnEdges.forEach((edge) => {
+                    const dx = edge.to.x - edge.from.x;
+                    const dy = edge.to.y - edge.from.y;
+                    const lengthSquared = dx * dx + dy * dy;
+                    const ratio = lengthSquared
+                        ? Math.max(0, Math.min(1, ((local.x - edge.from.x) * dx + (local.y - edge.from.y) * dy) / lengthSquared))
+                        : 0;
+                    const distance = Math.hypot(
+                        local.x - (edge.from.x + ratio * dx),
+                        local.y - (edge.from.y + ratio * dy)
+                    );
+                    if (distance < nearestDistance) {
+                        nearest = edge;
+                        nearestDistance = distance;
+                    }
+                });
+                if (nearest && nearestDistance <= tolerance) showEdgeTooltip(nearest, event, graph.svg);
+                else hideEdgeTooltip();
+                return;
+            }
+            hideEdgeTooltip();
             if (Math.hypot(event.clientX - graph.dragStart.x, event.clientY - graph.dragStart.y) > 2) {
                 graph.drag.fixed = true;
                 graph.drag.x = local.x;
@@ -635,6 +665,7 @@
                 updatePositions();
             }
         });
+        graph.svg.addEventListener("pointerleave", hideEdgeTooltip);
         graph.svg.addEventListener("pointerup", () => {
             if (!graph.drag) return;
             graph.drag.fixed = false;
