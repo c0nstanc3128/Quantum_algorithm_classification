@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quantum Algorithm Cards</title>
+    <style>
+      /*:root{
+        color-scheme:light;
+        --bg:#fafaf8;
+        --pn:#fff;
+        --tx:#1d1d1b;
+        --mu:#6b6a63;
+        --bd:#e2e0d8;
+        --ac:#3b5bdb;
+        --a2:#e7ecff;
+        --dg:#c92a2a
+      }
+      @media(prefers-color-scheme:light){
+        :root:not([data-theme="dark"]){
+          --bg:#161615;
+          --pn:#1f1f1d;
+          --tx:#ece9e2;
+          --mu:#9a988f;
+          --bd:#34332f;
+          --ac:#8fa6ff;
+          --a2:#262b45;
+          --dg:#ff8787
+        }
+      }
+      :root{
+        color-scheme:dark;
+        --bg:#161615;
+        --pn:#1f1f1d;
+        --tx:#ece9e2;
+        --mu:#9a988f;
+        --bd:#34332f;
+        --ac:#8fa6ff;
+        --a2:#262b45;
+        --dg:#ff8787
+      }*/
+
+      /* Default Light Theme Variables */
+      :root {
+        color-scheme: light;
+        --bg: #fafaf8;
+        --pn: #fff;
+        --tx: #1d1d1b;
+        --mu: #6b6a63;
+        --bd: #e2e0d8;
+        --ac: #3b5bdb;
+        --a2: #e7ecff;
+        --dg: #c92a2a;
+      }
+
+      /* Automatic System Dark Mode preference */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #161615;
+          --pn: #1f1f1d;
+          --tx: #ece9e2;
+          --mu: #9a988f;
+          --bd: #34332f;
+          --ac: #8fa6ff;
+          --a2: #262b45;
+          --dg: #ff8787;
+        }
+      }
+
+      /* Explicit Manual Override to Dark */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #161615;
+        --pn: #1f1f1d;
+        --tx: #ece9e2;
+        --mu: #9a988f;
+        --bd: #34332f;
+        --ac: #8fa6ff;
+        --a2: #262b45;
+        --dg: #ff8787;
+      }
+
+      /* Explicit Manual Override to Light */
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #fafaf8;
+        --pn: #fff;
+        --tx: #1d1d1b;
+        --mu: #6b6a63;
+        --bd: #e2e0d8;
+        --ac: #3b5bdb;
+        --a2: #e7ecff;
+        --dg: #c92a2a;
+      }
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+      header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--pn)}
+      h1{
+        font-size:16px;
+        margin:0 8px 0 0;
+        cursor: pointer; 
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      h1:hover{
+        opacity: 0.9;
+        transform: scale(1.05);
+      }
+      input,select,textarea,button{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:6px 10px}
+      button{cursor:pointer}button:hover:not(:disabled){border-color:var(--ac)}button:disabled{opacity:.4;cursor:default}
+      .pri{background:var(--ac);color:#fff;border-color:var(--ac)}.dng{color:var(--dg)}
+      .row2{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px dashed var(--bd)}
+      .row2 span{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+      .bar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.bar .sp{flex:1}
+      .card{max-width:860px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:20px 24px}
+      .card h2{margin:0 0 4px;font-size:22px}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;background:var(--a2);margin:0 6px 6px 0}
+      .f{margin-top:14px}.f b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+      .f ul{margin:2px 0;padding-left:20px}a{color:var(--ac)}a.rel{cursor:pointer}
+      label{display:block;margin-top:12px;font-size:12px;text-transform:uppercase;color:var(--mu)}
+      label input,label textarea,label select{width:100%;margin-top:3px;text-transform:none;font-size:15px}
+      textarea{min-height:60px;resize:vertical}.empty{max-width:520px;margin:12vh auto;text-align:center;color:var(--mu)}
+      .dz{outline:3px dashed var(--ac);outline-offset:-8px}
+      dialog{background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:20px 24px;width:min(520px,92vw)}
+      dialog::backdrop{background:rgba(0,0,0,.45)}dialog h3{margin:0 0 8px}dialog label{text-transform:none;font-size:14px;color:var(--tx)}
+      dialog label.r{display:flex;gap:8px;align-items:flex-start;margin-top:8px}dialog label.r input{width:auto;margin:4px 0 0}
+      dialog .hint{color:var(--mu);font-size:13px;margin:4px 0}dialog ul{margin:6px 0;padding-left:20px;font-size:14px}
+      .hint{color:var(--mu);font-size:13px}
+      main{flex:1;display:flex;min-height:0}
+      #fp{width:270px;flex:none;overflow:auto;border-right:1px solid var(--bd);background:var(--pn);padding:12px 14px}#fp[hidden]{display:none}
+      .frow{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.frow label{margin:0;font-size:11px}
+      .frow label input:not([type=checkbox]),.frow label select{width:100%;display:block;font-size:14px}.ck{display:flex;gap:10px;padding:6px 0;flex-wrap:wrap}
+      #center{flex:1;min-width:0;display:flex;flex-direction:column}
+      #tabs{display:flex;gap:2px;align-items:center;padding:0 14px;border-bottom:1px solid var(--bd);background:var(--pn);flex-wrap:wrap}
+      #tabs .tab{border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 16px;background:none}
+      #tabs .tab.on{border-bottom-color:var(--ac);color:var(--ac);font-weight:600}#tabs .sp{flex:1}#tabs .tb{margin:4px 0 4px 6px}
+      #pane{flex:1;min-height:0;overflow:auto;padding:16px 20px}
+      #split{width:6px;flex:none;cursor:col-resize;background:var(--bd)}#split:hover,#split.drag{background:var(--ac)}
+      #insp{width:var(--iw,420px);flex:none;overflow:auto;background:var(--pn);padding:12px 14px;min-width:240px}
+      #insp .card{max-width:none;border:0;padding:12px 0}
+
+    /*classes _ */
+      .seg{display:inline-flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+      .inl{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;text-transform:none;color:var(--mu)}.inl select{width:auto;margin:0}
+      .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+      .tile{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:150px}
+      .tile:hover{border-color:var(--ac)}.tile.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--a2)}
+      .tile h3{margin:0;font-size:16px}.tile p{
+        margin:0;
+        color:var(--mu);
+        font-size:13px;
+        display:-webkit-box;
+        line-clamp:3;
+        -webkit-box-orient:vertical;
+        overflow:hidden;
+        flex:1
+      }
+      .tile .meta{display:flex;gap:10px;font-size:12px;color:var(--mu)}
+      .tw{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:var(--pn)}
+      .tbl{border-collapse:collapse;width:100%;font-size:14px}.tbl th,.tbl td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+      .tbl td:first-child{white-space:normal;min-width:180px}
+      .tbl th{cursor:pointer;position:sticky;top:0;background:var(--pn);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+      .tbl tbody tr{cursor:pointer}.tbl tbody tr:hover{background:var(--a2)}.tbl tbody tr.on{background:var(--a2);box-shadow:inset 3px 0 var(--ac)}
+      .gwrap{display:flex;flex-direction:column;height:100%;min-height:460px}
+      #gsvg{flex:1;min-height:380px;width:100%;background:var(--pn);border:1px solid var(--bd);border-radius:10px;touch-action:none;cursor:grab}
+      @media(max-width:900px){main{flex-direction:column;overflow:auto}#fp{width:auto;max-height:45vh;border-right:0;border-bottom:1px solid var(--bd)}#center{flex:none;min-height:75vh}#split{display:none}#insp{width:auto;border-top:1px solid var(--bd)}}
+      .ck label{display:inline-flex;gap:4px;align-items:center;text-transform:none;font-size:14px;color:var(--tx)}.ck label input{display:inline;margin:0}
+      .gctl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}.gctl label{margin:0;font-size:11px}
+      .gctl label input,.gctl label select{width:auto;display:block;font-size:14px}.gctl label input[type=checkbox]{display:inline}
+      .gtags{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:6px;align-items:center}.gtags details{max-width:440px}.gtags summary{cursor:pointer;font-size:13px;color:var(--mu);padding:2px 0}
+      .chip{padding:1px 9px;margin:2px 3px 2px 0;border-radius:99px;font-size:13px}.chip small{color:var(--mu)}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.chip.on small{color:#fff}
+      .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+      .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+      .pm{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}.pm td{border-top:1px solid var(--bd);padding:5px 6px;vertical-align:top}.pm td:first-child,.pm td:nth-child(2){white-space:nowrap;width:1%}
+      .pm .e+.e{margin-top:4px}.sub{margin-top:6px}.sub>.hint{margin-right:4px}
+      .gleg{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+      .tile .cls{display:flex;flex-wrap:wrap}
+    </style>
+  </head>
+
+
+  <body>
+    <header>
+      <h1 id="theme" title="Tap to change theme">Quantum cards</h1>
+      <input id="q" type="search" placeholder="Search all fields in this deck…" style="flex:1;min-width:140px">
+      <select id="ax" title="Filter axis"></select><select id="cat" title="Filter value"></select>
+      <button id="imp">Import JSON…</button><button id="exp">Export…</button><button id="add" class="pri">+ Add card</button>
+      <input id="file" type="file" accept=".json,application/json" multiple hidden>
+      <div class="row2"><span>Deck</span><select id="deck" title="Current deck" style="min-width:200px"></select>
+      <button id="dnew">+ New deck</button><button id="dren">Rename</button><button id="ddel" class="dng">Delete deck</button></div>
+    </header>
+    <main><aside id="fp">
+    <div class="frow">
+      <label>Match tags
+        <select id="fmode">
+          <option value="any">any selected tag</option>
+          <option value="all">all selected tags</option>
+        </select>
+      </label>
+      <label>Year from
+        <input id="fy0" type="number" style="width:90px"></label><label>Year to<input id="fy1" type="number" style="width:90px"></label>
+      <label>Confidence
+        <span class="ck"><label><input type="checkbox" data-c="high">high</label><label><input type="checkbox" data-c="medium">medium</label><label><input type="checkbox" data-c="low">low</label></span></label>
+      <label>Speedup proven
+        <select id="fpr"><option value="">any</option><option value="true">proven</option><option value="false">not proven</option><option value="other">conditional / other</option></select></label>
+      <label>Related links
+        <select id="frl"><option value="">any</option><option value="yes">has links</option><option value="no">none (orphans)</option></select></label>
+      <label>References
+        <select id="frf"><option value="">any</option><option value="yes">has references</option><option value="no">none</option></select></label>
+      <label>Status contains
+        <input id="fst" type="text" style="width:130px"></label>
+      <button id="fclr">Clear all filters</button></div>
+    <div id="fsum" class="hint"></div><div id="fchips" class="gtags"></div></aside><div id="center"><nav id="tabs"><button class="tab" data-tab="browse">Browse</button><button class="tab" data-tab="graph">Graph</button><button class="tab" data-tab="edit">Edit</button><span class="sp"></span><button id="fbtn" class="tb">Filters</button><button id="ibtn" class="tb">Inspector</button></nav><section id="pane"></section></div><div id="split" title="Drag to resize"></div><aside id="insp"></aside></main>
+    <datalist id="cats"></datalist>
+    <dialog id="dlg"></dialog>
+
+
+    <script>
+    
+      const state = window.state || { cfg: { theme: 'auto' } };
+      const modes = ['light', 'dark', 'auto'];
+
+      function applytheme() {
+        const t = state.cfg.theme, r = document.documentElement;
+        if (t === 'auto') {
+          r.removeAttribute('data-theme');
+        } else {
+          r.setAttribute('data-theme', t);
+        }
+      }
+
+      function toggleTheme() {
+        const r = document.documentElement;
+        // Read directly from DOM attribute to prevent out-of-sync states during rapid clicks
+        let current = r.getAttribute('data-theme') || 'auto';
+        
+        state.cfg.theme = modes[(modes.indexOf(current) + 1) % modes.length];
+        applytheme();
+      }
+
+
+      // Attach click event handler directly to the h1 element
+      document.getElementById('theme').addEventListener('click', toggleTheme);
+      //document.getElementById('theme').addEventListener('mousedown', toggleTheme);
+
+      // Initial application
+      applytheme();
+
+      const KEY='quantum-cards-v3',OLD='quantum-cards-v2',$=s=>document.querySelector(s);
+      const uid=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      const mkDeck=(name,o={})=>({id:uid(),name,metadata:o.metadata||{},categories:o.categories||{},algorithms:o.algorithms||[]});
+      let S={decks:[mkDeck('My deck')],active:0},cur=0,editing=false,warned=false;
+      let G={on:false,dirty:true,tags:new Set(),mode:'any',hide:false,src:'rel',min:2,color:'hardware_regime',group:'category',ring:'hardware.evidence_max',labels:'auto',gc:new Map(),cg:[],scope:'deck',focus:null,from:null,to:null,P:{},alpha:0,raf:0,nodes:[],edges:[],lines:[],gs:[],pn:new Set(),pe:new Set(),path:null,view:{x:0,y:0,w:1000,h:640},open:{category:true,hardware_regime:true}};
+      const D=()=>S.decks[S.active],A=()=>D().algorithms,C=()=>A()[cur];
+      /* classification axes: a key may be a dotted path into the card (merged v5 + regime classification JSON) */
+      const PLAT=['superconducting','trapped_ion','neutral_atom','photonic','silicon_spin','topological'];
+      const PLAT_EN={superconducting:'Superconducting',trapped_ion:'Trapped ions',neutral_atom:'Neutral atoms',photonic:'Photonic',silicon_spin:'Silicon spin',topological:'Topological'};
+      const AX0=[['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['complexity_framework','Complexity framework'],['application_domain','Application domain'],['hardware_regime','Hardware regime'],['computational_model','Computational model']];
+      const AX=[...AX0,['regime_classification.regime_status','Regime status'],['regime_classification.regime_confidence','Regime confidence'],['regime_classification.regime_basis','Regime basis'],['regime_classification.structure_clue.code','Structure clue'],['regime_classification.changed_from_v4','Regime changed vs v4'],
+        ['hardware.evidence_max','Best hardware evidence'],...PLAT.map(p=>['hardware.platforms.'+p+'.evidence','HW · '+PLAT_EN[p]])];
+      const axLabel=k=>(AX.find(a=>a[0]===k)||[k,k])[1];
+      /* fixed, meaningful colours and orders for ordinal axes; other axes get an evenly spread hue */
+      const PAL={
+        regime:{NISQ:'#2f9e44',EFTQC:'#f59f00',FTQC:'#e03131','Hors portes':'#7950f2','Sans objet':'#adb5bd','NISQ / hybrid':'#66a80f','Early FT':'#f59f00',Analog:'#7950f2'},
+        evidence:{demonstrated:'#2f9e44',toy_demo:'#1c7ed6',resource_estimate:'#f59f00',none_found:'#adb5bd'},
+        conf:{'élevée':'#2f9e44',moyenne:'#f59f00',faible:'#e03131',high:'#2f9e44',medium:'#f59f00',low:'#e03131'},
+        status:{clair:'#2f9e44','frontière':'#f59f00',plage:'#1c7ed6',provisoire:'#e8590c','hors échelle':'#adb5bd'},
+        bool:{'true':'#e8590c','false':'#adb5bd'}};
+      const ORD={regime:['NISQ','NISQ / hybrid','EFTQC','Early FT','FTQC','Analog','Hors portes','Sans objet'],evidence:['demonstrated','toy_demo','resource_estimate','none_found'],conf:['élevée','high','moyenne','medium','faible','low'],status:['clair','frontière','plage','provisoire','hors échelle'],bool:['true','false']};
+      const palOf=k=>/hardware_regime$/.test(k)?'regime':/evidence(_max)?$/.test(k)?'evidence':/confidence$/.test(k)?'conf':/regime_status$/.test(k)?'status':/changed_from_v4$/.test(k)?'bool':null;
+      const NONE='(none)';
+      const av=(a,k)=>{const v=get(a,k);return v==null||v===''?undefined:String(v)};
+      function sortVals(k,vals){const o=ORD[palOf(k)]||[];return[...vals].sort((a,b)=>{const i=o.indexOf(a),j=o.indexOf(b);return(i<0?99:i)-(j<0?99:j)||String(a).localeCompare(String(b),undefined,{numeric:true})})}
+      function colorFor(k,v,vals){if(v==null||v===NONE)return'#999';const p=PAL[palOf(k)];if(p&&p[v])return p[v];
+        const i=vals?vals.indexOf(v):-1;return i<0?'#999':`hsl(${Math.round((210+i*360/vals.length)%360)} 65% 55%)`}
+      const tag=(t,col)=>`<span class="pill"><span class="dot" style="background:${col}"></span>${esc(t)}</span>`;
+      const F=[['id','ID','text'],['name','Name','text'],['aliases','Aliases (one per line)','list'],['category','Category','cat'],['subcategory','Subcategory','text'],['technique','Axis · Technique','text'],['speedup_class','Axis · Speedup class','text'],['complexity_framework','Axis · Complexity framework','text'],['application_domain','Axis · Application domain','text'],['hardware_regime','Axis · Hardware regime','text'],['computational_model','Axis · Computational model','text'],['year','Year','num'],['authors','Authors (one per line)','list'],['problem','Problem','area'],['mechanism','Mechanism','area'],['primitives','Primitives (one per line)','list'],['input_model','Input model','text'],['quantum_complexity','Quantum complexity','text'],['classical_baseline','Classical baseline','text'],['speedup.type','Speedup type','text'],['speedup.proven','Speedup proven (true / false / conditional…)','text'],['speedup.note','Speedup note','area'],['hardware_era','Hardware era','text'],['status','Status','text'],['caveats','Caveats (one per line)','list'],['open_questions','Open questions (one per line)','list'],['applications','Applications (one per line)','list'],['related','Related card IDs (one per line)','list'],['references','References (one per line: title | locator)','refs'],['evidence_basis','Evidence basis','text'],['confidence','Confidence','sel'],
+        ['regime_classification.regime_status','Regime · status (clair / frontière / plage / provisoire / hors échelle)','text'],['regime_classification.regime_basis','Regime · basis','text'],['regime_classification.regime_confidence','Regime · confidence (élevée / moyenne / faible)','text'],['regime_classification.justification','Regime · justification','area'],['hardware.evidence_max','Hardware · best evidence (demonstrated / toy_demo / resource_estimate / none_found)','text']];
+      const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+      const put=(o,p,v)=>{const k=p.split('.'),l=k.pop();let t=o;k.forEach(x=>t=t[x]??={});t[l]=v};
+      const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const clone=x=>JSON.parse(JSON.stringify(x));
+      function persist(){G.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;alert('Browser storage is full or unavailable — your changes are NOT being saved. Use Export to back up your decks.')}}}
+      function vis(){return A().map((a,i)=>i).filter(i=>fpass(A()[i]))}
+      function cats(){return[...new Set([...Object.keys(D().categories||{}),...A().map(a=>a.category).filter(Boolean)])].sort()}
+      function go(i){if(editing&&!confirm('Discard unsaved edits?'))return;editing=false;cur=Math.max(0,Math.min(i,A().length-1));if(G.on&&A()[cur])G.focus=gk(S.active,A()[cur].id);render()}
+      function step(d){const v=sortedVis(vis());if(!v.length)return;const p=v.indexOf(cur);go(v[(p<0?(d>0?0:v.length-1):(p+d+v.length)%v.length)])}
+      const UI={iw:420,off:false};try{Object.assign(UI,JSON.parse(localStorage.getItem('qc-ui')||'{}'))}catch(e){}
+      const saveUI=()=>{try{localStorage.setItem('qc-ui',JSON.stringify(UI))}catch(e){}};
+      const BR={view:'grid',sort:'name',dir:1,limit:300};
+      const SORTS=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Hardware regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['status','Status'],['links','Links']];
+      const CONF={high:3,medium:2,low:1};
+      const ordIdx=(k,v)=>{const i=(ORD[palOf(k)]||[]).indexOf(v);return i<0?99:i};
+      const sortVal=(a,k)=>k==='links'?(a.related||[]).length:k==='confidence'?(CONF[a.confidence]||0):k==='proven'?String(a.speedup?.proven):k==='evidence'?ordIdx('hardware.evidence_max',get(a,'hardware.evidence_max')):k==='hardware_regime'?ordIdx(k,a[k]):a[k];
+      function sortedVis(v){const k=BR.sort,d=BR.dir;return[...v].sort((x,y)=>{let a=sortVal(A()[x],k),b=sortVal(A()[y],k);
+        if(typeof a==='number'||typeof b==='number'||k==='year'){a=a??-1e9;b=b??-1e9;return(a-b)*d}
+        return String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'})*d})}
+      function browseHtml(v){
+        const sv=sortedVis(v),shown=sv.slice(0,BR.limit),pv=p=>p===true?'proven':p===false?'unproven':esc(p);
+        const tb=`<div class="bar"><span class="seg"><button data-bv="grid" class="${BR.view==='grid'?'pri':''}">▦ Grid</button><button data-bv="table" class="${BR.view==='table'?'pri':''}">☰ Table</button></span><label class="inl">Sort <select id="bsort">${SORTS.map(([k,l])=>`<option value="${k}" ${k===BR.sort?'selected':''}>${l}</option>`).join('')}</select></label><button id="bdir" title="Toggle direction">${BR.dir>0?'↑ ascending':'↓ descending'}</button><span class="sp"></span><span class="hint">${v.length} of ${A().length} cards</span></div>`;
+        if(!v.length)return tb+'<p class="hint">No cards match the current filters.</p>';
+        let body;
+        if(BR.view==='grid')body=`<div class="tiles">${shown.map(i=>{const a=A()[i];return`<div class="tile ${i===cur?'on':''}" data-i="${i}"><h3>${esc(a.name||'(untitled)')}</h3><div class="cls"><span class="pill">${esc(a.category)}</span>${a.year?`<span class="pill">${esc(a.year)}</span>`:''}${a.hardware_regime?tag(a.hardware_regime,colorFor('hardware_regime',a.hardware_regime)):''}${a.hardware?.evidence_max?tag(a.hardware.evidence_max,colorFor('hardware.evidence_max',a.hardware.evidence_max)):''}</div><p>${esc(a.problem)}</p><div class="meta"><span>${esc(a.confidence)}</span><span>${pv(a.speedup?.proven)}</span><span>${(a.related||[]).length} links</span></div></div>`}).join('')}</div>`;
+        else{const cols=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['proven','Proven'],['status','Status'],['links','Links']];
+          const dt=(k,v)=>v?`<span class="dot" style="background:${colorFor(k,v)}"></span>${esc(v)}`:'';
+          body=`<div class="tw"><table class="tbl"><thead><tr>${cols.map(([k,l])=>`<th data-s="${k}">${l}${BR.sort===k?(BR.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${shown.map(i=>{const a=A()[i];return`<tr data-i="${i}" class="${i===cur?'on':''}"><td>${esc(a.name)}</td><td>${esc(a.category)}</td><td>${esc(a.technique)}</td><td>${esc(a.speedup_class)}</td><td>${dt('hardware_regime',a.hardware_regime)}</td><td>${dt('hardware.evidence_max',a.hardware?.evidence_max)}</td><td>${esc(a.year??'')}</td><td>${esc(a.confidence)}</td><td>${esc(a.speedup?.proven)}</td><td>${esc(a.status)}</td><td>${(a.related||[]).length}</td></tr>`}).join('')}</tbody></table></div>`}
+        return tb+body+(sv.length>shown.length?`<p><button id="bmore">Show more (${shown.length} of ${sv.length} shown)</button></p>`:'')}
+      function renderInsp(){if(editing)return;const insp=$('#insp');
+        if(G.on){if(!$('#gside'))insp.innerHTML='<div id="gside"></div>';return}
+        if(!A().length){insp.innerHTML='';return}
+        const v=vis(),a=C(),pos=v.indexOf(cur)+1;
+        insp.innerHTML=`<div class="bar"><button onclick="step(-1)">←</button><button onclick="step(1)">→</button><span class="hint">${pos?pos+' / '+v.length:'not in filter'}</span><span class="sp"></span><button onclick="editing=true;render()">Edit</button><button onclick="dupCard()">Duplicate</button><button onclick="sendDlg()">Copy / move…</button><button class="dng" onclick="del()">Delete</button></div>`+view(a)}
+      function selectCard(i){cur=i;document.querySelectorAll('#pane [data-i]').forEach(el=>el.classList.toggle('on',+el.dataset.i===cur));renderInsp()}
+      function render(){
+        if(editing&&!A().length)editing=false;
+        if(editing)G.on=false;
+        const tab=editing?'edit':G.on?'graph':'browse';
+        const axs=$('#ax'),oa=axs.value||'category';
+        axs.innerHTML=AX.map(([k,l])=>`<option value="${k}" ${k===oa?'selected':''}>${l}</option>`).join('');
+        const sel=$('#cat'),old=sel.value,vals=sortVals(oa,new Set(A().map(a=>av(a,oa)).filter(Boolean)));
+        sel.innerHTML='<option value="">All values</option>'+vals.map(c=>`<option ${c===old?'selected':''}>${esc(c)}</option>`).join('');
+        $('#deck').innerHTML=S.decks.map((d,i)=>`<option value="${i}" ${i===S.active?'selected':''}>${esc(d.name)} (${d.algorithms.length})</option>`).join('');
+        $('#cats').innerHTML=cats().map(c=>`<option value="${esc(c)}">`).join('');
+        document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+        fRefresh();
+        const insp=$('#insp'),pane=$('#pane'),showI=tab!=='edit'&&!UI.off&&!(tab==='browse'&&!A().length);
+        insp.hidden=!showI;$('#split').hidden=!showI;$('#ibtn').hidden=tab==='edit';$('#ibtn').className=showI?'tb pri':'tb';
+        if(tab==='graph'){if(!$('#gside'))insp.innerHTML='<div id="gside"></div>';gShow();return}
+        if(!A().length){pane.innerHTML=`<div class="empty"><h2>“${esc(D().name)}” is empty</h2><p>Import one or more JSON files (button above, or drop files anywhere on this page), or add a card. Edits autosave in this browser; use Export to save files.</p></div>`;insp.innerHTML='';return}
+        if(tab==='edit'){pane.innerHTML=`<div class="bar"><strong>Editing: ${esc(C().name)}</strong><span class="sp"></span><button class="pri" onclick="saveEdit()">Save</button><button onclick="go(cur)">Cancel</button></div>`+form(C());return}
+        pane.innerHTML=browseHtml(vis());renderInsp();
+        pane.querySelector('.on')?.scrollIntoView?.({block:'nearest'});
+      }
+      function view(a){
+        const li=x=>x?.length?`<ul>${x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+        const sec=(t,h)=>h?`<div class="f"><b>${t}</b>${h}</div>`:'';
+        const ids=new Set(A().map(x=>x.id));
+        const rel=(a.related||[]).map(r=>ids.has(r)?`<a class="rel" onclick="goId('${esc(r)}')">${esc(A().find(x=>x.id===r).name)}</a>`:esc(r)).join(', ');
+        const refs=(a.references||[]).map(r=>`<li>${esc(r.title)} — ${/^https?:/.test(r.locator)?`<a href="${esc(r.locator)}" target="_blank" rel="noopener">${esc(r.locator)}</a>`:esc(r.locator)}</li>`).join('');
+        const s=a.speedup||{};
+        return `<div class="card"><h2>${esc(a.name)}</h2><span class="pill">${esc(a.category)}</span><span class="pill">${esc(a.subcategory)}</span><span class="pill">${esc(a.year)}</span><span class="pill">status: ${esc(a.status)}</span><span class="pill">confidence: ${esc(a.confidence)}</span><span class="pill">id: ${esc(a.id)}</span>`+
+        sec('Classification (6 axes)',`<ul><li>Technique: ${esc(a.technique)}</li><li>Speedup class: ${esc(a.speedup_class)}</li><li>Complexity framework: ${esc(a.complexity_framework)}</li><li>Application domain: ${esc(a.application_domain)}</li><li>Hardware regime: ${esc(a.hardware_regime)}</li><li>Computational model: ${esc(a.computational_model)}</li></ul>`)+
+        sec('Hardware regime classification',rcHtml(a))+sec('Hardware platforms',hwHtml(a))+sec('Aliases',li(a.aliases))+sec('Authors',li(a.authors))+sec('Problem',esc(a.problem))+sec('Mechanism',esc(a.mechanism))+sec('Primitives',li(a.primitives))+sec('Input model',esc(a.input_model))+
+        sec('Quantum complexity',esc(a.quantum_complexity))+sec('Classical baseline',esc(a.classical_baseline))+
+        sec('Speedup',`${esc(s.type)} · proven: <b style="display:inline;text-transform:none">${esc(s.proven)}</b><br>${esc(s.note)}`)+sec('Hardware era',esc(a.hardware_era))+
+        sec('Caveats',li(a.caveats))+sec('Open questions',li(a.open_questions))+sec('Applications',li(a.applications))+sec('Related',rel)+sec('References',refs&&`<ul>${refs}</ul>`)+sec('Evidence basis',esc(a.evidence_basis))+`</div>`;
+      }
+      /* ---------- merged-JSON blocks: regime_classification and hardware ---------- */
+      function locLink(s){return String(s??'').split(/\s*;\s*/).filter(Boolean).map(x=>{let u=null;
+        if(/^https?:/.test(x))u=x;else if(/^doi:/i.test(x))u='https://doi.org/'+x.slice(4).trim();else if(/^arXiv:/i.test(x))u='https://arxiv.org/abs/'+x.slice(6).trim();else if(/^10\.\d+\//.test(x))u='https://doi.org/'+x;
+        return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x)}</a>`:esc(x)}).join('; ')}
+      const fmtN=v=>v==null||v===''?'':typeof v==='number'?(Math.abs(v)>=1e7?v.toExponential(2).replace('e+',' × 10^'):v.toLocaleString('en')):esc(v);
+      const sub=(t,h)=>h?`<div class="sub"><span class="hint">${t}:</span>${h}</div>`:'';
+      function rcHtml(a){const r=a.regime_classification;if(!r)return'';const sc=r.structure_clue,o=r.ops_scale;
+        const cost=o?`${fmtN(o.value)} ${esc(o.unit)}${o.scope?' — '+esc(o.scope):''}${o.compared_unit&&(o.compared_value!==o.value||o.compared_unit!==o.unit)?`<br><span class="hint">compared with the threshold as</span> ${fmtN(o.compared_value)} ${esc(o.compared_unit)}`:''}`:'';
+        const src=(r.sources||[]).map(s=>{const au=s.authors||[];return`<li>${esc(s.title)} <span class="hint">(${esc(au.slice(0,3).join(', '))}${au.length>3?' et al.':''}${s.year?', '+esc(s.year):''} · ${esc(s.role)})</span> — ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.id||s.url)}</a>`:locLink(s.id)}</li>`}).join('');
+        return`<div>${tag(r.hardware_regime,colorFor('hardware_regime',r.hardware_regime))}${tag('status: '+r.regime_status,colorFor('regime_classification.regime_status',r.regime_status))}${tag('confidence: '+r.regime_confidence,colorFor('regime_classification.regime_confidence',r.regime_confidence))}<span class="pill">basis: ${esc(r.regime_basis)}</span>${r.regime_range?.length?`<span class="pill">range: ${esc(r.regime_range.join(' – '))}</span>`:''}${sc?`<span class="pill">${esc(sc.code)} · ${esc(sc.label)}</span>`:''}</div>`+
+          `<div class="hint">${r.changed_from_v4?'<b style="display:inline;color:var(--dg)">Changed</b> from':'Previous (v4/v5) label:'} ${esc(r.previous_hardware_regime)}</div>`+
+          sub('Reference instance',esc(r.reference_instance))+sub('Published cost',cost)+sub('Logical qubits',fmtN(r.logical_qubits))+sub('Evidence',esc(r.evidence))+sub('Justification',esc(r.justification))+sub('Limits',esc(r.limits))+
+          (src?`<div class="sub"><span class="hint">Sources:</span><ul>${src}</ul></div>`:'')+sub('Proof file',r.proof_file?`<a href="${esc(r.proof_file)}" target="_blank" rel="noopener">${esc(r.proof_file)}</a>`:'')+sub('Classified on',esc(r.classified_on))}
+      function hwHtml(a){const h=a.hardware;if(!h?.platforms)return'';const lbl=D().metadata?.platform_labels_fr||{},ec=v=>colorFor('hardware.evidence_max',v);
+        const ent=e=>`<div class="e">${esc(e.scale)}${e.year?` <span class="hint">(${esc(e.year)})</span>`:''}${e.implementation?` <span class="hint">· ${esc(e.implementation)}</span>`:''} — ${locLink(e.reference)}${e.verification==='unverified'||e.platform_unverified?' <span class="hint" style="color:var(--dg)">(unverified)</span>':''}${e.platform_inferred?' <span class="hint">(platform inferred)</span>':''}${e.note?`<div class="hint">${esc(e.note)}</div>`:''}</div>`;
+        const row=(name,ev,es)=>`<tr><td>${esc(name)}</td><td>${tag(ev,ec(ev))}</td><td>${es.map(ent).join('')}</td></tr>`;
+        return`<div>Best evidence: ${tag(h.evidence_max,ec(h.evidence_max))}</div><table class="pm">${PLAT.map(p=>h.platforms[p]?row(lbl[p]||PLAT_EN[p],h.platforms[p].evidence,h.platforms[p].entries||[]):'').join('')}${(h.other_platforms||[]).map(o=>row(o.platform,o.evidence,[o])).join('')}</table>${h.note?`<div class="hint">${esc(h.note)}</div>`:''}`}
+      function val(a,[k,l,t]){let v=get(a,k);
+        if(t==='list')v=(v||[]).join('\n');else if(t==='refs')v=(v||[]).map(r=>r.title+' | '+r.locator).join('\n');else v=v??'';
+        const n=`name="${k}"`;
+        if(t==='area'||t==='list'||t==='refs')return`<label>${l}<textarea ${n} rows="${t==='area'?3:4}">${esc(v)}</textarea></label>`;
+        if(t==='sel')return`<label>${l}<select ${n}>${['high','medium','low'].map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+        return`<label>${l}<input ${n} ${t==='cat'?'list="cats"':''} ${t==='num'?'type="number"':''} value="${esc(v)}"></label>`;
+      }
+      function form(a){return`<div class="card" id="form">${F.map(f=>val(a,f)).join('')}</div>`}
+      function saveEdit(){
+        const a=clone(C()),oldId=a.id;
+        for(const [k,,t] of F){const el=document.querySelector(`#form [name="${k}"]`);let v=el.value;
+          if(t==='list')v=v.split('\n').map(s=>s.trim()).filter(Boolean);
+          else if(t==='refs')v=v.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf(' | ');return i<0?{title:s,locator:''}:{title:s.slice(0,i),locator:s.slice(i+3)}});
+          else if(t==='num')v=v===''?null:Number(v);
+          else if(k==='speedup.proven')v=v.trim()==='true'?true:v.trim()==='false'?false:v;
+          if(/^(regime_classification|hardware)\./.test(k)&&v===''&&get(a,k)==null)continue;
+          put(a,k,v)}
+        if(a.regime_classification)a.regime_classification.hardware_regime=a.hardware_regime;
+        if(!a.id.trim())return alert('ID is required.');
+        if(A().some((x,i)=>i!==cur&&x.id===a.id))return alert('Another card in this deck already uses that ID.');
+        if(a.id!==oldId)A().forEach(x=>x.related=(x.related||[]).map(r=>r===oldId?a.id:r));
+        if(a.category&&!(a.category in D().categories))D().categories[a.category]='';
+        A()[cur]=a;editing=false;persist();render();
+      }
+      function goId(id){const i=A().findIndex(x=>x.id===id);if(i>=0)go(i)}
+      function del(){if(!confirm(`Delete "${C().name}"? This cannot be undone (except by re-importing).`))return;
+        const id=C().id;A().splice(cur,1);A().forEach(x=>x.related=(x.related||[]).filter(r=>r!==id));
+        cur=Math.max(0,Math.min(cur,A().length-1));persist();render()}
+      function uniqueId(base,deck){let id=base,n=2;while(deck.algorithms.some(x=>x.id===id))id=base+'-'+n++;return id}
+      function dupCard(){if(editing)return;const a=clone(C());a.id=uniqueId(a.id+'-copy',D());a.name+=' (copy)';A().splice(cur+1,0,a);cur++;persist();render()}
+
+      /* ---------- generic dialog ---------- */
+      function dlg(title,body,okLabel,onOk){
+        $('#dlg').innerHTML=`<h3>${title}</h3>${body}<div class="bar" style="margin:16px 0 0;justify-content:flex-end"><button id="dc">Cancel</button><button id="dk" class="pri">${okLabel}</button></div>`;
+        $('#dc').onclick=()=>$('#dlg').close();$('#dk').onclick=()=>{if(onOk()!==false)$('#dlg').close()};$('#dlg').showModal()}
+
+      /* ---------- decks ---------- */
+      function switchDeck(i){if(editing&&!confirm('Discard unsaved edits?')){render();return}
+        editing=false;S.active=i;cur=0;$('#q').value='';$('#cat').value='';persist();render()}
+      $('#deck').onchange=e=>switchDeck(+e.target.value);
+      $('#dnew').onclick=()=>{const n=prompt('Name of the new deck:');if(!n||!n.trim())return;S.decks.push(mkDeck(n.trim()));switchDeck(S.decks.length-1)};
+      $('#dren').onclick=()=>{const n=prompt('Rename deck:',D().name);if(!n||!n.trim())return;D().name=n.trim();persist();render()};
+      $('#ddel').onclick=()=>{if(!confirm(`Delete deck "${D().name}" and its ${A().length} card(s)? This cannot be undone.`))return;
+        S.decks.splice(S.active,1);if(!S.decks.length)S.decks.push(mkDeck('My deck'));S.active=Math.min(S.active,S.decks.length-1);cur=0;editing=false;persist();render()};
+      function sendDlg(){
+        const others=S.decks.map((d,i)=>[d,i]).filter(([,i])=>i!==S.active);
+        dlg('Copy or move card',`<p class="hint">“${esc(C().name)}”</p>
+        <label>Target deck<select id="tg">${others.map(([d,i])=>`<option value="${i}">${esc(d.name)}</option>`).join('')}<option value="new">+ New deck…</option></select></label>
+        <label class="r"><input type="radio" name="m" value="copy" checked> Copy (keep in this deck)</label>
+        <label class="r"><input type="radio" name="m" value="move"> Move (remove from this deck)</label>`,'Go',()=>{
+          let t=$('#tg').value,mv=document.querySelector('[name=m]:checked').value==='move';
+          if(t==='new'){const n=prompt('Name of the new deck:');if(!n||!n.trim())return false;S.decks.push(mkDeck(n.trim()));t=S.decks.length-1}else t=+t;
+          const tgt=S.decks[t],a=clone(C());a.id=uniqueId(a.id,tgt);tgt.algorithms.push(a);
+          if(a.category&&!(a.category in tgt.categories))tgt.categories[a.category]=D().categories[a.category]||'';
+          if(mv){const id=C().id;A().splice(cur,1);A().forEach(x=>x.related=(x.related||[]).filter(r=>r!==id));cur=Math.max(0,Math.min(cur,A().length-1))}
+          persist();render()})}
+
+      /* ---------- add ---------- */
+      $('#add').onclick=()=>{if(editing&&!confirm('Discard unsaved edits?'))return;G.on=false;
+        const id=uniqueId('new-card',D());
+        A().push({id,name:'New algorithm',aliases:[],category:($('#ax').value||'category')==='category'?$('#cat').value:'',subcategory:'',technique:'',speedup_class:'',complexity_framework:'',application_domain:'',hardware_regime:'',computational_model:'',year:null,authors:[],problem:'',mechanism:'',primitives:[],input_model:'',quantum_complexity:'',classical_baseline:'',speedup:{type:'',proven:false,note:''},hardware_era:'',status:'',caveats:[],open_questions:[],applications:[],related:[],references:[],evidence_basis:'',confidence:'low'});
+        $('#q').value='';cur=A().length-1;editing=true;render()};
+
+      /* ---------- import (multiple files, decks, bundles) ---------- */
+      function normalize(j,fname){
+        const base=fname.replace(/\.json$/i,'');
+        if(Array.isArray(j))return[{name:base,metadata:{},categories:{},algorithms:j}];
+        if(Array.isArray(j?.decks))return j.decks.filter(d=>Array.isArray(d.algorithms)).map((d,i)=>({name:d.name||d.metadata?.title||base+' '+(i+1),metadata:d.metadata||{},categories:d.categories||{},algorithms:d.algorithms}));
+        if(Array.isArray(j?.algorithms))return[{name:j.name||j.metadata?.title||base,metadata:j.metadata||{},categories:j.categories||{},algorithms:j.algorithms}];
+        throw 0}
+      const readText=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f)});
+      async function readFiles(files){
+        files=[...files].filter(f=>/\.json$/i.test(f.name)||f.type==='application/json');if(!files.length)return;
+        const found=[],bad=[];
+        for(const f of files){try{found.push(...normalize(JSON.parse(await readText(f)),f.name))}catch(_){bad.push(f.name)}}
+        if(bad.length)alert('Could not read as card JSON:\n'+bad.join('\n'));
+        if(!found.length)return;
+        dlg(`Import ${found.length} deck${found.length>1?'s':''}`,
+        `<ul>${found.map(d=>`<li><b>${esc(d.name)}</b> — ${d.algorithms.length} cards</li>`).join('')}</ul>
+        <label class="r"><input type="radio" name="im" value="new" checked> Create a new deck for each</label>
+        <label class="r"><input type="radio" name="im" value="merge"> Merge everything into the current deck “${esc(D().name)}”</label>
+        <label id="dupl" style="display:none">If a card ID already exists<select id="dup"><option value="rename">Keep both (rename the imported one)</option><option value="skip">Skip the imported one</option><option value="over">Overwrite the existing one</option></select></label>`,'Import',()=>{
+          const mode=document.querySelector('[name=im]:checked').value;
+          if(mode==='new'){const first=S.decks.length;found.forEach(d=>S.decks.push(mkDeck(d.name,{metadata:d.metadata,categories:d.categories,algorithms:clone(d.algorithms)})));S.active=first}
+          else{const pol=$('#dup').value,t=D();
+            for(const d of found){Object.entries(d.categories).forEach(([k,v])=>{if(!(k in t.categories))t.categories[k]=v});
+              for(const a0 of clone(d.algorithms)){const i=t.algorithms.findIndex(x=>x.id===a0.id);
+                if(i<0)t.algorithms.push(a0);else if(pol==='over')t.algorithms[i]=a0;else if(pol==='rename'){a0.id=uniqueId(a0.id,t);t.algorithms.push(a0)}}}}
+          cur=0;editing=false;$('#q').value='';$('#cat').value='';G.on=true;G.P={};G.nodes=[];persist();render();setTimeout(gFit,1200)});
+        document.querySelectorAll('[name=im]').forEach(r=>r.onchange=()=>$('#dupl').style.display=document.querySelector('[name=im]:checked').value==='merge'?'block':'none')}
+      $('#imp').onclick=()=>$('#file').click();
+      $('#file').onchange=e=>{readFiles(e.target.files);e.target.value=''};
+      addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dz')});
+      addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dz')});
+      addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dz');readFiles(e.dataTransfer.files)});
+
+      /* ---------- export (multiple scopes and formats) ---------- */
+      const FMT={json:['JSON (re-importable)','json','application/json'],jsonl:['JSON Lines (one card per line)','jsonl','application/x-ndjson'],csv:['CSV (spreadsheet)','csv','text/csv'],md:['Markdown','md','text/markdown'],html:['HTML (standalone, printable)','html','text/html']};
+      const lab=l=>l.replace(/^Axis · /,'').replace(/ \(.*\)$/,'');
+      function fieldVal(a,[k,,t]){const v=get(a,k);if(t==='list')return v||[];if(t==='refs')return(v||[]).map(r=>r.locator?r.title+' | '+r.locator:r.title);return v==null?'':String(v)}
+      function groups(scope){
+        if(scope==='card')return[{deck:D(),cards:[C()]}];
+        if(scope==='filtered')return[{deck:D(),cards:vis().map(i=>A()[i])}];
+        if(scope==='deck')return[{deck:D(),cards:A()}];
+        return S.decks.map(d=>({deck:d,cards:d.algorithms}))}
+      const deckObj=g=>({name:g.deck.name,metadata:{...g.deck.metadata,count:g.cards.length,edited:new Date().toISOString()},categories:g.deck.categories,algorithms:g.cards});
+      function build(fmt,gs,all){
+        if(fmt==='json')return JSON.stringify(all?{format:'quantum-cards-bundle',decks:gs.map(deckObj)}:deckObj(gs[0]),null,2);
+        if(fmt==='jsonl')return gs.flatMap(g=>g.cards.map(c=>JSON.stringify({deck:g.deck.name,...c}))).join('\n');
+        if(fmt==='csv'){const q=s=>{s=String(s);return/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+          const rows=[['deck',...F.map(f=>f[0])]];
+          gs.forEach(g=>g.cards.forEach(c=>rows.push([g.deck.name,...F.map(f=>{const v=fieldVal(c,f);return Array.isArray(v)?v.join('; '):v})])));
+          return'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')}
+        if(fmt==='md')return gs.map(g=>(all?`# ${g.deck.name}\n\n`:'')+g.cards.map(c=>`${all?'##':'#'} ${c.name}\n\n`+F.filter(f=>f[0]!=='name').map(f=>{const v=fieldVal(c,f);
+            if(Array.isArray(v))return v.length?`**${lab(f[1])}:**\n${v.map(x=>'- '+x).join('\n')}\n`:'';
+            return v===''?'':`**${lab(f[1])}:** ${v}\n`}).filter(Boolean).join('\n')).join('\n---\n\n')).join('\n\n');
+        const body=gs.map(g=>(all?`<h1>${esc(g.deck.name)}</h1>`:'')+g.cards.map(c=>`<article><h2>${esc(c.name)}</h2>`+F.filter(f=>f[0]!=='name').map(f=>{const v=fieldVal(c,f);
+            if(Array.isArray(v))return v.length?`<p><b>${esc(lab(f[1]))}</b></p><ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+            return v===''?'':`<p><b>${esc(lab(f[1]))}:</b> ${esc(v)}</p>`}).join('')+'</article>').join('')).join('');
+        return`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quantum Algorithm Cards</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:2em auto;padding:0 1em;color:#1d1d1b}article{border:1px solid #ddd;border-radius:10px;padding:8px 20px;margin:1.2em 0;break-inside:avoid}h2{margin-bottom:.3em}p{margin:.3em 0}ul{margin:.2em 0}@media print{article{border-color:#999}}</style></head><body>${body}</body></html>`}
+      function download(text,name,mime){const b=new Blob([text],{type:mime+';charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+      $('#exp').onclick=()=>{
+        const hasCard=A().length>0&&!editing;
+        dlg('Export cards',`<label>What to export<select id="sc">
+          ${hasCard?`<option value="card">Current card</option>`:''}
+          <option value="filtered">Cards shown by the current filter / search</option>
+          <option value="deck" selected>Whole deck “${esc(D().name)}” (${A().length})</option>
+          <option value="all">All decks (${S.decks.length})</option></select></label>
+        <label>Format<select id="fm">${Object.entries(FMT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+        <p class="hint">All decks as JSON produces one bundle file that re-imports as separate decks. CSV, Markdown and HTML include the deck name.</p>`,'Download',()=>{
+          const sc=$('#sc').value,fm=$('#fm').value,gs=groups(sc);
+          if(!gs.some(g=>g.cards.length)){alert('Nothing to export.');return false}
+          const all=sc==='all',slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cards';
+          const name=(all?'quantum-cards-all-decks':slug(D().name)+(sc==='card'?'-'+slug(C().id):sc==='filtered'?'-filtered':''))+'.'+FMT[fm][1];
+          download(build(fm,gs,all),name,FMT[fm][2])})};
+
+      /* ---------- graph view (tags drive the graph) ---------- */
+      const gk=(di,id)=>di+':'+id,tagKey=(ax,v)=>ax+'::'+v;
+      const tagLabel=t=>{const [k,v]=t.split('::');return axLabel(k)+': '+v};
+      const cardTags=(a,axes=AX)=>new Set(axes.map(([k])=>{const v=av(a,k);return v?tagKey(k,v):null}).filter(Boolean));
+      const gMatch=n=>n.m;
+      const pairKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+      /* "shared tags" edges only use the 7 main axes: the per-platform evidence axes are mostly none_found and would link everything */
+      function gAll(){const out=[];(G.scope==='all'?S.decks.map((d,i)=>i):[S.active]).forEach(di=>S.decks[di].algorithms.forEach((a,idx)=>out.push({k:gk(di,a.id),di,idx,id:a.id,name:a.name||a.id,a,tags:cardTags(a),et:cardTags(a,AX0),m:fpass(a)})));return out}
+      function setTab(t){if(editing&&t!=='edit'&&!confirm('Discard unsaved edits?'))return;if(t==='edit'&&!A().length)return;editing=t==='edit';G.on=t==='graph';if(G.on&&A()[cur])G.focus=gk(S.active,A()[cur].id);G.dirty=true;render()}
+      document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+      const setVB=()=>{const v=G.view;$('#gsvg')?.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)};
+      function gShow(){if(G.dirty||!$('#gsvg')){G.dirty=false;gBuild();gUpdate()}else{gStyle();gSide()}}
+      function syncChips(){document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',G.tags.has(b.dataset.t)))}
+      function fToggle(t){G.tags.has(t)?G.tags.delete(t):G.tags.add(t);syncChips();fChanged()}
+      function gBuild(){
+        const all=gAll();
+        $('#pane').innerHTML=`<div class="gwrap"><div class="gctl">
+        <label>Edges<select id="gsrc"><option value="rel">Related links</option><option value="tag">Shared tags</option><option value="both">Both</option></select></label>
+        <label>Min shared tags<input id="gmin" type="number" min="1" max="6" value="${G.min}" style="width:70px"></label>
+        <label>Colour by<select id="gcol">${AX.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+        <label>Ring by<select id="grng"><option value="">— none —</option>${AX.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+        <label>Group by<select id="ggrp"><option value="">— none (free layout) —</option>${AX.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+        <label>Labels<select id="glab"><option value="auto">auto</option><option value="all">all</option><option value="none">selection only</option></select></label>
+        <label>Scope<select id="gsco"><option value="deck">This deck</option><option value="all">All decks</option></select></label>
+        <label style="display:flex;gap:6px;align-items:center;padding-bottom:7px"><input id="ghid" type="checkbox"> Hide non-matching</label>
+        <button id="gclr">Clear filters</button><button id="grst">Re-layout</button><button id="gfit">Fit view</button></div>
+        <div class="hint" id="gsum"></div>
+        <div class="gtags" id="gleg"></div>
+        <svg id="gsvg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg></div>`;
+        $('#gsrc').value=G.src;$('#gcol').value=G.color;$('#grng').value=G.ring;$('#ggrp').value=G.group;$('#glab').value=G.labels;$('#gsco').value=G.scope;$('#ghid').checked=G.hide;
+        const on=(id,ev,fn)=>$('#'+id).addEventListener(ev,fn);
+        on('gsrc','change',e=>{G.src=e.target.value;gUpdate()});
+        on('gmin','change',e=>{G.min=Math.max(1,+e.target.value||1);gUpdate()});
+        on('gcol','change',e=>{G.color=e.target.value;gUpdate()});
+        on('grng','change',e=>{G.ring=e.target.value;gUpdate()});
+        on('ggrp','change',e=>{G.group=e.target.value;G.P={};G.nodes=[];gUpdate();setTimeout(gFit,900)});
+        on('glab','change',e=>{G.labels=e.target.value;gStyle()});
+        on('gsco','change',e=>{G.scope=e.target.value;G.P={};G.nodes=[];gBuild();gUpdate();fRefresh()});
+        on('ghid','change',e=>{G.hide=e.target.checked;gUpdate()});
+        on('gclr','click',fClear);
+        on('grst','click',()=>{G.P={};G.nodes=[];gUpdate();setTimeout(gFit,400)});
+        on('gfit','click',gFit);
+        const svg=$('#gsvg'),pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+        svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-k]');G.moved=false;G.ct=e.target.closest('[data-ct]')?.dataset.ct||null;
+          if(g){G.drag=G.nmap.get(g.dataset.k);G.last=g.dataset.k}else{G.last=null;G.pan={x:e.clientX,y:e.clientY,vx:G.view.x,vy:G.view.y}}
+          svg.setPointerCapture(e.pointerId)});
+        svg.addEventListener('pointermove',e=>{
+          if(G.drag){const p=pt(e);if(G.moved||Math.hypot(p.x-G.drag.x,p.y-G.drag.y)>3){G.moved=true;G.drag.x=p.x;G.drag.y=p.y;G.drag.fixed=true;kick(.4);gPos()}}
+          else if(G.pan){const r=svg.getBoundingClientRect(),v=G.view;v.x=G.pan.vx-(e.clientX-G.pan.x)*v.w/r.width;v.y=G.pan.vy-(e.clientY-G.pan.y)*v.h/r.height;setVB()}});
+        svg.addEventListener('pointerup',e=>{if(G.drag){const k=G.drag.k,m=G.moved;G.drag.fixed=false;G.drag=null;if(!m)gFocus(k)}
+          else if(G.pan&&G.ct&&Math.hypot(e.clientX-G.pan.x,e.clientY-G.pan.y)<4)fToggle(G.ct);G.pan=null;G.ct=null});
+        svg.addEventListener('dblclick',()=>{if(G.last)gOpen(G.last)});
+        svg.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY>0?1.12:.89,p=pt(e),v=G.view;v.x=p.x-(p.x-v.x)*f;v.y=p.y-(p.y-v.y)*f;v.w*=f;v.h*=f;setVB()},{passive:false});
+        setVB();
+      }
+      function gFit(){const N=G.nodes;
+        if(!N.length)G.view={x:0,y:0,w:1000,h:640};
+        else{const xs=N.map(n=>n.x),ys=N.map(n=>n.y);
+          for(const [,ci] of G.cg){const cx=+ci.getAttribute('cx'),cy=+ci.getAttribute('cy'),cr=+ci.getAttribute('r');if(!cr)continue;xs.push(cx-cr+40,cx+cr-40);ys.push(cy-cr-10,cy+cr-40)}
+          const x0=Math.min(...xs)-60,x1=Math.max(...xs)+60,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60,w=x1-x0,h=y1-y0,r=1000/640;
+          if(w/h<r){const nw=h*r;G.view={x:x0-(nw-w)/2,y:y0,w:nw,h}}else{const nh=w/r;G.view={x:x0,y:y0-(nh-h)/2,w,h:nh}}}
+        setVB()}
+      function gUpdate(){
+        G.nodes.forEach(n=>G.P[n.k]={x:n.x,y:n.y});
+        const all=gAll(),byKey=new Map(all.map(n=>[n.k,n])),sel=G.tags.size?G.tags:null;
+        const vis=all.filter(n=>!(G.hide&&fActive())||n.m),vk=new Set(vis.map(n=>n.k));
+        const em=new Map();let broken=0;
+        const add=(a,b,w,t)=>{if(a===b)return;const key=pairKey(a,b);let e=em.get(key);if(!e)em.set(key,e={a:a<b?a:b,b:a<b?b:a,w:0,t:new Set()});e.w+=w;e.t.add(t)};
+        for(const n of all)for(const r of n.a.related||[]){
+          const m=byKey.get(gk(n.di,r))||(G.scope==='all'?all.find(x=>x.id===r):null);
+          if(!m){broken++;continue}
+          if(G.src!=='tag'&&vk.has(n.k)&&vk.has(m.k))add(n.k,m.k,1,'related')}
+        if(G.src!=='rel'){const need=Math.min(G.min,sel?sel.size:AX0.length);
+          for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++){let c=0;const ti=sel?vis[i].tags:vis[i].et,tj=sel?vis[j].tags:vis[j].et;for(const t of ti)if((!sel||sel.has(t))&&tj.has(t))c++;
+            if(c>=need&&c>0)add(vis[i].k,vis[j].k,c,'tags')}}
+        const E=[...em.values()],adj=new Map(vis.map(n=>[n.k,new Set()])),nm=new Map(vis.map(n=>[n.k,n]));
+        E.forEach(e=>{adj.get(e.a).add(e.b);adj.get(e.b).add(e.a)});
+        /* clusters: one anchor per value of the "Group by" axis, laid out on a grid */
+        G.gc=new Map();
+        if(G.group){const cnt=new Map();vis.forEach(n=>{n.gv=av(n.a,G.group)??NONE;cnt.set(n.gv,(cnt.get(n.gv)||0)+1)});
+          /* rows of bubbles, each sized by its own count, wrapped to a roughly 16:10 block and centred on (500,320) */
+          const keys=sortVals(G.group,cnt.keys()),W=v=>2*(30+27*Math.sqrt(cnt.get(v)))+70;
+          const lineW=Math.max(...keys.map(W),Math.sqrt(keys.reduce((s,v)=>s+W(v)**2,0))*1.35),rows=[];let row=null;
+          keys.forEach(v=>{if(!row||row.w+W(v)>lineW){row={w:0,h:0,it:[]};rows.push(row)}row.it.push(v);row.w+=W(v);row.h=Math.max(row.h,W(v))});
+          let y=320-rows.reduce((s,r)=>s+r.h,0)/2;
+          rows.forEach(r=>{let x=500-r.w/2;r.it.forEach(v=>{G.gc.set(v,{v,n:cnt.get(v),x:x+W(v)/2,y:y+r.h/2});x+=W(v)});y+=r.h})}
+        else vis.forEach(n=>n.gv=null);
+        vis.forEach(n=>{const p=G.P[n.k],c=G.gc.get(n.gv),ang=Math.random()*6.283,r=c?5+Math.random()*40:60+Math.random()*180;
+          n.x=p?p.x:(c?c.x:500)+Math.cos(ang)*r;n.y=p?p.y:(c?c.y:320)+Math.sin(ang)*r;n.vx=n.vy=0;n.deg=adj.get(n.k).size;n.r=6+Math.min(10,n.deg*1.2)});
+        E.forEach(e=>{e.na=nm.get(e.a);e.nb=nm.get(e.b)});
+        G.colVals=sortVals(G.color,new Set(all.map(n=>av(n.a,G.color)).filter(Boolean)));
+        G.colOf=v=>colorFor(G.color,v,G.colVals);
+        G.ringVals=G.ring?sortVals(G.ring,new Set(all.map(n=>av(n.a,G.ring)).filter(Boolean))):[];
+        G.ringOf=v=>colorFor(G.ring,v,G.ringVals);
+        Object.assign(G,{all,nodes:vis,edges:E,adj,nmap:nm,broken,stats:gStats(vis,E,adj)});
+        gPath();
+        const svg=$('#gsvg');
+        const tip=n=>[n.name,'Colour · '+axLabel(G.color)+': '+(av(n.a,G.color)??NONE),G.ring?'Ring · '+axLabel(G.ring)+': '+(av(n.a,G.ring)??NONE):'',G.group?'Group · '+axLabel(G.group)+': '+n.gv:'','links: '+n.deg].filter(Boolean).join('\n');
+        const clu=[...G.gc.values()].map(c=>`<g><circle fill="var(--a2)" fill-opacity=".45" stroke="var(--bd)" stroke-width="1.5"/><text text-anchor="middle" font-size="19" font-weight="600" fill="var(--tx)" ${c.v!==NONE?`data-ct="${esc(tagKey(G.group,c.v))}" style="cursor:pointer;`:'style="'}paint-order:stroke;stroke:var(--pn);stroke-width:4px"><tspan fill="${colorFor(G.group,c.v,sortVals(G.group,G.gc.keys()))}">●</tspan> ${esc(c.v)} <tspan fill="var(--mu)" font-weight="400">(${c.n})</tspan></text></g>`).join('');
+        svg.innerHTML=vis.length?`<g id="gclu">${clu}</g><g>${E.map((e,i)=>`<line data-e="${i}" stroke="var(--mu)"/>`).join('')}</g><g>${vis.map(n=>{const rv=G.ring?av(n.a,G.ring):undefined,rc=rv!=null?G.ringOf(rv):null;
+            return`<g data-k="${esc(n.k)}" style="cursor:pointer"><title>${esc(tip(n))}</title>${rc?`<circle class="rg" r="${n.r+3.5}" fill="none" stroke="${rc}" stroke-width="3.5"/>`:''}<circle class="nd" r="${n.r}" fill="${G.colOf(av(n.a,G.color))}" stroke="var(--pn)" stroke-width="1.5"/><text y="${n.r+(rc?16:12)}" text-anchor="middle" font-size="11" fill="var(--tx)" style="pointer-events:none;paint-order:stroke;stroke:var(--pn);stroke-width:3px">${esc(n.name)}</text></g>`}).join('')}</g>`
+          :'<text x="500" y="320" text-anchor="middle" fill="var(--mu)">No nodes to show (select another deck or clear the tag filter)</text>';
+        G.lines=[...svg.querySelectorAll('line')];G.gs=[...svg.querySelectorAll('g[data-k]')];
+        G.cg=[...svg.querySelectorAll('#gclu>g')].map((g,i)=>[[...G.gc.keys()][i],g.firstChild,g.lastChild]);
+        gLegend();gSum();gStyle();gSide();gPos();kick(.8);
+      }
+      function gLegend(){
+        const row=(title,ax,vals,colOf,ring)=>vals.length?`<div class="gleg"><span class="hint">${title} · ${esc(axLabel(ax))}: </span>${vals.map(v=>{const t=tagKey(ax,v);return`<button class="chip ${G.tags.has(t)?'on':''}" data-t="${esc(t)}"><span class="sw" style="${ring?`background:transparent;border:2.5px solid ${colOf(v)}`:`background:${colOf(v)}`}"></span>${esc(v)}</button>`}).join('')}</div>`:'';
+        $('#gleg').innerHTML=row('● Colour',G.color,G.colVals,G.colOf)+(G.ring?row('◯ Ring',G.ring,G.ringVals,G.ringOf,true):'')+
+          `<div class="gleg hint">Edges: solid = related link${G.src!=='rel'?', dashed = shared tags':''} · node size = number of links${G.group?' · bubbles = '+esc(axLabel(G.group))+' (click a bubble title to filter)':''} · click a legend chip to filter</div>`}
+      function gSum(){$('#gsum').innerHTML=fActive()?`<b>${G.all.filter(n=>n.m).length}</b> of ${G.all.length} cards pass the filters${G.hide?' (others hidden)':' (others dimmed)'} — set them in the <b>Filters</b> panel`:`${G.all.length} cards · open <b>Filters</b> to select tags, year range, confidence… and watch the graph react`}
+      function gStyle(){
+        const foc=G.focus&&G.nmap.get(G.focus),nb=foc?G.adj.get(foc.k):null,sel=fActive();
+        const mc=G.nodes.filter(gMatch).length;
+        G.nodes.forEach((n,i)=>{const g=G.gs[i];if(!g)return;const m=gMatch(n),isF=foc===n,isN=nb&&nb.has(n.k),onP=G.pn.has(n.k);
+          let op=(sel&&!m)?.15:1;if(foc&&!isF&&!isN&&!onP)op=Math.min(op,.35);
+          g.style.opacity=op;const c=g.querySelector('.nd');
+          c.setAttribute('stroke',isF||onP?'var(--ac)':sel&&m?'var(--tx)':'var(--pn)');c.setAttribute('stroke-width',isF||onP?3.5:sel&&m?2.5:1.5);
+          const lab=G.labels==='all'?op>.2:G.labels==='none'?(isF||onP):(G.nodes.length<=45||isF||isN||onP||(sel&&m&&mc<=45));
+          g.lastChild.style.display=lab?'':'none'});
+        G.edges.forEach((e,i)=>{const l=G.lines[i];if(!l)return;const onP=G.pe.has(pairKey(e.a,e.b)),inc=foc&&(e.na===foc||e.nb===foc);
+          const dim=sel&&!(gMatch(e.na)&&gMatch(e.nb));
+          l.setAttribute('stroke',onP||inc?'var(--ac)':'var(--mu)');l.setAttribute('stroke-width',onP?4:inc?2.5:1+Math.min(e.w,4)*.5);
+          l.setAttribute('stroke-dasharray',e.t.has('related')?'':'4 3');l.style.opacity=dim?.07:(onP?1:inc?.9:(foc?.2:.4))})}
+      function gPos(){if(!G.lines)return;G.edges.forEach((e,i)=>{const l=G.lines[i];if(l){l.setAttribute('x1',e.na.x);l.setAttribute('y1',e.na.y);l.setAttribute('x2',e.nb.x);l.setAttribute('y2',e.nb.y)}});
+        G.nodes.forEach((n,i)=>G.gs[i]?.setAttribute('transform',`translate(${n.x},${n.y})`));
+        if(G.cg.length){const acc=new Map();for(const n of G.nodes){let s=acc.get(n.gv);if(!s)acc.set(n.gv,s={x:0,y:0,c:0,l:[]});s.x+=n.x;s.y+=n.y;s.c++;s.l.push(n)}
+          for(const [v,ci,tx] of G.cg){const s=acc.get(v);if(!s)continue;const cx=s.x/s.c,cy=s.y/s.c;let r=0;for(const n of s.l)r=Math.max(r,Math.hypot(n.x-cx,n.y-cy)+n.r);r+=16;
+            ci.setAttribute('cx',cx);ci.setAttribute('cy',cy);ci.setAttribute('r',r);tx.setAttribute('x',cx);tx.setAttribute('y',cy-r-7)}}}
+      function kick(a=.6){G.alpha=Math.max(G.alpha,a);if(!G.raf)G.raf=requestAnimationFrame(tick)}
+      function tick(){G.raf=0;const N=G.nodes,al=G.alpha;if(!N.length)return;
+        for(const n of N){n.fx=0;n.fy=0}
+        for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2>160000)continue;
+          if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}const d=Math.sqrt(d2),f=2600/d2;a.fx+=f*dx/d;a.fy+=f*dy/d;b.fx-=f*dx/d;b.fy-=f*dy/d}}
+        const grp=G.gc.size>0;
+        for(const e of G.edges){const a=e.na,b=e.nb,dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;let f=(d-(grp?70:120)/Math.sqrt(e.w))*.03*Math.min(e.w,3);
+          if(grp&&a.gv!==b.gv)f*=.04;a.fx+=f*dx/d;a.fy+=f*dy/d;b.fx-=f*dx/d;b.fy-=f*dy/d}
+        for(const n of N){const c=grp&&G.gc.get(n.gv);if(c){n.fx+=(c.x-n.x)*.04;n.fy+=(c.y-n.y)*.04}else{n.fx+=(500-n.x)*.003;n.fy+=(320-n.y)*.003}if(n.fixed)continue;
+          n.vx=Math.max(-25,Math.min(25,(n.vx+n.fx)*.7));n.vy=Math.max(-25,Math.min(25,(n.vy+n.fy)*.7));n.x+=n.vx*al;n.y+=n.vy*al}
+        G.alpha*=.985;gPos();if(G.alpha>.02||G.drag)G.raf=requestAnimationFrame(tick);else G.alpha=0}
+      function gStats(N,E,adj){
+        const n=N.length,m=E.length,seen=new Set(),comp=[];
+        for(const s of N){if(seen.has(s.k))continue;const q=[s.k],c=[];seen.add(s.k);while(q.length){const u=q.pop();c.push(u);for(const v of adj.get(u))if(!seen.has(v)){seen.add(v);q.push(v)}}comp.push(c)}
+        comp.sort((a,b)=>b.length-a.length);
+        const big=n<=400;let diam=null;const bc=new Map(N.map(x=>[x.k,0]));
+        if(big){diam=0;if(comp.length&&comp[0].length>1)for(const s of comp[0]){const d=new Map([[s,0]]),q=[s];while(q.length){const u=q.shift();for(const v of adj.get(u))if(!d.has(v)){d.set(v,d.get(u)+1);q.push(v)}}for(const x of d.values())diam=Math.max(diam,x)}
+          for(const s of N){const stack=[],P=new Map(N.map(x=>[x.k,[]])),sig=new Map(N.map(x=>[x.k,0])),d=new Map(N.map(x=>[x.k,-1])),q=[s.k];sig.set(s.k,1);d.set(s.k,0);
+            while(q.length){const v=q.shift();stack.push(v);for(const w of adj.get(v)){if(d.get(w)<0){d.set(w,d.get(v)+1);q.push(w)}if(d.get(w)===d.get(v)+1){sig.set(w,sig.get(w)+sig.get(v));P.get(w).push(v)}}}
+            const dl=new Map(N.map(x=>[x.k,0]));while(stack.length){const w=stack.pop();for(const v of P.get(w))dl.set(v,dl.get(v)+sig.get(v)/sig.get(w)*(1+dl.get(w)));if(w!==s.k)bc.set(w,bc.get(w)+dl.get(w))}}
+          for(const [k,v] of bc)bc.set(k,v/2)}
+        return{n,m,density:n>1?2*m/(n*(n-1)):0,avg:n?2*m/n:0,comps:comp.length,largest:comp[0]?.length||0,isolated:N.filter(x=>!x.deg).length,diam,bc,big}}
+      function gPath(){G.path=null;G.pe=new Set();G.pn=new Set();
+        if(!G.from||!G.to||!G.nmap.has(G.from)||!G.nmap.has(G.to))return;
+        const prev=new Map([[G.from,null]]),q=[G.from];
+        while(q.length){const u=q.shift();if(u===G.to)break;for(const v of G.adj.get(u))if(!prev.has(v)){prev.set(v,u);q.push(v)}}
+        if(!prev.has(G.to)){G.path=[];return}
+        const p=[];for(let u=G.to;u!=null;u=prev.get(u))p.unshift(u);
+        G.path=p;G.pn=new Set(p);for(let i=1;i<p.length;i++)G.pe.add(pairKey(p[i-1],p[i]))}
+      function gFocus(k){const n=G.nmap.get(k);if(!n)return;G.focus=k;if(n.di===S.active)cur=n.idx;render()}
+      function gOpen(k){const n=G.nmap.get(k);if(!n)return;G.on=false;S.active=n.di;cur=n.idx;$('#q').value='';$('#cat').value='';persist();render()}
+      function gSet(w){if(!G.focus)return;G[w]=G.focus;gPath();gStyle();gSide()}
+      function gClrPath(){G.from=G.to=null;gPath();gStyle();gSide()}
+      function gSide(){
+        const s=G.stats,f=G.focus&&G.nmap.get(G.focus),nameOf=k=>esc(G.nmap.get(k)?.name||k);
+        const L=k=>`<a class="rel" data-k="${esc(k)}" onclick="gFocus(this.dataset.k)">${nameOf(k)}</a>`;
+        let h='';
+        const badges=f?[...new Set([G.color,G.ring,G.group,'hardware_regime','hardware.evidence_max','regime_classification.regime_status'].filter(Boolean))].map(k=>{const v=av(f.a,k);return v?tag(axLabel(k)+': '+v,colorFor(k,v,k===G.color?G.colVals:k===G.ring?G.ringVals:sortVals(k,G.gc.keys()))):''}).join(''):'';
+        h+=f?`<div class="f"><b>Selected node</b><div><strong>${esc(f.name)}</strong></div><div style="margin-top:4px">${badges}</div><div class="hint">degree ${f.deg}${G.scope==='all'?' · deck: '+esc(S.decks[f.di].name):''}</div><div>${[...G.adj.get(f.k)].slice(0,14).map(L).join(', ')||'<span class="hint">no neighbours</span>'}</div><div class="bar" style="margin:8px 0 0"><button onclick="gOpen(G.focus)">Open card</button><button onclick="gSet('from')">Path from</button><button onclick="gSet('to')">Path to</button></div></div>`
+          :'<div class="f hint">Click a node to select it. Double-click opens its card. Drag to move, wheel to zoom.</div>';
+        h+=`<div class="f"><b>Shortest path (hops)</b><div>${G.from&&G.nmap.has(G.from)?L(G.from):'<span class="hint">from: –</span>'} → ${G.to&&G.nmap.has(G.to)?L(G.to):'<span class="hint">to: –</span>'}</div>`+
+          (G.path===null?'':G.path.length?`<div>Length <b style="display:inline;text-transform:none">${G.path.length-1}</b>: ${G.path.map(L).join(' → ')}</div>`:'<div>No path in the current graph.</div>')+
+          ((G.from||G.to)?'<button onclick="gClrPath()" style="margin-top:6px">Clear path</button>':'')+'</div>';
+        h+=`<div class="f"><b>Graph metrics (visible graph)</b><ul><li>Nodes ${s.n} · edges ${s.m}</li><li>Density ${(s.density*100).toFixed(1)}% · avg degree ${s.avg.toFixed(2)}</li><li>Components ${s.comps} (largest ${s.largest})</li><li>Isolated nodes ${s.isolated}</li><li>Diameter ${s.diam==null?'n/a (large graph)':s.diam}</li><li>Broken related-links ${G.broken}</li></ul></div>`;
+        const top=(arr,fmt)=>arr.length?`<ol style="margin:2px 0;padding-left:20px">${arr.map(n=>`<li>${L(n.k)} <span class="hint">${fmt(n)}</span></li>`).join('')}</ol>`:'<span class="hint">none</span>';
+        h+=`<div class="f"><b>Most connected (degree)</b>${top(G.nodes.filter(n=>n.deg).sort((a,b)=>b.deg-a.deg).slice(0,5),n=>n.deg)}</div>`;
+        h+=`<div class="f"><b>Bridges (betweenness)</b>${s.big?top(G.nodes.filter(n=>s.bc.get(n.k)>0).sort((a,b)=>s.bc.get(b.k)-s.bc.get(a.k)).slice(0,5),n=>s.bc.get(n.k).toFixed(1)):'<span class="hint">skipped for large graphs</span>'}</div>`;
+        h+=`<div class="f"><b>Export this graph</b><div class="bar" style="margin:4px 0 0"><button onclick="gExport('csv')">Edge list CSV</button><button onclick="gExport('graphml')">GraphML</button><button onclick="gExport('dot')">DOT</button></div></div>`;
+        if(f&&f.di===S.active)h+=`<details class="f" open><summary>Card details</summary>${view(f.a)}</details>`;
+        if($('#gside'))$('#gside').innerHTML=h}
+      function gExport(fmt){const N=G.nodes,E=G.edges;if(!N.length){alert('The graph is empty.');return}
+        const q=s=>{s=String(s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},dq=s=>String(s).replace(/"/g,'\\"');
+        if(fmt==='csv')download('source,target,weight,type\n'+E.map(e=>[e.a,e.b,e.w,[...e.t].join('+')].map(q).join(',')).join('\n'),'quantum-graph-edges.csv','text/csv');
+        else if(fmt==='dot')download(`graph quantum {\n${N.map(n=>`  "${dq(n.k)}" [label="${dq(n.name)}"];`).join('\n')}\n${E.map(e=>`  "${dq(e.a)}" -- "${dq(e.b)}" [weight=${e.w}];`).join('\n')}\n}\n`,'quantum-graph.dot','text/vnd.graphviz');
+        else download(`<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="name" for="node" attr.name="name" attr.type="string"/><key id="cat" for="node" attr.name="category" attr.type="string"/><key id="reg" for="node" attr.name="hardware_regime" attr.type="string"/><key id="rst" for="node" attr.name="regime_status" attr.type="string"/><key id="hev" for="node" attr.name="hardware_evidence_max" attr.type="string"/><key id="w" for="edge" attr.name="weight" attr.type="double"/><graph edgedefault="undirected">${N.map(n=>`<node id="${esc(n.k)}"><data key="name">${esc(n.name)}</data><data key="cat">${esc(n.a.category)}</data><data key="reg">${esc(n.a.hardware_regime)}</data><data key="rst">${esc(get(n.a,'regime_classification.regime_status'))}</data><data key="hev">${esc(get(n.a,'hardware.evidence_max'))}</data></node>`).join('')}${E.map(e=>`<edge source="${esc(e.a)}" target="${esc(e.b)}"><data key="w">${e.w}</data></edge>`).join('')}</graph></graphml>`,'quantum-graph.graphml','application/xml')}
+
+      /* ---------- unified filters (cards list + graph) ---------- */
+      const FL={ymin:'',ymax:'',conf:new Set(),proven:'',rel:'',refs:'',status:''};
+      function tagOk(a){if(!G.tags.size)return true;const ts=cardTags(a);return G.mode==='all'?[...G.tags].every(t=>ts.has(t)):[...G.tags].some(t=>ts.has(t))}
+      function extraOk(a){
+        const y=a.year;if(FL.ymin!==''&&(y==null||y<+FL.ymin))return false;if(FL.ymax!==''&&(y==null||y>+FL.ymax))return false;
+        if(FL.conf.size&&!FL.conf.has(a.confidence))return false;
+        const p=a.speedup?.proven;if(FL.proven==='true'&&p!==true)return false;if(FL.proven==='false'&&p!==false)return false;if(FL.proven==='other'&&(p===true||p===false))return false;
+        const hr=!!a.related?.length,hf=!!a.references?.length;
+        if(FL.rel==='yes'&&!hr||FL.rel==='no'&&hr||FL.refs==='yes'&&!hf||FL.refs==='no'&&hf)return false;
+        if(FL.status&&!String(a.status||'').toLowerCase().includes(FL.status.toLowerCase()))return false;
+        const c=$('#cat').value,ax=$('#ax').value||'category';if(c&&av(a,ax)!==c)return false;
+        const q=$('#q').value.toLowerCase();if(q&&!JSON.stringify(a).toLowerCase().includes(q))return false;
+        return true}
+      const fpass=a=>tagOk(a)&&extraOk(a);
+      function fCount(){return G.tags.size+(FL.ymin!==''?1:0)+(FL.ymax!==''?1:0)+(FL.conf.size?1:0)+(FL.proven?1:0)+(FL.rel?1:0)+(FL.refs?1:0)+(FL.status?1:0)+($('#q').value?1:0)+($('#cat').value?1:0)}
+      const fActive=()=>fCount()>0;
+      const fCards=()=>G.on&&G.scope==='all'?S.decks.flatMap(d=>d.algorithms):A();
+      function fRefresh(){
+        const cards=fCards();
+        $('#fchips').innerHTML=AX.map(([k,l])=>{const cnt={};cards.forEach(a=>{const v=av(a,k);if(v)cnt[v]=(cnt[v]||0)+1});
+          const ord=palOf(k),vals=ord?sortVals(k,Object.keys(cnt)).map(v=>[v,cnt[v]]):Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+          return vals.length?`<details data-ax="${k}" ${G.open[k]?'open':''}><summary>${l} <small>(${vals.length})</small></summary>${vals.map(([v,c])=>`<button class="chip ${G.tags.has(tagKey(k,v))?'on':''}" data-t="${esc(tagKey(k,v))}">${ord?`<span class="sw" style="background:${colorFor(k,v)}"></span>`:''}${esc(v)} <small>${c}</small></button>`).join('')}</details>`:''}).join('')||'<span class="hint">No classification values yet — fill in category / axes on your cards.</span>';
+        $('#fsum').innerHTML=`<b>${cards.filter(fpass).length}</b> of ${cards.length} cards pass`+(G.tags.size?` · tags: ${[...G.tags].map(t=>esc(tagLabel(t))).join(' · ')}`:'');
+        const c=fCount();$('#fbtn').textContent='Filters'+(c?` (${c})`:'');$('#fbtn').className=c?'tb pri':'tb'}
+      function fChanged(){render();if(G.on)gUpdate()}
+      function fClear(){G.tags.clear();Object.assign(FL,{ymin:'',ymax:'',proven:'',rel:'',refs:'',status:''});FL.conf.clear();
+        ['fy0','fy1','fst','fpr','frl','frf'].forEach(id=>$('#'+id).value='');document.querySelectorAll('#fp [data-c]').forEach(c=>c.checked=false);
+        $('#q').value='';$('#cat').value='';fChanged()}
+      $('#fbtn').onclick=()=>{$('#fp').hidden=!$('#fp').hidden};
+      $('#fmode').onchange=e=>{G.mode=e.target.value;fChanged()};
+      $('#fy0').oninput=e=>{FL.ymin=e.target.value;fChanged()};$('#fy1').oninput=e=>{FL.ymax=e.target.value;fChanged()};
+      $('#fst').oninput=e=>{FL.status=e.target.value;fChanged()};
+      $('#fpr').onchange=e=>{FL.proven=e.target.value;fChanged()};$('#frl').onchange=e=>{FL.rel=e.target.value;fChanged()};$('#frf').onchange=e=>{FL.refs=e.target.value;fChanged()};
+      document.querySelectorAll('#fp [data-c]').forEach(cb=>cb.onchange=()=>{cb.checked?FL.conf.add(cb.dataset.c):FL.conf.delete(cb.dataset.c);fChanged()});
+      $('#fclr').onclick=fClear;
+      $('#fchips').addEventListener('toggle',e=>{if(e.target.dataset?.ax)G.open[e.target.dataset.ax]=e.target.open},true);
+      document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)fToggle(b.dataset.t)});
+
+      /* ---------- wiring ---------- */
+      $('#pane').addEventListener('click',e=>{if(editing||G.on)return;
+        const bv=e.target.closest('[data-bv]');if(bv){BR.view=bv.dataset.bv;render();return}
+        const th=e.target.closest('th[data-s]');if(th){const k=th.dataset.s;if(BR.sort===k)BR.dir*=-1;else{BR.sort=k;BR.dir=1}render();return}
+        if(e.target.closest('#bdir')){BR.dir*=-1;render();return}
+        if(e.target.closest('#bmore')){BR.limit+=300;render();return}
+        const t=e.target.closest('[data-i]');if(t)selectCard(+t.dataset.i)});
+      $('#pane').addEventListener('change',e=>{if(e.target.id==='bsort'){BR.sort=e.target.value;render()}});
+      $('#pane').addEventListener('dblclick',e=>{if(editing||G.on)return;const t=e.target.closest('[data-i]');if(t){cur=+t.dataset.i;editing=true;render()}});
+      $('#ibtn').onclick=()=>{UI.off=!UI.off;saveUI();render()};
+      (()=>{const sp=$('#split');let dn=false;
+        sp.addEventListener('pointerdown',e=>{dn=true;sp.setPointerCapture?.(e.pointerId);sp.classList.add('drag')});
+        sp.addEventListener('pointermove',e=>{if(!dn)return;UI.iw=Math.round(Math.max(240,Math.min(innerWidth*.7,innerWidth-e.clientX)));document.documentElement.style.setProperty('--iw',UI.iw+'px')});
+        sp.addEventListener('pointerup',()=>{dn=false;sp.classList.remove('drag');saveUI()})})();
+      document.documentElement.style.setProperty('--iw',UI.iw+'px');$('#fp').hidden=innerWidth<900;
+
+      $('#q').oninput=$('#cat').onchange=fChanged;$('#ax').onchange=()=>{$('#cat').value='';fChanged()};
+      addEventListener('keydown',e=>{if($('#dlg').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||editing)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+      try{const s=localStorage.getItem(KEY),o=localStorage.getItem(OLD);
+        if(s)S=JSON.parse(s);
+        else if(o){const j=JSON.parse(o);S={decks:[mkDeck(j.metadata?.title||'Main deck',j)],active:0}}}catch(e){}
+      if(!S.decks?.length)S={decks:[mkDeck('My deck')],active:0};
+      S.active=Math.min(S.active||0,S.decks.length-1);
+      G.on=A().length>0;   /* the graph is the main view: open on it when there are cards */
+      render();if(G.on)setTimeout(gFit,1200);
+      /* empty storage + page served over http(s): load the merged JSON sitting next to this file */
+      const AUTO='quantum_algorithm_cards_v5_merged.json';
+      if(!S.decks.some(d=>d.algorithms.length)&&location.protocol.startsWith('http'))
+        fetch(AUTO).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const d=normalize(j,AUTO)[0];S.decks[S.active]=mkDeck(d.name,{metadata:d.metadata,categories:d.categories,algorithms:d.algorithms});cur=0;G.on=true;G.dirty=true;persist();render();setTimeout(gFit,1200)}).catch(()=>{});
+    </script>
+  </body>
+</html>
