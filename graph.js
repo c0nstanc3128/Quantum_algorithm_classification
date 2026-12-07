@@ -68,12 +68,12 @@
     function updatePositions() {
         if (!graph.svg) return;
         graph.layoutEdges.forEach((edge) => {
-            const line = graph.svg.querySelector(`[data-edge="${CSS.escape(edge.key)}"]`);
-            if (!line) return;
-            line.setAttribute("x1", edge.from.x);
-            line.setAttribute("y1", edge.from.y);
-            line.setAttribute("x2", edge.to.x);
-            line.setAttribute("y2", edge.to.y);
+            graph.svg.querySelectorAll(`[data-edge="${CSS.escape(edge.key)}"]`).forEach((line) => {
+                line.setAttribute("x1", edge.from.x);
+                line.setAttribute("y1", edge.from.y);
+                line.setAttribute("x2", edge.to.x);
+                line.setAttribute("y2", edge.to.y);
+            });
         });
         graph.layoutNodes.forEach((node) => {
             const element = graph.svg.querySelector(`[data-node="${CSS.escape(node.key)}"]`);
@@ -557,12 +557,52 @@
         graph.svg.innerHTML = `
             <g>${drawnEdges.map((edge) => {
                 const explanation = esc(edgeExplanation(edge));
-                return `<line data-edge="${esc(edge.key)}" tabindex="0" aria-label="${explanation}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}><title>${explanation}</title></line>`;
+                return `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/><line data-edge="${esc(edge.key)}" data-edge-hit="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="transparent" stroke-width="14" pointer-events="all"/>`;
             }).join("")}</g>
             <g>${drawnNodes.map((node) => `<g class="qc-graph-node" data-node="${esc(node.key)}" transform="translate(${node.x},${node.y})" opacity="${node.matches ? 1 : .16}">
                 <circle r="${6 + Math.min(10, node.degree * 1.2)}" fill="${color(node.card[graph.colorAxis], graph.values)}" stroke="currentColor" stroke-width="1.5"></circle>
                 <text y="${19 + Math.min(10, node.degree * 1.2)}" text-anchor="middle" font-size="11" fill="currentColor" display="${graph.nodes.length <= 45 || node.key === graph.selected ? "inline" : "none"}" pointer-events="none" paint-order="stroke" stroke="Canvas" stroke-width="3">${esc(node.card.name)}</text>
             </g>`).join("")}</g>`;
+
+        let edgeTooltip = document.getElementById("qc-graph-edge-tooltip");
+        if (!edgeTooltip) {
+            edgeTooltip = document.createElement("div");
+            edgeTooltip.id = "qc-graph-edge-tooltip";
+            edgeTooltip.setAttribute("role", "tooltip");
+            document.body.append(edgeTooltip);
+        }
+        edgeTooltip.hidden = true;
+        Object.assign(edgeTooltip.style, {
+            position: "fixed",
+            zIndex: "10",
+            maxWidth: "min(22rem, calc(100vw - 1rem))",
+            padding: "0.5rem 0.65rem",
+            border: "1px solid CanvasText",
+            borderRadius: "0.3rem",
+            background: "Canvas",
+            color: "CanvasText",
+            boxShadow: "0 2px 8px #0005",
+            pointerEvents: "none"
+        });
+        const hideEdgeTooltip = () => { edgeTooltip.hidden = true; };
+        const showEdgeTooltip = (edge, event, element) => {
+            edgeTooltip.textContent = edgeExplanation(edge);
+            edgeTooltip.hidden = false;
+            const rect = element.getBoundingClientRect();
+            const x = event?.clientX ?? rect.left + rect.width / 2;
+            const y = event?.clientY ?? rect.top + rect.height / 2;
+            edgeTooltip.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - edgeTooltip.offsetWidth - 8))}px`;
+            edgeTooltip.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - edgeTooltip.offsetHeight - 8))}px`;
+        };
+        graph.svg.querySelectorAll("[data-edge-hit]").forEach((element) => {
+            const edge = drawnEdges.find((item) => item.key === element.dataset.edgeHit);
+            if (!edge) return;
+            element.addEventListener("pointerenter", (event) => showEdgeTooltip(edge, event, element));
+            element.addEventListener("pointermove", (event) => showEdgeTooltip(edge, event, element));
+            element.addEventListener("pointerleave", hideEdgeTooltip);
+            element.addEventListener("focus", () => showEdgeTooltip(edge, null, element));
+            element.addEventListener("blur", hideEdgeTooltip);
+        });
 
         graph.svg.querySelectorAll("[data-node]").forEach((element) => {
             element.addEventListener("pointerdown", (event) => {
