@@ -116,6 +116,17 @@
       .card h2{margin:0 0 4px;font-size:22px}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;background:var(--a2);margin:0 6px 6px 0}
       .f{margin-top:14px}.f b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
       .f ul{margin:2px 0;padding-left:20px}a{color:var(--ac)}a.rel{cursor:pointer}
+      .card .hd{margin-top:8px}a.pill.pl{text-decoration:none;font-weight:600}a.pill.pl:hover{background:var(--ac);color:#fff}
+      .cp{display:flex;align-items:center;gap:8px;margin-top:4px}.cpb{flex:1;max-width:180px;height:6px;border-radius:99px;background:var(--bd);overflow:hidden}.cpb i{display:block;height:100%}
+      .cpm{font-size:12px;margin-top:2px}
+      .sum{margin-top:12px;padding:10px 12px;border-left:3px solid var(--ac);background:var(--a2);border-radius:8px;display:flex;flex-direction:column;gap:6px}
+      .sum>div{line-height:1.45}.sum .pill{margin-bottom:2px;background:var(--pn)}.sum .k{display:inline-block;min-width:72px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+      .cx{border-collapse:collapse;font-size:14px;margin-top:2px}.cx td{padding:3px 12px 3px 0;vertical-align:top}.cx td:first-child{color:var(--mu);white-space:nowrap}
+      .folds{margin-top:16px;border-top:1px solid var(--bd)}
+      .card details{border-bottom:1px solid var(--bd);padding:8px 0}.card details[open]{padding-bottom:12px}
+      .card summary{cursor:pointer;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);list-style-position:inside}
+      .card summary:hover{color:var(--ac)}.card details>:not(summary){margin-top:8px}
+      .tile .cpb{max-width:none;height:4px;flex:none}
       label{display:block;margin-top:12px;font-size:12px;text-transform:uppercase;color:var(--mu)}
       label input,label textarea,label select{width:100%;margin-top:3px;text-transform:none;font-size:15px}
       textarea{min-height:60px;resize:vertical}.empty{max-width:520px;margin:12vh auto;text-align:center;color:var(--mu)}
@@ -256,7 +267,7 @@
       const PLAT_EN={superconducting:'Superconducting',trapped_ion:'Trapped ions',neutral_atom:'Neutral atoms',photonic:'Photonic',silicon_spin:'Silicon spin',topological:'Topological'};
       const AX0=[['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['complexity_framework','Complexity framework'],['application_domain','Application domain'],['hardware_regime','Hardware regime'],['computational_model','Computational model']];
       const AX=[...AX0,['regime_classification.regime_status','Regime status'],['regime_classification.regime_confidence','Regime confidence'],['regime_classification.regime_basis','Regime basis'],['regime_classification.structure_clue.code','Structure clue'],['regime_classification.changed_from_v4','Regime changed vs v4'],
-        ['hardware.evidence_max','Best hardware evidence'],...PLAT.map(p=>['hardware.platforms.'+p+'.evidence','HW · '+PLAT_EN[p]])];
+        ['hardware.evidence_max','Best hardware evidence'],['hardware.platforms_tested','HW · Platforms tested'],...PLAT.map(p=>['hardware.platforms.'+p+'.evidence','HW · '+PLAT_EN[p]])];
       const axLabel=k=>(AX.find(a=>a[0]===k)||[k,k])[1];
       /* fixed, meaningful colours and orders for ordinal axes; other axes get an evenly spread hue */
       const PAL={
@@ -264,11 +275,19 @@
         evidence:{demonstrated:'#2f9e44',toy_demo:'#1c7ed6',resource_estimate:'#f59f00',none_found:'#adb5bd'},
         conf:{'élevée':'#2f9e44',moyenne:'#f59f00',faible:'#e03131',high:'#2f9e44',medium:'#f59f00',low:'#e03131'},
         status:{clair:'#2f9e44','frontière':'#f59f00',plage:'#1c7ed6',provisoire:'#e8590c','hors échelle':'#adb5bd'},
-        bool:{'true':'#e8590c','false':'#adb5bd'}};
-      const ORD={regime:['NISQ','NISQ / hybrid','EFTQC','Early FT','FTQC','Analog','Hors portes','Sans objet'],evidence:['demonstrated','toy_demo','resource_estimate','none_found'],conf:['élevée','high','moyenne','medium','faible','low'],status:['clair','frontière','plage','provisoire','hors échelle'],bool:['true','false']};
-      const palOf=k=>/hardware_regime$/.test(k)?'regime':/evidence(_max)?$/.test(k)?'evidence':/confidence$/.test(k)?'conf':/regime_status$/.test(k)?'status':/changed_from_v4$/.test(k)?'bool':null;
+        bool:{'true':'#e8590c','false':'#adb5bd'},
+        plat:{Superconducting:'#1c7ed6','Trapped ions':'#ae3ec9','Neutral atoms':'#0ca678',Photonic:'#f59f00','Silicon spin':'#868e96',Topological:'#e64980','Other platform':'#a0522d',Several:'#2f9e44','Not tested':'#ced4da'}};
+      const ORD={regime:['NISQ','NISQ / hybrid','EFTQC','Early FT','FTQC','Analog','Hors portes','Sans objet'],evidence:['demonstrated','toy_demo','resource_estimate','none_found'],conf:['élevée','high','moyenne','medium','faible','low'],status:['clair','frontière','plage','provisoire','hors échelle'],bool:['true','false'],plat:['Superconducting','Trapped ions','Neutral atoms','Photonic','Silicon spin','Topological','Other platform','Several','Not tested']};
+      const palOf=k=>/platforms_tested$/.test(k)?'plat':/hardware_regime$/.test(k)?'regime':/evidence(_max)?$/.test(k)?'evidence':/confidence$/.test(k)?'conf':/regime_status$/.test(k)?'status':/changed_from_v4$/.test(k)?'bool':null;
       const NONE='(none)';
-      const av=(a,k)=>{const v=get(a,k);return v==null||v===''?undefined:String(v)};
+      /* virtual axis: the platform(s) with the strongest real-hardware run (demonstrated > toy_demo); resource estimates are not runs */
+      const RUN={demonstrated:2,toy_demo:1};
+      function platBest(a){const h=a.hardware;if(!h?.platforms)return null;
+        const c=[...PLAT.map(p=>[RUN[h.platforms[p]?.evidence]||0,PLAT_EN[p]]),...(h.other_platforms||[]).map(o=>[RUN[o.evidence]||0,o.platform||'Other platform'])];
+        const m=Math.max(0,...c.map(x=>x[0]));return m?[...new Set(c.filter(x=>x[0]===m).map(x=>x[1]))]:[]}
+      function platTested(a){const w=platBest(a);if(!w)return undefined;if(!w.length)return'Not tested';
+        return w.length>1?'Several':PLAT.some(p=>PLAT_EN[p]===w[0])?w[0]:'Other platform'}
+      const av=(a,k)=>{if(k==='hardware.platforms_tested')return platTested(a);const v=get(a,k);return v==null||v===''?undefined:String(v)};
       function sortVals(k,vals){const o=ORD[palOf(k)]||[];return[...vals].sort((a,b)=>{const i=o.indexOf(a),j=o.indexOf(b);return(i<0?99:i)-(j<0?99:j)||String(a).localeCompare(String(b),undefined,{numeric:true})})}
       function colorFor(k,v,vals){if(v==null||v===NONE)return'#999';const p=PAL[palOf(k)];if(p&&p[v])return p[v];
         const i=vals?vals.indexOf(v):-1;return i<0?'#999':`hsl(${Math.round((210+i*360/vals.length)%360)} 65% 55%)`}
@@ -287,10 +306,10 @@
       const UI={iw:420,off:false};try{Object.assign(UI,JSON.parse(localStorage.getItem('qc-ui')||'{}'))}catch(e){}
       const saveUI=()=>{try{localStorage.setItem('qc-ui',JSON.stringify(UI))}catch(e){}};
       const BR={view:'grid',sort:'name',dir:1,limit:300};
-      const SORTS=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Hardware regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['status','Status'],['links','Links']];
+      const SORTS=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Hardware regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['status','Status'],['links','Links'],['complete','Completeness']];
       const CONF={high:3,medium:2,low:1};
       const ordIdx=(k,v)=>{const i=(ORD[palOf(k)]||[]).indexOf(v);return i<0?99:i};
-      const sortVal=(a,k)=>k==='links'?(a.related||[]).length:k==='confidence'?(CONF[a.confidence]||0):k==='proven'?String(a.speedup?.proven):k==='evidence'?ordIdx('hardware.evidence_max',get(a,'hardware.evidence_max')):k==='hardware_regime'?ordIdx(k,a[k]):a[k];
+      const sortVal=(a,k)=>k==='complete'?compl(a).n:k==='links'?(a.related||[]).length:k==='confidence'?(CONF[a.confidence]||0):k==='proven'?String(a.speedup?.proven):k==='evidence'?ordIdx('hardware.evidence_max',get(a,'hardware.evidence_max')):k==='hardware_regime'?ordIdx(k,a[k]):a[k];
       function sortedVis(v){const k=BR.sort,d=BR.dir;return[...v].sort((x,y)=>{let a=sortVal(A()[x],k),b=sortVal(A()[y],k);
         if(typeof a==='number'||typeof b==='number'||k==='year'){a=a??-1e9;b=b??-1e9;return(a-b)*d}
         return String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'})*d})}
@@ -299,10 +318,10 @@
         const tb=`<div class="bar"><span class="seg"><button data-bv="grid" class="${BR.view==='grid'?'pri':''}">▦ Grid</button><button data-bv="table" class="${BR.view==='table'?'pri':''}">☰ Table</button></span><label class="inl">Sort <select id="bsort">${SORTS.map(([k,l])=>`<option value="${k}" ${k===BR.sort?'selected':''}>${l}</option>`).join('')}</select></label><button id="bdir" title="Toggle direction">${BR.dir>0?'↑ ascending':'↓ descending'}</button><span class="sp"></span><span class="hint">${v.length} of ${A().length} cards</span></div>`;
         if(!v.length)return tb+'<p class="hint">No cards match the current filters.</p>';
         let body;
-        if(BR.view==='grid')body=`<div class="tiles">${shown.map(i=>{const a=A()[i];return`<div class="tile ${i===cur?'on':''}" data-i="${i}"><h3>${esc(a.name||'(untitled)')}</h3><div class="cls"><span class="pill">${esc(a.category)}</span>${a.year?`<span class="pill">${esc(a.year)}</span>`:''}${a.hardware_regime?tag(a.hardware_regime,colorFor('hardware_regime',a.hardware_regime)):''}${a.hardware?.evidence_max?tag(a.hardware.evidence_max,colorFor('hardware.evidence_max',a.hardware.evidence_max)):''}</div><p>${esc(a.problem)}</p><div class="meta"><span>${esc(a.confidence)}</span><span>${pv(a.speedup?.proven)}</span><span>${(a.related||[]).length} links</span></div></div>`}).join('')}</div>`;
-        else{const cols=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['proven','Proven'],['status','Status'],['links','Links']];
+        if(BR.view==='grid')body=`<div class="tiles">${shown.map(i=>{const a=A()[i];return`<div class="tile ${i===cur?'on':''}" data-i="${i}"><h3>${esc(a.name||'(untitled)')}</h3><div class="cls"><span class="pill">${esc(a.category)}</span>${a.year?`<span class="pill">${esc(a.year)}</span>`:''}${a.hardware_regime?tag(a.hardware_regime,colorFor('hardware_regime',a.hardware_regime)):''}${a.hardware?.evidence_max?tag(a.hardware.evidence_max,colorFor('hardware.evidence_max',a.hardware.evidence_max)):''}</div><p>${esc(a.problem)}</p>${(c=>`<span class="cpb" title="Completeness ${c.n}/${c.t}${c.miss.length?' — missing: '+esc(c.miss.join(', ')):''}"><i style="width:${100*c.n/c.t}%;background:${complCol(c)}"></i></span>`)(compl(a))}<div class="meta"><span>${esc(a.confidence)}</span><span>${pv(a.speedup?.proven)}</span><span>${(a.related||[]).length} links</span><span>${compl(a).n}/${COMPL.length}</span></div></div>`}).join('')}</div>`;
+        else{const cols=[['name','Name'],['category','Category'],['technique','Technique'],['speedup_class','Speedup class'],['hardware_regime','Regime'],['evidence','HW evidence'],['year','Year'],['confidence','Confidence'],['proven','Proven'],['status','Status'],['links','Links'],['complete','Complete']];
           const dt=(k,v)=>v?`<span class="dot" style="background:${colorFor(k,v)}"></span>${esc(v)}`:'';
-          body=`<div class="tw"><table class="tbl"><thead><tr>${cols.map(([k,l])=>`<th data-s="${k}">${l}${BR.sort===k?(BR.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${shown.map(i=>{const a=A()[i];return`<tr data-i="${i}" class="${i===cur?'on':''}"><td>${esc(a.name)}</td><td>${esc(a.category)}</td><td>${esc(a.technique)}</td><td>${esc(a.speedup_class)}</td><td>${dt('hardware_regime',a.hardware_regime)}</td><td>${dt('hardware.evidence_max',a.hardware?.evidence_max)}</td><td>${esc(a.year??'')}</td><td>${esc(a.confidence)}</td><td>${esc(a.speedup?.proven)}</td><td>${esc(a.status)}</td><td>${(a.related||[]).length}</td></tr>`}).join('')}</tbody></table></div>`}
+          body=`<div class="tw"><table class="tbl"><thead><tr>${cols.map(([k,l])=>`<th data-s="${k}">${l}${BR.sort===k?(BR.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${shown.map(i=>{const a=A()[i];return`<tr data-i="${i}" class="${i===cur?'on':''}"><td>${esc(a.name)}</td><td>${esc(a.category)}</td><td>${esc(a.technique)}</td><td>${esc(a.speedup_class)}</td><td>${dt('hardware_regime',a.hardware_regime)}</td><td>${dt('hardware.evidence_max',a.hardware?.evidence_max)}</td><td>${esc(a.year??'')}</td><td>${esc(a.confidence)}</td><td>${esc(a.speedup?.proven)}</td><td>${esc(a.status)}</td><td>${(a.related||[]).length}</td><td>${compl(a).n}/${COMPL.length}</td></tr>`}).join('')}</tbody></table></div>`}
         return tb+body+(sv.length>shown.length?`<p><button id="bmore">Show more (${shown.length} of ${sv.length} shown)</button></p>`:'')}
       function renderInsp(){if(editing)return;const insp=$('#insp');
         if(G.on){if(!$('#gside'))insp.innerHTML='<div id="gside"></div>';return}
@@ -330,20 +349,55 @@
         pane.innerHTML=browseHtml(vis());renderInsp();
         pane.querySelector('.on')?.scrollIntoView?.({block:'nearest'});
       }
+      /* ---------- card completeness: which key fields are filled ---------- */
+      const has=v=>Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''&&v!=='n/a';
+      const COMPL=[
+        ['Problem',a=>has(a.problem)],['Mechanism',a=>has(a.mechanism)],
+        ['Quantum complexity',a=>has(a.quantum_complexity)],['Classical baseline',a=>has(a.classical_baseline)],
+        ['Speedup note',a=>has(a.speedup?.note)],['Caveats',a=>has(a.caveats)],['Open questions',a=>has(a.open_questions)],
+        ['Applications',a=>has(a.applications)],['Related cards',a=>has(a.related)],['References',a=>has(a.references)],
+        ['Primary reference',a=>has(a.references)&&!a.references.every(r=>/\breview\b/i.test(r.title||''))&&!(a.corrections_v4||[]).some(c=>/primary paper still to add/i.test(c))],
+        ['Final regime (not provisional)',a=>!!a.regime_classification&&a.regime_classification.regime_status!=='provisoire']];
+      function compl(a){const miss=COMPL.filter(([,f])=>!f(a)).map(([l])=>l);return{n:COMPL.length-miss.length,t:COMPL.length,miss}}
+      const complCol=c=>c.n>=c.t-2?'#2f9e44':c.n>=c.t-5?'#f08c00':'#e03131';
+      /* proof files: on GitHub Pages, open the rendered Markdown on github.com; elsewhere use the relative path */
+      function proofUrl(p){if(!p)return'';const h=location.hostname,seg=location.pathname.split('/').filter(Boolean);
+        return h.endsWith('.github.io')&&seg.length>1?`https://github.com/${h.split('.')[0]}/${seg[0]}/blob/HEAD/${p}`:p}
+      const provenTag=p=>p===true?tag('proven','#2f9e44'):p===false?tag('unproven','#999'):tag(p,'#f08c00');
       function view(a){
         const li=x=>x?.length?`<ul>${x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
         const sec=(t,h)=>h?`<div class="f"><b>${t}</b>${h}</div>`:'';
+        const fold=(k,t,h)=>h?`<details data-k="${k}"${UI.open?.[k]?' open':''}><summary>${t}</summary>${h}</details>`:'';
         const ids=new Set(A().map(x=>x.id));
         const rel=(a.related||[]).map(r=>ids.has(r)?`<a class="rel" onclick="goId('${esc(r)}')">${esc(A().find(x=>x.id===r).name)}</a>`:esc(r)).join(', ');
-        const refs=(a.references||[]).map(r=>`<li>${esc(r.title)} — ${/^https?:/.test(r.locator)?`<a href="${esc(r.locator)}" target="_blank" rel="noopener">${esc(r.locator)}</a>`:esc(r.locator)}</li>`).join('');
-        const s=a.speedup||{};
-        return `<div class="card"><h2>${esc(a.name)}</h2><span class="pill">${esc(a.category)}</span><span class="pill">${esc(a.subcategory)}</span><span class="pill">${esc(a.year)}</span><span class="pill">status: ${esc(a.status)}</span><span class="pill">confidence: ${esc(a.confidence)}</span><span class="pill">id: ${esc(a.id)}</span>`+
-        sec('Classification (6 axes)',`<ul><li>Technique: ${esc(a.technique)}</li><li>Speedup class: ${esc(a.speedup_class)}</li><li>Complexity framework: ${esc(a.complexity_framework)}</li><li>Application domain: ${esc(a.application_domain)}</li><li>Hardware regime: ${esc(a.hardware_regime)}</li><li>Computational model: ${esc(a.computational_model)}</li></ul>`)+
-        sec('Hardware regime classification',rcHtml(a))+sec('Hardware platforms',hwHtml(a))+sec('Aliases',li(a.aliases))+sec('Authors',li(a.authors))+sec('Problem',esc(a.problem))+sec('Mechanism',esc(a.mechanism))+sec('Primitives',li(a.primitives))+sec('Input model',esc(a.input_model))+
-        sec('Quantum complexity',esc(a.quantum_complexity))+sec('Classical baseline',esc(a.classical_baseline))+
-        sec('Speedup',`${esc(s.type)} · proven: <b style="display:inline;text-transform:none">${esc(s.proven)}</b><br>${esc(s.note)}`)+sec('Hardware era',esc(a.hardware_era))+
-        sec('Caveats',li(a.caveats))+sec('Open questions',li(a.open_questions))+sec('Applications',li(a.applications))+sec('Related',rel)+sec('References',refs&&`<ul>${refs}</ul>`)+sec('Evidence basis',esc(a.evidence_basis))+`</div>`;
+        const refs=(a.references||[]).map(r=>`<li>${esc(r.title)}${r.locator?' — '+locLink(r.locator):''}</li>`).join('');
+        const s=a.speedup||{},r=a.regime_classification||{},c=compl(a),pf=r.proof_file;
+        const ev=a.hardware?.evidence_max;
+        const cx=has(a.quantum_complexity)||has(a.classical_baseline)?`<table class="cx"><tr><td>Quantum</td><td>${esc(a.quantum_complexity)}</td></tr><tr><td>Classical</td><td>${esc(a.classical_baseline)}</td></tr></table>`:'';
+        return `<div class="card"><h2>${esc(a.name)}</h2>`+
+        (a.aliases?.length?`<div class="hint">${esc(a.aliases.join(' · '))}</div>`:'')+
+        `<div class="hd"><span class="pill">${esc(a.category)}</span>${a.subcategory?`<span class="pill">${esc(a.subcategory)}</span>`:''}${a.year?`<span class="pill">${esc(a.year)}</span>`:''}<span class="pill">confidence: ${esc(a.confidence)}</span>${pf?`<a class="pill pl" href="${esc(proofUrl(pf))}" target="_blank" rel="noopener">Proof ↗</a>`:''}</div>`+
+        `<div class="cp" title="${c.miss.length?'Missing: '+esc(c.miss.join(', ')):'All key fields filled'}"><span class="hint">Completeness ${c.n}/${c.t}</span><span class="cpb"><i style="width:${100*c.n/c.t}%;background:${complCol(c)}"></i></span></div>`+
+        (c.miss.length?`<div class="hint cpm">Missing: ${esc(c.miss.join(', '))}</div>`:'')+
+        `<div class="sum">`+
+          `<div><span class="k">Problem</span>${esc(a.problem)||'<span class="hint">—</span>'}</div>`+
+          `<div><span class="k">Speedup</span>${a.speedup_class&&a.speedup_class!=='n/a'?tag(a.speedup_class,colorFor('speedup_class',a.speedup_class)):''}${provenTag(s.proven)}${s.type?`<span class="hint">${esc(s.type)}</span>`:''}</div>`+
+          `<div><span class="k">Regime</span>${a.hardware_regime?tag(a.hardware_regime,colorFor('hardware_regime',a.hardware_regime)):''}${r.regime_status?tag(r.regime_status,colorFor('regime_classification.regime_status',r.regime_status)):''}${ev?tag('hardware: '+ev,colorFor('hardware.evidence_max',ev)):''}${(w=>w?.length?`<span class="hint">on ${esc(w.join(', '))}</span>`:'')(platBest(a))}</div>`+
+        `</div>`+
+        sec('Mechanism',esc(a.mechanism))+
+        sec('Complexity',cx)+(s.note?sec('Speedup note',esc(s.note)):'')+
+        sec('Caveats',li(a.caveats))+sec('Applications',li(a.applications))+sec('Related',rel)+
+        `<div class="folds">`+
+        fold('axes','Classification (6 axes)',`<table class="cx"><tr><td>Technique</td><td>${esc(a.technique)}</td></tr><tr><td>Speedup class</td><td>${esc(a.speedup_class)}</td></tr><tr><td>Complexity framework</td><td>${esc(a.complexity_framework)}</td></tr><tr><td>Application domain</td><td>${esc(a.application_domain)}</td></tr><tr><td>Hardware regime</td><td>${esc(a.hardware_regime)}</td></tr><tr><td>Computational model</td><td>${esc(a.computational_model)}</td></tr></table>`)+
+        fold('regime','Hardware regime: evidence and justification',rcHtml(a))+
+        fold('hw','Hardware platforms',hwHtml(a))+
+        fold('oq',`Open questions (${(a.open_questions||[]).length})`,li(a.open_questions)||'<span class="hint">None recorded yet.</span>')+
+        fold('refs',`References (${(a.references||[]).length})`,refs?`<ul>${refs}</ul>`:'<span class="hint">None recorded yet.</span>')+
+        fold('more','Details (authors, primitives, input model…)',sec('Authors',li(a.authors))+sec('Primitives',li(a.primitives))+sec('Input model',esc(a.input_model))+sec('Hardware era',esc(a.hardware_era))+sec('Status',esc(a.status))+sec('Evidence basis',esc(a.evidence_basis))+sec('Corrections (v4)',li(a.corrections_v4))+sec('ID',esc(a.id)))+
+        `</div></div>`;
       }
+      /* remember which collapsible sections are open, across cards and visits */
+      document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k){UI.open={...UI.open,[d.dataset.k]:d.open};saveUI()}},true);
       /* ---------- merged-JSON blocks: regime_classification and hardware ---------- */
       function locLink(s){return String(s??'').split(/\s*;\s*/).filter(Boolean).map(x=>{let u=null;
         if(/^https?:/.test(x))u=x;else if(/^doi:/i.test(x))u='https://doi.org/'+x.slice(4).trim();else if(/^arXiv:/i.test(x))u='https://arxiv.org/abs/'+x.slice(6).trim();else if(/^10\.\d+\//.test(x))u='https://doi.org/'+x;
@@ -356,7 +410,7 @@
         return`<div>${tag(r.hardware_regime,colorFor('hardware_regime',r.hardware_regime))}${tag('status: '+r.regime_status,colorFor('regime_classification.regime_status',r.regime_status))}${tag('confidence: '+r.regime_confidence,colorFor('regime_classification.regime_confidence',r.regime_confidence))}<span class="pill">basis: ${esc(r.regime_basis)}</span>${r.regime_range?.length?`<span class="pill">range: ${esc(r.regime_range.join(' – '))}</span>`:''}${sc?`<span class="pill">${esc(sc.code)} · ${esc(sc.label)}</span>`:''}</div>`+
           `<div class="hint">${r.changed_from_v4?'<b style="display:inline;color:var(--dg)">Changed</b> from':'Previous (v4/v5) label:'} ${esc(r.previous_hardware_regime)}</div>`+
           sub('Reference instance',esc(r.reference_instance))+sub('Published cost',cost)+sub('Logical qubits',fmtN(r.logical_qubits))+sub('Evidence',esc(r.evidence))+sub('Justification',esc(r.justification))+sub('Limits',esc(r.limits))+
-          (src?`<div class="sub"><span class="hint">Sources:</span><ul>${src}</ul></div>`:'')+sub('Proof file',r.proof_file?`<a href="${esc(r.proof_file)}" target="_blank" rel="noopener">${esc(r.proof_file)}</a>`:'')+sub('Classified on',esc(r.classified_on))}
+          (src?`<div class="sub"><span class="hint">Sources:</span><ul>${src}</ul></div>`:'')+sub('Proof file',r.proof_file?`<a href="${esc(proofUrl(r.proof_file))}" target="_blank" rel="noopener">${esc(r.proof_file)}</a>`:'')+sub('Classified on',esc(r.classified_on))}
       function hwHtml(a){const h=a.hardware;if(!h?.platforms)return'';const lbl=D().metadata?.platform_labels_fr||{},ec=v=>colorFor('hardware.evidence_max',v);
         const ent=e=>`<div class="e">${esc(e.scale)}${e.year?` <span class="hint">(${esc(e.year)})</span>`:''}${e.implementation?` <span class="hint">· ${esc(e.implementation)}</span>`:''} — ${locLink(e.reference)}${e.verification==='unverified'||e.platform_unverified?' <span class="hint" style="color:var(--dg)">(unverified)</span>':''}${e.platform_inferred?' <span class="hint">(platform inferred)</span>':''}${e.note?`<div class="hint">${esc(e.note)}</div>`:''}</div>`;
         const row=(name,ev,es)=>`<tr><td>${esc(name)}</td><td>${tag(ev,ec(ev))}</td><td>${es.map(ent).join('')}</td></tr>`;
