@@ -303,7 +303,7 @@
         return `hsl(${Math.round((210 + index * 360 / Math.max(1, values.length)) % 360)} 65% 52%)`;
     }
 
-    function renderSide(side, stats, options) {
+    function renderSide(side, stats, options, metricNodes, metricEdges) {
         const selected = graph.nodes.find((node) => node.key === graph.selected);
         const matches = graph.nodes.filter((node) => node.matches).length;
         side.innerHTML = `${selected
@@ -311,13 +311,13 @@
                 <button type="button" data-open>Open card</button>
                 <button type="button" data-path-from>Path from</button><button type="button" data-path-to>Path to</button>`
             : "<p>Click a node to select it; double-click a node to open its card.</p>"}
-            <h3>Graph metrics</h3><ul><li>${graph.nodes.length} nodes · ${graph.edges.length} edges</li>
+            <h3>Graph metrics</h3><ul><li>${metricNodes.length} nodes · ${metricEdges.length} edges</li>
             <li>${stats.components} components (largest ${stats.largest})</li><li>${stats.isolated} isolated nodes</li>
             <li>${matches} cards pass the active filters</li>
             <li>Density ${(stats.density * 100).toFixed(1)}% · average degree ${stats.averageDegree.toFixed(2)}</li>
             <li>Largest-component diameter ${stats.diameter == null ? "skipped for large graph" : stats.diameter}</li></ul>
             <h3>Highest betweenness</h3>${stats.centralityAvailable
-                ? `<ol>${graph.nodes.filter((node) => stats.betweenness.get(node.key) > 0)
+                ? `<ol>${metricNodes.filter((node) => stats.betweenness.get(node.key) > 0)
                     .sort((a, b) => stats.betweenness.get(b.key) - stats.betweenness.get(a.key))
                     .slice(0, 5).map((node) => `<li>${esc(node.card.name)} (${stats.betweenness.get(node.key).toFixed(1)})</li>`).join("") || "<li>None</li>"}</ol>`
                 : "<p>Skipped for large graph.</p>"}
@@ -441,7 +441,12 @@
         });
         graph.adjacency = adjacency;
         graph.nodes.forEach((node) => { node.degree = adjacency.get(node.key).size; });
-        const stats = statsFor(graph.nodes, graph.edges);
+        const drawnNodes = graph.nodes.filter((node) => !graph.hide || node.matches);
+        const visibleKeys = new Set(drawnNodes.map((node) => node.key));
+        const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
+        const metricNodes = graph.hide ? drawnNodes : graph.nodes;
+        const metricEdges = graph.hide ? drawnEdges : graph.edges;
+        const stats = statsFor(metricNodes, metricEdges);
         graph.values = [...new Set(graph.nodes.map((node) => node.card[graph.colorAxis]).filter(Boolean))].sort();
         target.innerHTML = `
             <div class="qc-graph-tools">
@@ -458,9 +463,6 @@
             <div class="qc-graph-layout"><svg class="qc-graph-svg" viewBox="0 0 1000 640" role="img" aria-label="Graph of quantum algorithm cards"></svg><aside class="qc-graph-side"></aside></div>
         `;
         graph.svg = target.querySelector(".qc-graph-svg");
-        const drawnNodes = graph.nodes.filter((node) => !graph.hide || node.matches);
-        const visibleKeys = new Set(drawnNodes.map((node) => node.key));
-        const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
         const path = findPath();
         const pathEdges = new Set(path?.slice(1).map((key, index) => pair(path[index], key)) || []);
         graph.svg.innerHTML = `
@@ -511,7 +513,7 @@
                     );
                 }
             });
-            renderSide(target.querySelector(".qc-graph-side"), stats, options);
+            renderSide(target.querySelector(".qc-graph-side"), stats, options, metricNodes, metricEdges);
             restart(0.2);
         });
         graph.svg.addEventListener("pointercancel", () => {
@@ -550,7 +552,7 @@
         } else {
             setViewBox();
         }
-        renderSide(target.querySelector(".qc-graph-side"), stats, options);
+        renderSide(target.querySelector(".qc-graph-side"), stats, options, metricNodes, metricEdges);
         updatePositions();
         restart();
     }
