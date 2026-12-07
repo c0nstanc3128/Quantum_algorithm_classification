@@ -36,3 +36,28 @@
     window.addEventListener("hashchange", showPage);
     showPage();
 })();
+
+(() => {
+    function loadScript(source) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = source;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error(`Unable to load ${source}`));
+            document.head.append(script);
+        });
+    }
+
+    loadScript("links.js")
+        .then(() => loadScript("graph.js"))
+        .then(() => loadScript("submissions.js"))
+        .then(() => loadScript("card.js"))
+        .then(() => window.QuantumCards.init())
+        .catch((error) => {
+            console.error(error);
+            const message = document.createElement("p");
+            message.setAttribute("role", "alert");
+            message.textContent = `The collection could not start: ${error.message}`;
+            document.querySelector("main").prepend(message);
+        });
+})();

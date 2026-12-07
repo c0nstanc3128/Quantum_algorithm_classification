@@ -18,13 +18,25 @@
             >&#9776;</button>
             <nav id="site-navigation" class="side-menu" aria-label="Main navigation" hidden>
                 <a href="#intro">Quantum Algorithm Classification</a>
-                <a href="#filters">Filters</a>
                 <a href="#results">Browse cards</a>
                 <a href="#graph">Graph</a>
+                <a href="#filters">Filters</a>
                 <a href="#add">Add card</a>
                 <a href="#help">Help</a>
                 <a href="#references">References</a>
+                <a href="#community">Submissions &amp; tickets</a>
             </nav>
+
+            <section class="qc-mode-switch" aria-label="Data mode">
+                <label for="qc-data-mode">Data mode</label>
+                <select id="qc-data-mode">
+                    <option value="official">Verified</option>
+                    <option value="sandbox">Sandbox (local only)</option>
+                </select>
+                <p id="qc-mode-status" aria-live="polite"></p>
+                <p id="qc-official-link-row" hidden>Official data link: <a id="qc-official-link"></a></p>
+                <p id="qc-shared-link-row" hidden>Shared submissions and tickets: <a id="qc-shared-link"></a></p>
+            </section>
 
             <h1>Classification - Quantum edition</h1>
             <p>Explore and compare quantum algorithms by their properties and evidence.</p>
@@ -88,10 +100,10 @@
                         <label for="classification-value">Classification value</label>
                         
                         <input
-                        id="classification-value"
-                        name="classification-value"
-                        type="search"
-                        placeholder="Enter a category, technique, or other value"
+                            id="classification-value"
+                            name="classification-value"
+                            type="search"
+                            placeholder="Enter a category, technique, or other value"
                         >
                     </fieldset>
 
@@ -190,12 +202,16 @@
                         <option value="table">Table</option>
                     </select>
                 </section>
-
-                <p>No cards to display yet. Import a collection or add a card to get started.</p>
             </section>
             
             <section id="help" aria-labelledby="help-heading" hidden>
                 <h2 id="help-heading">Help</h2>
+                <details>
+                    <summary>There are two modes? What use are they?</summary>
+                    <p>
+                        [ToDo] add explenation
+                    </p>
+                </details>
                 <details>
                     <summary>How do filters work?</summary>
                     <p>
@@ -304,16 +320,56 @@
             </section>
 
             <section id="graph" aria-labelledby="graph" hidden>
-                GRAPHHHH
+                [ToDo] add into GRAPHHHH
+            </section>
+
+            <section id="community" aria-labelledby="community-heading" hidden>
+                <h2 id="community-heading">Submissions &amp; tickets</h2>
+                <p id="community-status" role="status" aria-live="polite">
+                    Submit a card, flag existing cards, or report an issue together in one submission.
+                </p>
+
+                <form id="community-form">
+                    <label for="community-title">Subject</label>
+                    <input id="community-title" name="title" type="text" required>
+                    <label for="community-details">Describe the submission or issue</label>
+                    <textarea id="community-details" name="details" rows="5" required></textarea>
+
+                    <fieldset>
+                        <legend>Flag existing cards (optional)</legend>
+                        <label for="community-search">Search cards by name, alias, or ID</label>
+                        <input id="community-search" type="search" autocomplete="off">
+                        <button id="community-select-matches" type="button" disabled>Select matching cards</button>
+                        <ul id="community-card-results" aria-label="Matching cards"></ul>
+                        <h3>Selected cards</h3>
+                        <ul id="community-selected-cards" aria-label="Cards included in this submission"></ul>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Attach a new card or collection (optional)</legend>
+                        <label for="community-card-file">Choose a .txt or .json file</label>
+                        <input id="community-card-file" name="file" type="file" accept=".txt,.json,text/plain,application/json">
+                        <label for="community-card-data">File contents</label>
+                        <textarea id="community-card-data" name="data" rows="8"></textarea>
+                    </fieldset>
+
+                    <button id="community-submit" type="submit">Submit</button>
+                </form>
+
+                <section aria-labelledby="community-list-heading">
+                    <h3 id="community-list-heading">Recent community submissions and tickets</h3>
+                    <ul id="community-list"></ul>
+                </section>
             </section>
 
             <section id="references" aria-labelledby="refs" hidden>
-                REFERENCES A AJOUTER
+                [ToDo] REFERENCES A AJOUTER
             </section>
 
         </main>
 
         <footer>
+            [ToDo] yeah ToDo
             <div>
                 <a href="/" aria-label="Your site name — home">Your Site Name</a>
                 <p>A short description of your website.</p>
