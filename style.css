@@ -1,5 +1,7 @@
 /* =========================================================
-   Variables — interface dense inspirée d'AO3, couleurs neutres
+   Variables — interface dense inspirée d'AO3
+   TOUTES les couleurs du fichier sont définies ici (clair)
+   et dans le bloc [data-theme="dark"] juste en dessous.
    ========================================================= */
 :root {
     --c-bg: #ffffff;
@@ -14,9 +16,15 @@
 
     --c-accent: #4f46e5;
     --c-accent-hover: #4338ca;
+    --c-on-accent: #ffffff;      /* texte sur les boutons indigo */
     --c-btn-top: #ffffff;
     --c-btn-bottom: #f1f3f6;
 
+    --c-shadow-inset: rgba(0, 0, 0, 0.06);
+    --c-shadow-btn: rgba(0, 0, 0, 0.05);
+
+    --menu-w: 230px;
+    --menu-speed: 0.2s;
     --radius: 0.25em;
     --pad-x: 1.25rem;
     --font: "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif;
@@ -37,18 +45,35 @@
 
     --c-accent: #818cf8;
     --c-accent-hover: #a5b4fc;
+    --c-on-accent: #0f1117;
     --c-btn-top: #242a37;
     --c-btn-bottom: #1d222d;
+
+    --c-shadow-inset: rgba(0, 0, 0, 0.3);
+    --c-shadow-btn: rgba(0, 0, 0, 0.3);
 }
 
+html { overflow-x: hidden; }
+
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
+    box-sizing: border-box;
+    transition: padding-left var(--menu-speed) ease, margin var(--menu-speed) ease;
     font-family: var(--font);
     font-size: 0.875rem;
     line-height: 1.45;
     color: var(--c-text);
     background: var(--c-bg);
 }
+
+/* Le contenu prend toute la hauteur dispo -> le footer est poussé en bas */
+body > main { flex: 1 0 auto; }
+body > header,
+body > footer { flex-shrink: 0; }
 
 /* =========================================================
    HEADER
@@ -135,13 +160,14 @@ body > header > p {
 }
 #menu-toggle:hover { background: var(--c-bar); }
 #menu-toggle[aria-expanded="true"] {
-    position: fixed;
-    top: 0.6rem;
-    left: var(--pad-x);
-    z-index: 101;
-    color: var(--c-text);
-    border-color: var(--c-border);
+    color: var(--c-accent);
+    border-color: var(--c-accent);
     background: var(--c-bg);
+}
+
+/* Menu ouvert : toute la page se décale de la largeur du menu */
+body:has(#menu-toggle[aria-expanded="true"]) {
+    padding-left: var(--menu-w);
 }
 
 /* Menu latéral */
@@ -152,13 +178,12 @@ body > header > p {
     z-index: 100;
     display: flex;
     flex-direction: column;
-    width: 230px;
+    width: var(--menu-w);
     height: 100vh;
-    padding: 3.25rem 0 1rem;
+    padding: 0.75rem 0 1rem;
     box-sizing: border-box;
-    background: var(--c-bg);
+    background: var(--c-head);
     border-right: 1px solid var(--c-border);
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
     overflow-y: auto;
 }
 .side-menu[hidden] { display: none; }
@@ -240,7 +265,7 @@ body > header select {
     background: var(--c-bg);
     border: 1px solid var(--c-border);
     border-radius: var(--radius);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+    box-shadow: inset 0 1px 2px var(--c-shadow-inset);
 }
 body > header select { height: 1.7rem; }
 
@@ -262,7 +287,7 @@ body > header input[type="file"]::file-selector-button {
     border: 1px solid var(--c-border);
     
     border-radius: var(--radius);
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 1px var(--c-shadow-btn);
     cursor: pointer;
 }
 body > header input[type="file"]::file-selector-button { margin-right: 0.4rem; }
@@ -277,13 +302,13 @@ body > header input[type="file"]::file-selector-button:hover {
 /* Boutons principaux : Search + Add card */
 body > header button[type="submit"],
 #add-card-button {
-    color: #fff;
+    color: var(--c-on-accent);
     background: var(--c-accent);
     border-color: var(--c-accent);
 }
 body > header button[type="submit"]:hover,
 #add-card-button:hover {
-    color: #fff;
+    color: var(--c-on-accent);
     background: var(--c-accent-hover);
 }
 
@@ -388,4 +413,12 @@ body > footer > p:last-child {
         padding-top: 0;
     }
     body > header input[type="search"] { max-width: none; }
+
+    /* Sur petit écran, la page glisse à droite (en partie hors écran)
+       au lieu d'être compressée dans l'espace restant */
+    body:has(#menu-toggle[aria-expanded="true"]) {
+        padding-left: 0;
+        margin-left: var(--menu-w);
+        margin-right: calc(-1 * var(--menu-w));
+    }
 }
