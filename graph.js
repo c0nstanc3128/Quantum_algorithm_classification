@@ -12,6 +12,8 @@
         to: null,
         nodes: [],
         edges: [],
+        layoutNodes: [],
+        layoutEdges: [],
         frame: 0,
         alpha: 0,
         hasFitted: false
@@ -41,13 +43,13 @@
     }
 
     function fit() {
-        if (!graph.nodes.length) {
+        if (!graph.layoutNodes.length) {
             graph.view = { x: 0, y: 0, width: 1000, height: 640 };
             setViewBox();
             return;
         }
-        const xs = graph.nodes.map((node) => node.x);
-        const ys = graph.nodes.map((node) => node.y);
+        const xs = graph.layoutNodes.map((node) => node.x);
+        const ys = graph.layoutNodes.map((node) => node.y);
         const x0 = Math.min(...xs) - 65;
         const x1 = Math.max(...xs) + 65;
         const y0 = Math.min(...ys) - 65;
@@ -63,7 +65,7 @@
 
     function updatePositions() {
         if (!graph.svg) return;
-        graph.edges.forEach((edge) => {
+        graph.layoutEdges.forEach((edge) => {
             const line = graph.svg.querySelector(`[data-edge="${CSS.escape(edge.key)}"]`);
             if (!line) return;
             line.setAttribute("x1", edge.from.x);
@@ -71,7 +73,7 @@
             line.setAttribute("x2", edge.to.x);
             line.setAttribute("y2", edge.to.y);
         });
-        graph.nodes.forEach((node) => {
+        graph.layoutNodes.forEach((node) => {
             const element = graph.svg.querySelector(`[data-node="${CSS.escape(node.key)}"]`);
             if (element) element.setAttribute("transform", `translate(${node.x},${node.y})`);
         });
@@ -79,7 +81,7 @@
 
     function tick() {
         graph.frame = 0;
-        const nodes = graph.nodes;
+        const nodes = graph.layoutNodes;
         if (!nodes.length) return;
         const alpha = graph.alpha;
         nodes.forEach((node) => { node.fx = 0; node.fy = 0; });
@@ -104,7 +106,7 @@
                 b.fy -= force * dy / d;
             }
         }
-        graph.edges.forEach((edge) => {
+        graph.layoutEdges.forEach((edge) => {
             const dx = edge.to.x - edge.from.x;
             const dy = edge.to.y - edge.from.y;
             const d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -270,7 +272,8 @@
     }
 
     function findPath() {
-        if (!graph.from || !graph.to || !graph.adjacency?.has(graph.from) || !graph.adjacency.has(graph.to)) return null;
+        if (!graph.from || !graph.to) return null;
+        if (!graph.adjacency?.has(graph.from) || !graph.adjacency.has(graph.to)) return [];
         const previous = new Map([[graph.from, null]]);
         const queue = [graph.from];
         while (queue.length) {
@@ -304,7 +307,7 @@
     }
 
     function renderSide(side, stats, options, metricNodes, metricEdges) {
-        const selected = graph.nodes.find((node) => node.key === graph.selected);
+        const selected = metricNodes.find((node) => node.key === graph.selected);
         const matches = graph.nodes.filter((node) => node.matches).length;
         side.innerHTML = `${selected
             ? `<h3>${esc(selected.card.name)}</h3><p>${esc(selected.deckName)} · ${selected.degree} connections</p>
@@ -361,17 +364,17 @@
         let mime;
         if (format === "csv") {
             const rows = [["source", "target", "weight", "type"]];
-            graph.edges.forEach((edge) => rows.push([
+            graph.layoutEdges.forEach((edge) => rows.push([
                 edge.from.card.id, edge.to.card.id, edge.weight, [...edge.types].join("+")
             ]));
             content = rows.map((row) => row.map(quote).join(",")).join("\r\n");
             mime = "text/csv";
         } else if (format === "dot") {
             const safe = (value) => String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-            content = `graph quantum {\n${graph.nodes.map((node) => `  "${safe(node.key)}" [label="${safe(node.card.name)}"];`).join("\n")}\n${graph.edges.map((edge) => `  "${safe(edge.from.key)}" -- "${safe(edge.to.key)}" [weight=${edge.weight}];`).join("\n")}\n}\n`;
+            content = `graph quantum {\n${graph.layoutNodes.map((node) => `  "${safe(node.key)}" [label="${safe(node.card.name)}"];`).join("\n")}\n${graph.layoutEdges.map((edge) => `  "${safe(edge.from.key)}" -- "${safe(edge.to.key)}" [weight=${edge.weight}];`).join("\n")}\n}\n`;
             mime = "text/vnd.graphviz";
         } else {
-            content = `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="name" for="node" attr.name="name" attr.type="string"/><key id="weight" for="edge" attr.name="weight" attr.type="double"/><graph edgedefault="undirected">${graph.nodes.map((node) => `<node id="${esc(node.key)}"><data key="name">${esc(node.card.name)}</data></node>`).join("")}${graph.edges.map((edge) => `<edge source="${esc(edge.from.key)}" target="${esc(edge.to.key)}"><data key="weight">${edge.weight}</data></edge>`).join("")}</graph></graphml>`;
+            content = `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="name" for="node" attr.name="name" attr.type="string"/><key id="weight" for="edge" attr.name="weight" attr.type="double"/><graph edgedefault="undirected">${graph.layoutNodes.map((node) => `<node id="${esc(node.key)}"><data key="name">${esc(node.card.name)}</data></node>`).join("")}${graph.layoutEdges.map((edge) => `<edge source="${esc(edge.from.key)}" target="${esc(edge.to.key)}"><data key="weight">${edge.weight}</data></edge>`).join("")}</graph></graphml>`;
             mime = "application/xml";
         }
         const blob = new Blob([content], { type: `${mime};charset=utf-8` });
@@ -444,6 +447,17 @@
         const drawnNodes = graph.nodes.filter((node) => !graph.hide || node.matches);
         const visibleKeys = new Set(drawnNodes.map((node) => node.key));
         const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
+        const visibleAdjacency = new Map(drawnNodes.map((node) => [node.key, new Set()]));
+        drawnEdges.forEach((edge) => {
+            visibleAdjacency.get(edge.from.key).add(edge.to.key);
+            visibleAdjacency.get(edge.to.key).add(edge.from.key);
+        });
+        drawnNodes.forEach((node) => {
+            node.degree = (graph.hide ? visibleAdjacency : adjacency).get(node.key).size;
+        });
+        graph.layoutNodes = drawnNodes;
+        graph.layoutEdges = drawnEdges;
+        graph.adjacency = graph.hide ? visibleAdjacency : adjacency;
         const metricNodes = graph.hide ? drawnNodes : graph.nodes;
         const metricEdges = graph.hide ? drawnEdges : graph.edges;
         const stats = statsFor(metricNodes, metricEdges);
