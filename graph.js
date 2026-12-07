@@ -140,16 +140,26 @@
     function makeEdges(nodes) {
         const byDeckId = new Map(nodes.map((node) => [`${node.deckId}::${node.card.id}`, node]));
         const edgeMap = new Map();
-        const add = (a, b, weight, type) => {
+        const add = (a, b, weight, type, sharedTags = []) => {
             if (a.key === b.key) return;
             const key = pair(a.key, b.key);
             let edge = edgeMap.get(key);
             if (!edge) {
-                edge = { key, from: a.key < b.key ? a : b, to: a.key < b.key ? b : a, weight: 0, types: new Set() };
+                edge = {
+                    key,
+                    from: a.key < b.key ? a : b,
+                    to: a.key < b.key ? b : a,
+                    weight: 0,
+                    types: new Set(),
+                    relatedLinks: new Map(),
+                    sharedTags: new Set()
+                };
                 edgeMap.set(key, edge);
             }
             edge.weight += weight;
             edge.types.add(type);
+            if (type === "related") edge.relatedLinks.set(`${a.key}\u0000${b.key}`, { from: a, to: b });
+            sharedTags.forEach((tag) => edge.sharedTags.add(tag));
         };
         if (graph.source !== "shared") {
             nodes.forEach((node) => {
@@ -166,15 +176,33 @@
         if (graph.source !== "related") {
             for (let i = 0; i < nodes.length; i += 1) {
                 for (let j = i + 1; j < nodes.length; j += 1) {
-                    let shared = 0;
-                    nodes[i].tags.forEach((tag) => {
-                        if (nodes[j].tags.has(tag)) shared += 1;
-                    });
-                    if (shared >= graph.minShared) add(nodes[i], nodes[j], shared, "shared");
+                    const sharedTags = [...nodes[i].tags].filter((tag) => nodes[j].tags.has(tag));
+                    if (sharedTags.length >= graph.minShared) {
+                        add(nodes[i], nodes[j], sharedTags.length, "shared", sharedTags);
+                    }
                 }
             }
         }
         return [...edgeMap.values()];
+    }
+
+    function edgeExplanation(edge) {
+        const details = [];
+        if (edge.relatedLinks.size) {
+            const links = [...edge.relatedLinks.values()]
+                .map(({ from, to }) => `${from.card.name} → ${to.card.name}`);
+            details.push(`Related link${links.length === 1 ? "" : "s"}: ${links.join("; ")}`);
+        }
+        if (edge.sharedTags.size) {
+            const labels = new Map(graph.options.axes.map(([key, label]) => [key, label]));
+            const tags = [...edge.sharedTags].sort().map((tag) => {
+                const separator = tag.indexOf("::");
+                const axis = tag.slice(0, separator);
+                return `${labels.get(axis) ?? axis}: ${tag.slice(separator + 2)}`;
+            });
+            details.push(`Shared classification${tags.length === 1 ? "" : "s"}: ${tags.join("; ")}`);
+        }
+        return details.join(" · ");
     }
 
     function statsFor(nodes, edges) {
@@ -480,7 +508,10 @@
         const path = findPath();
         const pathEdges = new Set(path?.slice(1).map((key, index) => pair(path[index], key)) || []);
         graph.svg.innerHTML = `
-            <g>${drawnEdges.map((edge) => `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/>`).join("")}</g>
+            <g>${drawnEdges.map((edge) => {
+                const explanation = esc(edgeExplanation(edge));
+                return `<line data-edge="${esc(edge.key)}" tabindex="0" aria-label="${explanation}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}><title>${explanation}</title></line>`;
+            }).join("")}</g>
             <g>${drawnNodes.map((node) => `<g class="qc-graph-node" data-node="${esc(node.key)}" transform="translate(${node.x},${node.y})" opacity="${node.matches ? 1 : .16}">
                 <circle r="${6 + Math.min(10, node.degree * 1.2)}" fill="${color(node.card[graph.colorAxis], graph.values)}" stroke="currentColor" stroke-width="1.5"></circle>
                 <text y="${19 + Math.min(10, node.degree * 1.2)}" text-anchor="middle" font-size="11" fill="currentColor" display="${graph.nodes.length <= 45 || node.key === graph.selected ? "inline" : "none"}" pointer-events="none" paint-order="stroke" stroke="Canvas" stroke-width="3">${esc(node.card.name)}</text>
