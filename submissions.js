@@ -6,12 +6,55 @@
         return window.QuantumLinks?.sharedDataApi;
     }
 
-    function requireApiUrl() {
-        const url = apiUrl();
-        if (!url || url === "NO LINKS") {
-            throw new Error("Set sharedDataApi in links.js to the writable community API.");
+    function issueUrl() {
+        return window.QuantumLinks?.submissionIssueUrl;
+    }
+
+    function issueBody(item) {
+        const lines = [
+            item.details,
+            "",
+            "## Submission details",
+            `- Type: ${item.type}`,
+            `- Created: ${item.createdAt}`
+        ];
+
+        if (item.flaggedCards.length) {
+            lines.push("", "## Flagged cards");
+            item.flaggedCards.forEach((card) => {
+                lines.push(`- ${card.cardName} (${card.cardId}) — ${card.deckName} [${card.deckId}]`);
+            });
         }
-        return url;
+
+        if (item.attachment) {
+            lines.push("", `## Attachment: ${item.attachment.filename}`);
+            lines.push("```");
+            const content = item.attachment.content.length > 15000
+                ? `${item.attachment.content.slice(0, 15000)}\n\n[Attachment truncated to 15,000 characters.]`
+                : item.attachment.content;
+            lines.push(content);
+            lines.push("```");
+        }
+
+        return lines.join("\n");
+    }
+
+    function openSubmissionIssue(item) {
+        const url = issueUrl();
+        if (!url) {
+            throw new Error("Set submissionIssueUrl in links.js to the GitHub issue form.");
+        }
+        const params = new URLSearchParams({
+            title: item.title,
+            body: issueBody(item)
+        });
+        const link = document.createElement("a");
+        link.href = `${url}?${params.toString()}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        document.body.append(link);
+        link.click();
+        link.remove();
     }
 
     function cardRecords() {
@@ -190,37 +233,21 @@
         });
     }
 
-    async function submitItem(form, item) {
+    function submitItem(form, item) {
         const button = form.querySelector('button[type="submit"]');
         button.disabled = true;
         $("#community-status").textContent = "Submitting…";
         try {
-            const response = await fetch(requireApiUrl(), {
-                method: "POST",
-                headers: {
-                    "Accept": "application/json",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(item)
-            });
-            if (!response.ok) {
-                throw new Error(`The community API returned HTTP ${response.status}.`);
-            }
+            openSubmissionIssue(item);
             form.reset();
             selectedCards.clear();
             renderCardResults();
             renderSelectedCards();
-            $("#community-status").textContent = "Submission received.";
-            try {
-                await loadItems();
-            } catch (error) {
-                console.error("The submission was accepted, but community activity could not be refreshed.", error);
-                $("#community-status").textContent =
-                    "Submission received, but the activity list could not be refreshed.";
-            }
+            $("#community-status").textContent =
+                "GitHub issue draft opened. Submit the issue on GitHub to publish it.";
         } catch (error) {
             console.error("Could not submit the community item.", error);
-            $("#community-status").textContent = "Submission failed. Your draft is still here.";
+            $("#community-status").textContent = "The GitHub submission form could not be opened.";
         } finally {
             button.disabled = false;
         }
@@ -228,35 +255,34 @@
 
     async function loadItems() {
         const url = apiUrl();
-        if (!url || url === "NO LINKS") return;
-        const response = await fetch(url, {
+        if (!url) return;
+        const response = await fetch(`${url}?state=open&per_page=20`, {
             headers: { "Accept": "application/json" }
         });
         if (!response.ok) {
-            throw new Error(`The community API returned HTTP ${response.status}.`);
+            throw new Error(`The GitHub issues API returned HTTP ${response.status}.`);
         }
         const data = await response.json();
-        if (!data || !Array.isArray(data.submissions)) {
-            throw new Error("The community API must return a submissions array.");
-        }
+        if (!Array.isArray(data)) throw new Error("The GitHub issues API did not return an array.");
 
         const list = $("#community-list");
         list.replaceChildren();
-        const entries = data.submissions.map((item) => {
-            const flagged = Array.isArray(item.flaggedCards) && item.flaggedCards.length
-                ? ` · ${item.flaggedCards.length} flagged card(s)`
-                : "";
-            const attachment = item.attachment?.filename ? ` · ${item.attachment.filename}` : "";
-            return `${item.title || "Community submission"}${flagged}${attachment}`;
-        });
+        const entries = data
+            .filter((item) => !item.pull_request)
+            .map((item) => ({ title: item.title || "Community submission", url: item.html_url }));
         if (!entries.length) {
             const empty = document.createElement("li");
             empty.textContent = "No community items yet.";
             list.append(empty);
         } else {
-            entries.forEach((label) => {
+            entries.forEach((entry) => {
                 const row = document.createElement("li");
-                row.textContent = label;
+                const link = document.createElement("a");
+                link.href = entry.url;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent = entry.title;
+                row.append(link);
                 list.append(row);
             });
         }

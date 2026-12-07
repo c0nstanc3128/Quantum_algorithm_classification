@@ -1,7 +1,7 @@
 (() => {
-    // CORS-enabled GET returns { submissions: [] }; POST accepts one unified submission.
     window.QuantumLinks = Object.freeze({
-        officialData: "Quantum_algorithm_classification/quantum_algorithm_cards_v5_merged.json",
-        sharedDataApi: "NO LINKS"
+        officialData: "quantum_algorithm_cards_v5_merged.json",
+        sharedDataApi: "https://api.github.com/repos/c0nstanc3128/Quantum_algorithm_classification/issues",
+        submissionIssueUrl: "https://github.com/c0nstanc3128/Quantum_algorithm_classification/issues/new"
     });
 })();

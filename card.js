@@ -240,6 +240,14 @@
                     normalizeDeck(item, `Sandbox deck ${index + 1}`)
                 );
                 parsed.active = Math.max(0, Math.min(Number(parsed.active) || 0, parsed.decks.length - 1));
+                const onlyPlaceholder = parsed.decks.length === 1
+                    && parsed.decks[0].name === "Verified collection"
+                    && parsed.decks[0].algorithms.length === 0;
+                if (onlyPlaceholder) {
+                    const initialCopy = clone(officialState);
+                    localStorage.setItem(SANDBOX_KEY, JSON.stringify(initialCopy));
+                    return initialCopy;
+                }
                 return parsed;
             }
         } catch (error) {
@@ -251,15 +259,35 @@
 
     function loadModePreference() {
         try {
-            return localStorage.getItem(MODE_KEY) === "sandbox" ? "sandbox" : "official";
+            return localStorage.getItem(MODE_KEY) === "sandbox" ? "sandbox" : "verified";
         } catch (error) {
             console.error("Could not read the selected data mode.", error);
-            return "official";
+            return "verified";
         }
     }
 
-    const officialData = loadState();
-    const sandboxData = loadSandboxState(officialData);
+    async function loadOfficialState() {
+        const response = await fetch(LINKS.officialData);
+        if (!response.ok) {
+            throw new Error(`Could not load the official collection (HTTP ${response.status}).`);
+        }
+        const parsed = await response.json();
+        if (!parsed || typeof parsed !== "object") {
+            throw new Error("The official collection is not valid JSON.");
+        }
+        return {
+            decks: [normalizeDeck({
+                name: parsed.metadata?.title || "Verified collection",
+                metadata: parsed.metadata,
+                categories: parsed.categories,
+                algorithms: parsed.algorithms
+            }, "Verified collection")],
+            active: 0
+        };
+    }
+
+    const officialData = { decks: [emptyDeck("Verified collection")], active: 0 };
+    const sandboxData = clone(officialData);
     const initialMode = loadModePreference();
     const state = {
         mode: initialMode,
@@ -464,14 +492,13 @@
     function setupLinkDisplays() {
         [
             ["#qc-official-link", "#qc-official-link-row", LINKS.officialData],
-            ["#qc-shared-link", "#qc-shared-link-row", LINKS.sharedDataApi]
+            ["#qc-shared-link", "#qc-shared-link-row", LINKS.submissionIssueUrl]
         ].forEach(([linkSelector, rowSelector, url]) => {
             const link = $(linkSelector);
             const row = $(rowSelector);
             if (!link || !row) {
                 throw new Error("A configured link display is missing from index.html.");
             }
-            if (url === "NO LINKS") return;
             link.href = url;
             link.textContent = url;
             row.hidden = false;
@@ -484,18 +511,18 @@
         if (modeSelect) modeSelect.value = state.mode;
         $("#qc-mode-status").textContent = sandbox
             ? "An editable copy of the official collection. Sandbox changes are saved in this browser only; import, edit, create, and export here."
-            : "Read-only preview using the repository's latest collection.";
+            : "Verified collection from the repository. Export is available; editing and importing require Sandbox mode.";
         $("#import-file").disabled = !sandbox;
         $("#add-card-button").disabled = !sandbox;
         const importLabel = document.querySelector('label[for="import-file"]');
         importLabel.textContent = sandbox ? "Import a JSON file" : "Import JSON (Sandbox only)";
         const addLink = document.querySelector('#site-navigation a[href="#add"]');
         addLink.textContent = sandbox ? "Add card" : "Add card (Sandbox only)";
-        $("#qc-export-button").disabled = !sandbox;
+        $("#qc-export-button").disabled = false;
     }
 
     function setMode(mode) {
-        if (mode !== "official" && mode !== "sandbox") {
+        if (mode !== "verified" && mode !== "sandbox") {
             console.error(`Unknown data mode: ${mode}`);
             return;
         }
@@ -1442,10 +1469,6 @@
     }
 
     function exportDeck() {
-        if (state.mode !== "sandbox") {
-            alert("Export is available in Sandbox mode. Switch modes to export your data.");
-            return;
-        }
         const scope = prompt("Export scope: card, filtered, deck, or all", "all");
         if (!scope) return;
         const selectedScope = scope.toLowerCase();
@@ -1653,7 +1676,15 @@
         }
     }
 
-    function init() {
+    async function init() {
+        try {
+            state.officialData = await loadOfficialState();
+            state.sandboxData = loadSandboxState(state.officialData);
+            state.data = state.mode === "sandbox" ? state.sandboxData : state.officialData;
+        } catch (error) {
+            console.error("Could not load the repository collection.", error);
+            alert("The verified collection could not be loaded. Switch to Sandbox to import or use local data.");
+        }
         setupThemeToggle();
         state.graphApi = window.QuantumGraph;
         state.currentId = cards()[0]?.id ?? null;
