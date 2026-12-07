@@ -1,8 +1,3 @@
-/* =========================================================
-   Variables — interface dense inspirée d'AO3
-   TOUTES les couleurs du fichier sont définies ici (clair)
-   et dans le bloc [data-theme="dark"] juste en dessous.
-   ========================================================= */
 :root {
     --c-bg: #ffffff;
     --c-text: #1d2939;
@@ -31,7 +26,6 @@
     --font-title: Georgia, "Times New Roman", serif;
 }
 
-/* Mode sombre (activé par card.js via data-theme sur <html>) */
 [data-theme="dark"] {
     --c-bg: #0f1117;
     --c-text: #e6e8ee;
@@ -70,16 +64,10 @@ body {
     background: var(--c-bg);
 }
 
-/* Le contenu prend toute la hauteur dispo -> le footer est poussé en bas */
 body > main { flex: 1 0 auto; }
 body > header,
 body > footer { flex-shrink: 0; }
 
-/* =========================================================
-   HEADER
-   Ligne 1-2 : bandeau (burger, titre, mode)
-   Ligne 3   : barre grise (recherche + actions)
-   ========================================================= */
 body > header {
     position: relative;
     display: grid;
@@ -204,31 +192,53 @@ body:has(#menu-toggle[aria-expanded="true"]) {
     color: var(--c-accent);
 }
 
-/* Mode de données */
+/* Mode de données : bloc rangé en colonne fixe
+   ligne 1 : "Data mode" [select] [thème]
+   dessous : infos en petite note, alignées à gauche */
 .qc-mode-switch {
     grid-area: mode;
-    display: flex;
-    flex-wrap: wrap;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    max-width: 30rem;
+    column-gap: 0.4rem;
+    width: 24rem;
+    max-width: 100%;
     margin-bottom: 0.6rem;
     font-size: 0.75rem;
     color: var(--c-head-muted);
 }
+.qc-mode-switch select { width: 100%; }
+.qc-mode-switch .qc-theme-toggle { order: 0; }
+
+/* Lignes d'info : sous les contrôles, avec un filet à gauche */
 .qc-mode-switch p {
     order: 1;
-    flex-basis: 100%;
+    grid-column: 1 / -1;
     margin: 0;
-    text-align: right;
+    padding: 0.1rem 0 0.1rem 0.6rem;
+    border-left: 2px solid var(--c-border);
     font-size: 0.7rem;
-    line-height: 1.3;
+    line-height: 1.4;
 }
+.qc-mode-switch p:not([hidden]):not(:empty) ~ p { padding-top: 0; }
+#qc-mode-status { margin-top: 0.5rem; }
 .qc-mode-switch p:empty { display: none; }
+
+/* Lignes avec lien : sur une ligne, URL tronquée avec "…" */
+#qc-official-link-row,
+#qc-shared-link-row {
+    display: flex;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+#qc-official-link-row[hidden],
+#qc-shared-link-row[hidden] { display: none; }
 .qc-mode-switch a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--c-accent);
-    overflow-wrap: anywhere;
 }
 
 /* Recherche */
@@ -402,11 +412,10 @@ body > footer > p:last-child {
     }
     body > header::after { grid-row: 4 / 6; }
     .qc-mode-switch {
-        justify-content: flex-start;
-        max-width: none;
+        justify-self: stretch;
+        width: auto;
         margin-top: 0.4rem;
     }
-    .qc-mode-switch p { text-align: left; }
     body > header section[aria-label="Card collection actions"] {
         justify-content: flex-start;
         margin-top: 0;
