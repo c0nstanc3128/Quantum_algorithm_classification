@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Base — reset, form controls and small reusable utilities
+   ========================================================================== */
+
+/* The `hidden` attribute must win over any `display` set below (e.g. label). */
+[hidden] {
+    display: none !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--tx);
+    font: 15px/1.5 system-ui, sans-serif;
+    height: 100vh;
+    height: 100dvh; /* mobile: excludes the browser toolbars */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Drag & drop of JSON files anywhere on the page */
+.dz {
+    outline: 3px dashed var(--ac);
+    outline-offset: -8px;
+}
+
+a {
+    color: var(--ac);
+}
+
+a.rel {
+    cursor: pointer;
+}
+
+/* ---------- Form controls ---------- */
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    color: inherit;
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--ac);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--mu);
+}
+
+label input,
+label textarea,
+label select {
+    width: 100%;
+    margin-top: 3px;
+    text-transform: none;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* ---------- Buttons ---------- */
+
+.pri {
+    background: var(--ac);
+    color: #fff;
+    border-color: var(--ac);
+}
+
+.dng {
+    color: var(--dg);
+}
+
+/* Segmented control (Grid | Table) */
+.seg {
+    display: inline-flex;
+}
+
+.seg button:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.seg button:last-child {
+    border-radius: 0 6px 6px 0;
+    margin-left: -1px;
+}
+
+/* Inline label + control ("Sort [select]") */
+.inl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    text-transform: none;
+    color: var(--mu);
+}
+
+.inl select {
+    width: auto;
+    margin: 0;
+}
+
+/* ---------- Toolbars ---------- */
+
+.bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.bar .sp {
+    flex: 1;
+}
+
+/* ---------- Text, pills, colour dots ---------- */
+
+.hint {
+    color: var(--mu);
+    font-size: 13px;
+}
+
+.hint.warn {
+    color: var(--dg);
+}
+
+.pill {
+    display: inline-block;
+    font-size: 12px;
+    padding: 1px 9px;
+    border-radius: 99px;
+    background: var(--a2);
+    margin: 0 6px 6px 0;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.sw {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* Text-like button ("Clear all") */
+.link-btn {
+    border: 0;
+    background: none;
+    color: var(--ac);
+    padding: 2px 6px;
+    text-decoration: underline;
+}
+
+/* Empty deck message */
+.empty {
+    max-width: 520px;
+    margin: 12vh auto;
+    text-align: center;
+    color: var(--mu);
+}

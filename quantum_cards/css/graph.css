@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Graph — controls, legend / tag chips, SVG network and side panel
+   ========================================================================== */
+
+.gwrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 460px;
+}
+
+/* ---------- Collapsible options ---------- */
+
+.gopts {
+    margin-bottom: 4px;
+}
+
+.gopts > summary {
+    width: max-content;
+    cursor: pointer;
+    padding: 2px 0 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+.gopts > summary:hover {
+    color: var(--ac);
+}
+
+/* ---------- Controls row ---------- */
+
+.gctl {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.gctl label {
+    margin: 0;
+    font-size: 11px;
+}
+
+.gctl label input,
+.gctl label select {
+    width: auto;
+    display: block;
+    font-size: 14px;
+}
+
+.gctl label input[type=checkbox] {
+    display: inline;
+}
+
+.gctl .inline-check {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding-bottom: 7px;
+}
+
+#gmin {
+    width: 70px;
+}
+
+/* ---------- Tag chips (legend + filter panel) ---------- */
+
+.gtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin-bottom: 6px;
+    align-items: center;
+}
+
+.gtags details {
+    max-width: 440px;
+}
+
+.gtags summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--mu);
+    padding: 2px 0;
+}
+
+.gleg {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
+
+.chip {
+    padding: 1px 9px;
+    margin: 2px 3px 2px 0;
+    border-radius: 99px;
+    font-size: 13px;
+}
+
+.chip small {
+    color: var(--mu);
+}
+
+.chip.on {
+    background: var(--ac);
+    color: #fff;
+    border-color: var(--ac);
+}
+
+.chip.on small {
+    color: #fff;
+}
+
+/* ---------- SVG network ---------- */
+
+/* Canvas = SVG + floating zoom buttons */
+.gcanvas {
+    position: relative;
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+#gsvg {
+    flex: 1;
+    min-height: 380px;
+    width: 100%;
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    touch-action: none; /* pinch / pan are handled in JS */
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.gzoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gzoom button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+
+/* Lines keep the same on-screen thickness at any zoom level */
+#gsvg line,
+#gsvg .cluster-bg {
+    vector-effect: non-scaling-stroke;
+}
+
+#gsvg .node {
+    cursor: pointer;
+}
+
+/* Invisible, larger tap target around each node */
+#gsvg .hit {
+    fill: transparent;
+}
+
+/* Base sizes must match LABEL_FONT / CLUSTER_FONT in js/graph-layout.js.
+   Labels are scaled from JS so they stay readable when zoomed out:
+   --sl = label scale, --lr = label scale relative to the (already scaled) node. */
+#gsvg .node-label {
+    font-size: calc(11.5px * var(--lr, 1));
+    fill: var(--tx);
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: var(--pn);
+    stroke-width: calc(3px * var(--lr, 1));
+}
+
+/* "Group by" bubbles */
+#gsvg .cluster-bg {
+    fill: var(--a2);
+    fill-opacity: .45;
+    stroke: var(--bd);
+    stroke-width: 1.5;
+}
+
+#gsvg .cluster-title {
+    font-size: calc(15px * var(--sl, 1));
+    font-weight: 600;
+    fill: var(--tx);
+    paint-order: stroke;
+    stroke: var(--pn);
+    stroke-width: calc(4px * var(--sl, 1));
+}
+
+#gsvg .cluster-title.is-filter {
+    cursor: pointer;
+}
+
+#gsvg .cluster-count {
+    fill: var(--mu);
+    font-weight: 400;
+}
+
+#gsvg .empty-graph {
+    fill: var(--mu);
+}
+
+/* ---------- Side panel (inside the inspector) ---------- */
+
+.badges {
+    margin-top: 4px;
+}
+
+.bar.node-actions {
+    margin: 8px 0 0;
+}
+
+.bar.export-actions {
+    margin: 4px 0 0;
+}
+
+.f b.path-length {
+    display: inline;
+    text-transform: none;
+}
+
+.clear-path {
+    margin-top: 6px;
+}
+
+.rank-list {
+    margin: 2px 0;
+    padding-left: 20px;
+}

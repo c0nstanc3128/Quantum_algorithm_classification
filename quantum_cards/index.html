@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>Quantum Algorithm Cards</title>
+
+        <!-- Styles: tokens → base → layout → components → breakpoints -->
+        <link rel="stylesheet" href="css/theme.css">
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/cards.css">
+        <link rel="stylesheet" href="css/graph.css">
+        <link rel="stylesheet" href="css/dialog.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+        <!-- Scripts: executed in this order once the page is parsed (defer) -->
+        <script src="js/utils.js" defer></script>
+        <script src="js/config.js" defer></script>
+        <script src="js/state.js" defer></script>
+        <script src="js/model.js" defer></script>
+        <script src="js/theme.js" defer></script>
+        <script src="js/dialog.js" defer></script>
+        <script src="js/responsive.js" defer></script>
+        <script src="js/filters.js" defer></script>
+        <script src="js/card-view.js" defer></script>
+        <script src="js/browse.js" defer></script>
+        <script src="js/editor.js" defer></script>
+        <script src="js/decks.js" defer></script>
+        <script src="js/import.js" defer></script>
+        <script src="js/export.js" defer></script>
+        <script src="js/graph-analysis.js" defer></script>
+        <script src="js/graph-layout.js" defer></script>
+        <script src="js/graph-view.js" defer></script>
+        <script src="js/graph-panel.js" defer></script>
+        <script src="js/app.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1 id="theme" title="Tap to change theme">Quantum cards</h1>
+
+            <input id="q" type="search" placeholder="Search all fields in this deck…" aria-label="Search all fields in this deck">
+
+            <!-- Small screens: the actions below collapse behind this button -->
+            <button
+                id="menu-toggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="More actions"
+                aria-controls="header-actions"
+                aria-expanded="false"
+            >&#9776;</button>
+
+            <div id="header-actions" class="header-actions">
+                <select id="ax" title="Filter axis" aria-label="Filter axis"></select>
+                <select id="cat" title="Filter value" aria-label="Filter value"></select>
+
+                <button id="imp" type="button">Import JSON…</button>
+                <button id="exp" type="button">Export…</button>
+                <button id="add" type="button" class="pri">+ Add card</button>
+                <input id="file" type="file" accept=".json,application/json" multiple hidden>
+
+                <div class="row2">
+                    <span>Deck</span>
+                    <select id="deck" title="Current deck" aria-label="Current deck"></select>
+                    <button id="dnew" type="button">+ New deck</button>
+                    <button id="dren" type="button">Rename</button>
+                    <button id="ddel" type="button" class="dng">Delete deck</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Filter panel: docked column on wide screens, drawer elsewhere -->
+            <aside id="fp" aria-label="Filters">
+                <div class="fp-head">
+                    <h2>Filters</h2>
+                    <button class="fp-close" type="button" data-action="filters-close" aria-label="Close filters">&#10005;</button>
+                </div>
+
+                <div class="fp-body">
+                    <p id="fsum" class="fsum hint" aria-live="polite"></p>
+
+                    <section class="fsec" aria-labelledby="ftags-heading">
+                        <h3 id="ftags-heading">Classification tags</h3>
+                        <input id="ftag" type="search" placeholder="Find a tag (e.g. NISQ, Grover…)" aria-label="Find a classification tag">
+                        <label class="inl">Match
+                            <select id="fmode">
+                                <option value="any">any selected tag</option>
+                                <option value="all">all selected tags</option>
+                            </select>
+                        </label>
+                        <div id="fchips" class="gtags"></div>
+                    </section>
+
+                    <section class="fsec" aria-labelledby="fmore-heading">
+                        <h3 id="fmore-heading">More filters</h3>
+                        <div class="frow">
+                            <div class="fyears">
+                                <label>Year from
+                                    <input id="fy0" type="number" inputmode="numeric">
+                                </label>
+                                <label>Year to
+                                    <input id="fy1" type="number" inputmode="numeric">
+                                </label>
+                            </div>
+
+                            <label>Confidence
+                                <span class="ck">
+                                    <label><input type="checkbox" data-c="high">high</label>
+                                    <label><input type="checkbox" data-c="medium">medium</label>
+                                    <label><input type="checkbox" data-c="low">low</label>
+                                </span>
+                            </label>
+
+                            <label>Speedup proven
+                                <select id="fpr">
+                                    <option value="">any</option>
+                                    <option value="true">proven</option>
+                                    <option value="false">not proven</option>
+                                    <option value="other">conditional / other</option>
+                                </select>
+                            </label>
+
+                            <label>Related links
+                                <select id="frl">
+                                    <option value="">any</option>
+                                    <option value="yes">has links</option>
+                                    <option value="no">none (orphans)</option>
+                                </select>
+                            </label>
+
+                            <label>References
+                                <select id="frf">
+                                    <option value="">any</option>
+                                    <option value="yes">has references</option>
+                                    <option value="no">none</option>
+                                </select>
+                            </label>
+
+                            <label>Status contains
+                                <input id="fst" type="text">
+                            </label>
+                        </div>
+                    </section>
+
+                    <button id="fclr" type="button">Clear all filters</button>
+                </div>
+
+                <!-- Drawer only: close and go back to the results -->
+                <div class="fp-foot">
+                    <button id="fp-apply" class="pri" type="button" data-action="filters-close">Show cards</button>
+                </div>
+            </aside>
+            <div class="fp-backdrop" data-action="filters-close"></div>
+
+            <!-- Centre: tabs + active filters + current view -->
+            <div id="center">
+                <nav id="tabs" aria-label="Views">
+                    <button class="tab" type="button" data-tab="browse">Browse</button>
+                    <button class="tab" type="button" data-tab="graph">Graph</button>
+                    <button class="tab" type="button" data-tab="edit">Edit</button>
+                    <span class="sp"></span>
+                    <button id="fbtn" class="tb" type="button" aria-controls="fp" aria-expanded="false">Filters</button>
+                    <button id="ibtn" class="tb" type="button" aria-controls="insp">Inspector</button>
+                </nav>
+                <div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div>
+                <section id="pane"></section>
+            </div>
+
+            <!-- Inspector: resizable column on desktop, bottom sheet on small screens -->
+            <div id="split" title="Drag to resize"></div>
+            <aside id="insp" aria-label="Inspector">
+                <div class="sheet-head">
+                    <span class="sheet-grip" aria-hidden="true"></span>
+                    <button type="button" class="fp-close" data-action="sheet-close" aria-label="Close details">&#10005;</button>
+                </div>
+                <div id="insp-body"></div>
+            </aside>
+        </main>
+
+        <datalist id="cats"></datalist>
+        <dialog id="dlg"></dialog>
+
+        <!-- Graph tab skeleton (cloned by js/graph-view.js) -->
+        <template id="tpl-graph">
+            <div class="gwrap">
+                <details id="gopts" class="gopts">
+                    <summary>Graph options</summary>
+                    <div class="gctl">
+                        <label>Edges
+                            <select id="gsrc">
+                                <option value="rel">Related links</option>
+                                <option value="tag">Shared tags</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </label>
+                        <label>Min shared tags
+                            <input id="gmin" type="number" min="1" max="6" inputmode="numeric">
+                        </label>
+                        <label>Colour by
+                            <select id="gcol"></select>
+                        </label>
+                        <label>Ring by
+                            <select id="grng"><option value="">— none —</option></select>
+                        </label>
+                        <label>Group by
+                            <select id="ggrp"><option value="">— none (free layout) —</option></select>
+                        </label>
+                        <label>Labels
+                            <select id="glab">
+                                <option value="auto">auto (no overlap)</option>
+                                <option value="all">all</option>
+                                <option value="none">selection only</option>
+                            </select>
+                        </label>
+                        <label>Scope
+                            <select id="gsco">
+                                <option value="deck">This deck</option>
+                                <option value="all">All decks</option>
+                            </select>
+                        </label>
+                        <label class="inline-check"><input id="ghid" type="checkbox"> Hide non-matching</label>
+                        <button id="gclr" type="button">Clear filters</button>
+                        <button id="grst" type="button">Re-layout</button>
+                        <button id="gfit" type="button">Fit view</button>
+                    </div>
+                </details>
+                <div class="hint" id="gsum"></div>
+                <div class="gtags" id="gleg"></div>
+                <div class="gcanvas">
+                    <svg id="gsvg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
+                    <div class="gzoom" role="group" aria-label="Zoom">
+                        <button type="button" data-action="graph-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                        <button type="button" data-action="graph-zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+                        <button type="button" data-action="graph-fit" aria-label="Fit view" title="Fit view">&#10530;</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </body>
+</html>

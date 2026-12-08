@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Layout — header, filter panel, tabs, centre pane, splitter, inspector
+   (desktop first; breakpoints live in responsive.css)
+   ========================================================================== */
+
+/* ---------- Header ---------- */
+
+header {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--pn);
+}
+
+/* The title doubles as the theme switch */
+h1 {
+    font-size: 16px;
+    margin: 0 8px 0 0;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+h1:hover {
+    opacity: .9;
+    transform: scale(1.05);
+}
+
+#q {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Desktop: the actions group does not create a box, its children sit in the header row */
+.header-actions {
+    display: contents;
+}
+
+/* Only shown on small screens */
+.menu-toggle {
+    display: none;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Second header row: deck management */
+.row2 {
+    flex-basis: 100%;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed var(--bd);
+}
+
+.row2 span {
+    color: var(--mu);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+#deck {
+    min-width: 200px;
+}
+
+/* ---------- Main area: [filters] [centre] [splitter] [inspector] ---------- */
+
+main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+/* ---------- Filter panel ---------- */
+
+#fp {
+    width: 290px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: 1px solid var(--bd);
+    background: var(--pn);
+}
+
+.fp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 8px 14px;
+    border-bottom: 1px solid var(--bd);
+}
+
+.fp-head h2 {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+/* Round "✕" close button (filters drawer, details sheet) */
+.fp-close {
+    border: 0;
+    background: none;
+    font-size: 16px;
+    line-height: 1;
+    padding: 6px 9px;
+    border-radius: 99px;
+}
+
+.fp-close:hover:not(:disabled) {
+    background: var(--a2);
+}
+
+.fp-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 14px;
+    overscroll-behavior: contain;
+}
+
+/* Drawer only (see responsive.css) */
+.fp-foot,
+.fp-backdrop {
+    display: none;
+}
+
+.fsum {
+    margin: 0 0 12px;
+}
+
+.fsec {
+    margin-bottom: 16px;
+}
+
+.fsec h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+#ftag {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.fsec > .inl {
+    margin-bottom: 8px;
+}
+
+.frow {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.frow label {
+    margin: 0;
+    font-size: 11px;
+}
+
+.frow label input:not([type=checkbox]),
+.frow label select {
+    width: 100%;
+    display: block;
+    font-size: 14px;
+}
+
+/* Year from / to side by side */
+.fyears {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* Confidence checkboxes */
+.ck {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+}
+
+.ck label {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    text-transform: none;
+    font-size: 14px;
+    color: var(--tx);
+}
+
+.ck label input {
+    display: inline;
+    margin: 0;
+}
+
+/* ---------- Centre column: tabs + active filters + pane ---------- */
+
+#center {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#tabs {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--pn);
+    flex-wrap: wrap;
+}
+
+#tabs .tab {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 9px 16px;
+    background: none;
+}
+
+#tabs .tab.on {
+    border-bottom-color: var(--ac);
+    color: var(--ac);
+    font-weight: 600;
+}
+
+#tabs .sp {
+    flex: 1;
+}
+
+#tabs .tb {
+    margin: 4px 0 4px 6px;
+}
+
+/* Removable chips summarising every active filter */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--pn);
+}
+
+.active-filters .chip {
+    margin: 0;
+}
+
+.chip-x {
+    margin-left: 4px;
+    opacity: .85;
+}
+
+#pane {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 16px 20px;
+}
+
+/* ---------- Splitter + inspector ---------- */
+
+#split {
+    width: 6px;
+    flex: none;
+    cursor: col-resize;
+    background: var(--bd);
+}
+
+#split:hover,
+#split.drag {
+    background: var(--ac);
+}
+
+/* Width set from JS via --iw */
+#insp {
+    width: var(--iw, 420px);
+    flex: none;
+    overflow: auto;
+    background: var(--pn);
+    padding: 12px 14px;
+    min-width: 240px;
+}
+
+#insp .card {
+    max-width: none;
+    border: 0;
+    padding: 12px 0;
+}
+
+/* Bottom-sheet header: small screens only */
+.sheet-head {
+    display: none;
+}

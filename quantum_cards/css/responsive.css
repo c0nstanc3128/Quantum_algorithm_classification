@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Responsive — breakpoints (keep in sync with js/responsive.js)
+
+   ≥ 1280px   desktop   : filters column | graph | inspector column
+   900–1279px tablet    : filters drawer        | graph | inspector column
+   < 900px    phone     : filters drawer, header menu, inspector bottom sheet
+   pointer: coarse      : larger touch targets
+   ========================================================================== */
+
+/* ---------- Desktop: docked filter column, toggled by the "Filters" button ---------- */
+
+@media (min-width: 1280px) {
+    #fp:not(.open) {
+        display: none;
+    }
+}
+
+/* ---------- Tablet and below: filters slide in as a drawer ---------- */
+
+@media (max-width: 1279px) {
+    #fp {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        width: min(360px, 90vw);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, .18);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .2s ease, visibility 0s linear .2s;
+    }
+
+    #fp.open {
+        transform: none;
+        visibility: visible;
+        transition: transform .2s ease;
+    }
+
+    .fp-foot {
+        display: flex;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--bd);
+    }
+
+    #fp-apply {
+        flex: 1;
+    }
+
+    body.filters-open .fp-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        background: rgba(0, 0, 0, .4);
+    }
+
+    /* Keep the graph the widest column */
+    #insp {
+        width: min(var(--iw, 420px), 40vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fp,
+    #fp.open {
+        transition: none;
+    }
+}
+
+/* ---------- Phone / tablet portrait ---------- */
+
+@media (max-width: 899px) {
+    /* Header: title + search + menu button; everything else in the menu */
+    header {
+        gap: 6px;
+        padding: 8px 10px;
+    }
+
+    h1 {
+        margin-right: 2px;
+    }
+
+    #q {
+        min-width: 0;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .header-actions {
+        display: none;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    header.menu-open .header-actions {
+        display: flex;
+    }
+
+    .header-actions > select {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+
+    .row2 {
+        padding-top: 6px;
+    }
+
+    #deck {
+        flex: 1 1 160px;
+        min-width: 0;
+    }
+
+    /* Tabs and active filters scroll horizontally instead of wrapping */
+    #tabs {
+        padding: 0 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    #tabs .tab {
+        padding: 9px 8px;
+    }
+
+    #tabs .tb {
+        margin: 4px 0 4px 4px;
+        padding: 6px 8px;
+        white-space: nowrap;
+    }
+
+    .active-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 6px 10px;
+    }
+
+    /* Horizontal strips scroll with the finger, without a visible scrollbar */
+    #tabs,
+    .active-filters,
+    .gleg {
+        scrollbar-width: none;
+    }
+
+    #tabs::-webkit-scrollbar,
+    .active-filters::-webkit-scrollbar,
+    .gleg::-webkit-scrollbar {
+        display: none;
+    }
+
+    .active-filters > * {
+        flex: none;
+    }
+
+    #pane {
+        padding: 8px 10px;
+    }
+
+    /* Inspector becomes a bottom sheet over the graph / list */
+    #split {
+        display: none;
+    }
+
+    #insp {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        width: auto;
+        min-width: 0;
+        max-height: 62dvh;
+        padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--bd);
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, .2);
+        overscroll-behavior: contain;
+    }
+
+    .sheet-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 0;
+        background: var(--pn);
+    }
+
+    .sheet-head .fp-close {
+        position: absolute;
+        right: 0;
+    }
+
+    .sheet-grip {
+        width: 40px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--bd);
+    }
+
+    #insp .card {
+        padding-top: 4px;
+    }
+
+    /* Graph gets all the remaining height */
+    .gwrap {
+        min-height: 0;
+    }
+
+    #gsvg {
+        min-height: 240px;
+    }
+
+    .gctl {
+        gap: 8px;
+    }
+
+    /* Legend: one scrollable line per row; the long explanation is hidden */
+    .gleg {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .gleg > * {
+        flex: none;
+    }
+
+    .gleg.hint {
+        display: none;
+    }
+
+    #gsum {
+        font-size: 12px;
+    }
+
+    #gsum.is-help {
+        display: none;
+    }
+
+    /* Cards */
+    .card {
+        padding: 14px 16px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+/* ---------- Narrow phones: the search gets its own full-width row ---------- */
+
+@media (max-width: 480px) {
+    h1 {
+        flex: 1;
+    }
+
+    #q {
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    .header-actions {
+        order: 2;
+    }
+}
+
+/* ---------- Touch screens: bigger targets ---------- */
+
+@media (pointer: coarse) {
+    button,
+    select,
+    input:not([type=checkbox]):not([type=radio]) {
+        min-height: 40px;
+    }
+
+    .chip {
+        min-height: 34px;
+        padding: 5px 12px;
+        margin: 3px 4px 3px 0;
+        font-size: 14px;
+    }
+
+    .active-filters .chip {
+        min-height: 32px;
+    }
+
+    .gtags summary {
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .ck {
+        gap: 16px;
+    }
+
+    .ck label {
+        padding: 6px 0;
+    }
+
+    input[type=checkbox],
+    input[type=radio] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .gzoom button {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .link-btn {
+        min-height: 32px;
+    }
+}

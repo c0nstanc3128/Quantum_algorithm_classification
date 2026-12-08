@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Cards — detailed card view, edit form, browse grid (tiles) and table
+   ========================================================================== */
+
+/* ---------- Detailed card ---------- */
+
+.card {
+    max-width: 860px;
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 20px 24px;
+}
+
+.card h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+}
+
+.card .hd {
+    margin-top: 8px;
+}
+
+/* Field block: small uppercase title + content */
+.f {
+    margin-top: 14px;
+}
+
+.f b {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+.f ul {
+    margin: 2px 0;
+    padding-left: 20px;
+}
+
+/* "Proof ↗" pill link */
+a.pill.pl {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a.pill.pl:hover {
+    background: var(--ac);
+    color: #fff;
+}
+
+/* Completeness bar */
+.cp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.cpb {
+    flex: 1;
+    max-width: 180px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--bd);
+    overflow: hidden;
+}
+
+.cpb i {
+    display: block;
+    height: 100%;
+}
+
+.cpm {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* Summary box (problem / speedup / regime) */
+.sum {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--ac);
+    background: var(--a2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sum > div {
+    line-height: 1.45;
+}
+
+.sum .pill {
+    margin-bottom: 2px;
+    background: var(--pn);
+}
+
+.sum .k {
+    display: inline-block;
+    min-width: 72px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+/* Two-column key/value table */
+.cx {
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.cx td {
+    padding: 3px 12px 3px 0;
+    vertical-align: top;
+}
+
+.cx td:first-child {
+    color: var(--mu);
+    white-space: nowrap;
+}
+
+/* Collapsible sections */
+.folds {
+    margin-top: 16px;
+    border-top: 1px solid var(--bd);
+}
+
+.card details {
+    border-bottom: 1px solid var(--bd);
+    padding: 8px 0;
+}
+
+.card details[open] {
+    padding-bottom: 12px;
+}
+
+.card summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+    list-style-position: inside;
+}
+
+.card summary:hover {
+    color: var(--ac);
+}
+
+.card details > :not(summary) {
+    margin-top: 8px;
+}
+
+/* "Changed from v4" flag in the regime section */
+.card b.changed-flag {
+    display: inline;
+    color: var(--dg);
+}
+
+/* Hardware platforms table */
+.pm {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.pm td {
+    border-top: 1px solid var(--bd);
+    padding: 5px 6px;
+    vertical-align: top;
+}
+
+.pm td:first-child,
+.pm td:nth-child(2) {
+    white-space: nowrap;
+    width: 1%;
+}
+
+.pm .e + .e {
+    margin-top: 4px;
+}
+
+.sub {
+    margin-top: 6px;
+}
+
+.sub > .hint {
+    margin-right: 4px;
+}
+
+/* ---------- Browse: grid of tiles ---------- */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.tile {
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 150px;
+}
+
+.tile:hover {
+    border-color: var(--ac);
+}
+
+.tile.on {
+    border-color: var(--ac);
+    box-shadow: 0 0 0 2px var(--a2);
+}
+
+.tile h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.tile p {
+    margin: 0;
+    color: var(--mu);
+    font-size: 13px;
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+.tile .cls {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tile .cpb {
+    max-width: none;
+    height: 4px;
+    flex: none;
+}
+
+.tile .meta {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--mu);
+}
+
+/* ---------- Browse: table ---------- */
+
+.tw {
+    overflow: auto;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--pn);
+}
+
+.tbl {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+.tbl th,
+.tbl td {
+    padding: 7px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--bd);
+    white-space: nowrap;
+}
+
+.tbl td:first-child {
+    white-space: normal;
+    min-width: 180px;
+}
+
+.tbl th {
+    cursor: pointer;
+    position: sticky;
+    top: 0;
+    background: var(--pn);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+.tbl tbody tr {
+    cursor: pointer;
+}
+
+.tbl tbody tr:hover {
+    background: var(--a2);
+}
+
+.tbl tbody tr.on {
+    background: var(--a2);
+    box-shadow: inset 3px 0 var(--ac);
+}

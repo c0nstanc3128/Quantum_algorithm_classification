@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Theme — colour tokens
+   --bg  page background      --pn  panel background
+   --tx  text                 --mu  muted text
+   --bd  borders              --ac  accent
+   --a2  accent (soft)        --dg  danger
+   Clicking the title cycles: light → dark → auto (system preference).
+   ========================================================================== */
+
+/* Default: light */
+:root {
+    color-scheme: light;
+    --bg: #fafaf8;
+    --pn: #fff;
+    --tx: #1d1d1b;
+    --mu: #6b6a63;
+    --bd: #e2e0d8;
+    --ac: #3b5bdb;
+    --a2: #e7ecff;
+    --dg: #c92a2a;
+}
+
+/* Automatic: follow the system dark mode unless light is forced */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #161615;
+        --pn: #1f1f1d;
+        --tx: #ece9e2;
+        --mu: #9a988f;
+        --bd: #34332f;
+        --ac: #8fa6ff;
+        --a2: #262b45;
+        --dg: #ff8787;
+    }
+}
+
+/* Manual override: dark */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161615;
+    --pn: #1f1f1d;
+    --tx: #ece9e2;
+    --mu: #9a988f;
+    --bd: #34332f;
+    --ac: #8fa6ff;
+    --a2: #262b45;
+    --dg: #ff8787;
+}
+
+/* Manual override: light */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fafaf8;
+    --pn: #fff;
+    --tx: #1d1d1b;
+    --mu: #6b6a63;
+    --bd: #e2e0d8;
+    --ac: #3b5bdb;
+    --a2: #e7ecff;
+    --dg: #c92a2a;
+}
