@@ -105,11 +105,42 @@
                     ? { title: reference, locator: "" }
                     : { title: reference.slice(0, divider), locator: reference.slice(divider + 3) };
             }
-            return {
+            const normalized = {
                 title: String(reference?.title ?? ""),
                 locator: String(reference?.locator ?? reference?.url ?? "")
             };
+            if (Array.isArray(reference?.links) && reference.links.length) {
+                normalized.links = reference.links
+                    .filter((link) => /^https?:\/\//i.test(String(link?.url ?? "")))
+                    .map((link) => ({ label: String(link.label ?? link.url), url: String(link.url) }));
+            }
+            return normalized;
         });
+    }
+
+    // Clickable links of a reference: the verified `links` from the JSON when present,
+    // otherwise links derived from the locator (arXiv id, DOI, IACR ePrint, plain URL).
+    function referenceLinks(reference) {
+        if (reference.links?.length) return reference.links;
+        const locator = reference.locator || "";
+        const links = [];
+        const urls = locator.match(/https?:\/\/\S+/g) || [];
+        urls.forEach((url) => links.push({ label: new URL(url).hostname.replace(/^www\./, ""), url }));
+        const rest = locator.replace(/https?:\/\/\S+/g, "");
+        const doiPattern = /(?:doi:|DOI )\s*(10\.\d{4,9}\/[^\s;,)]+)/gi;
+        const withoutDois = rest.replace(doiPattern, "");
+        for (const match of withoutDois.matchAll(/arXiv:\s*((?:[a-z-]+(?:\.[A-Z]{2})?\/\d{7})|\d{4}\.\d{4,5})(?:v\d+)?\b|\b((?:quant-ph|math|cs|cond-mat|hep-th|physics)\/\d{7})\b/g)) {
+            const id = match[1] || match[2];
+            links.push({ label: `arXiv:${id}`, url: `https://arxiv.org/abs/${id}` });
+        }
+        for (const match of rest.matchAll(doiPattern)) {
+            const doi = match[1].replace(/\.$/, "");
+            links.push({ label: `DOI:${doi}`, url: `https://doi.org/${doi}` });
+        }
+        for (const match of rest.matchAll(/ePrint\s*:?\s*(\d{4}\/\d{3,5})/g)) {
+            links.push({ label: `ePrint ${match[1]}`, url: `https://eprint.iacr.org/${match[1]}` });
+        }
+        return links.filter((link, index) => links.findIndex((other) => other.url === link.url) === index);
     }
 
     function normalizeCard(raw = {}, index = 0) {
@@ -1107,11 +1138,20 @@
             ["Evidence basis", card.evidence_basis]
         ];
         const refs = card.references.length
-            ? `<h4>References</h4><ul>${card.references.map((reference) =>
-                `<li>${esc(reference.title)}${reference.locator ? ` — ${/^https?:/i.test(reference.locator)
-                    ? `<a href="${esc(reference.locator)}" target="_blank" rel="noopener">${esc(reference.locator)}</a>`
-                    : esc(reference.locator)}` : ""}</li>`
-            ).join("")}</ul>`
+            ? `<h4>References</h4><ul>${card.references.map((reference) => {
+                const links = referenceLinks(reference);
+                const isUrlOnly = /^https?:\/\/\S+$/i.test(reference.locator);
+                const titleHtml = links.length
+                    ? `<a href="${esc(links[0].url)}" target="_blank" rel="noopener">${esc(reference.title)}</a>`
+                    : esc(reference.title);
+                const locatorHtml = reference.locator && !isUrlOnly ? ` — ${esc(reference.locator)}` : "";
+                const linksHtml = links.length
+                    ? ` <span class="qc-ref-links">${links.map((link) =>
+                        `<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`
+                    ).join(" · ")}</span>`
+                    : "";
+                return `<li>${titleHtml}${locatorHtml}${linksHtml}</li>`;
+            }).join("")}</ul>`
             : "";
         const related = card.related.length
             ? `<h4>Related</h4><ul>${card.related.map((id) => {

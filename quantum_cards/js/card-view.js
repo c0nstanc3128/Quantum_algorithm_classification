@@ -37,16 +37,38 @@
         return Math.abs(value) >= 1e7 ? value.toExponential(2).replace("e+", " × 10^") : value.toLocaleString("en");
     }
 
-    /* Turn "doi:… ; arXiv:… ; https://…" into links */
-    function locatorLinks(locator) {
-        return String(locator ?? "").split(/\s*;\s*/).filter(Boolean).map((part) => {
-            let url = null;
-            if (/^https?:/.test(part)) url = part;
-            else if (/^doi:/i.test(part)) url = "https://doi.org/" + part.slice(4).trim();
-            else if (/^arXiv:/i.test(part)) url = "https://arxiv.org/abs/" + part.slice(6).trim();
-            else if (/^10\.\d+\//.test(part)) url = "https://doi.org/" + part;
-            return url ? external(url, part) : esc(part);
-        }).join("; ");
+    /*
+     * Turn the identifiers found anywhere in a locator ("Nature 646 (2025); doi:…",
+     * "arXiv:2603.22778 (preprint)", "IACR ePrint 2026/155", "https://…") into links.
+     * `links` (optional, from the JSON: [{label, url}]) gives verified links; those not
+     * already shown inline are appended after the locator.
+     */
+    const IDENTIFIER = /(https?:\/\/[^\s;]+)|((?:doi:|DOI )\s*10\.\d{4,9}\/[^\s;,)]+)|(ePrint\s*:?\s*\d{4}\/\d{3,5})|(arXiv:\s*(?:[a-z-]+(?:\.[A-Z]{2})?\/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?|\b(?:quant-ph|math|cs|cond-mat|hep-th|physics)\/\d{7}\b|\b10\.\d{4,9}\/[^\s;,)]+)/g;
+
+    function identifierUrl(match) {
+        if (/^https?:/i.test(match)) return match;
+        if (/^ePrint/i.test(match)) return "https://eprint.iacr.org/" + match.match(/\d{4}\/\d{3,5}/)[0];
+        if (/^(doi:|DOI )/i.test(match)) return "https://doi.org/" + match.replace(/^(doi:|DOI )\s*/i, "").replace(/\.$/, "");
+        if (/^10\./.test(match)) return "https://doi.org/" + match.replace(/\.$/, "");
+        return "https://arxiv.org/abs/" + match.replace(/^arXiv:\s*/i, "");
+    }
+
+    function locatorLinks(locator, links = []) {
+        const text = String(locator ?? "");
+        const labels = new Map((links || []).map((l) => [String(l.url), String(l.label || l.url)]));
+        const shown = new Set();
+        let html = "";
+        let last = 0;
+        for (const m of text.matchAll(IDENTIFIER)) {
+            const url = identifierUrl(m[0]);
+            shown.add(url.toLowerCase());
+            html += esc(text.slice(last, m.index)) + external(url, labels.get(url) || m[0]);
+            last = m.index + m[0].length;
+        }
+        html += esc(text.slice(last));
+        const extra = (links || []).filter((l) => /^https?:\/\//i.test(l.url) && !shown.has(String(l.url).toLowerCase()));
+        if (extra.length) html += (html ? " · " : "") + extra.map((l) => external(l.url, l.label || l.url)).join(" · ");
+        return html;
     }
 
     /*
@@ -120,7 +142,7 @@
             `<div class="e">${esc(e.scale)}` +
             (e.year ? ` <span class="hint">(${esc(e.year)})</span>` : "") +
             (e.implementation ? ` <span class="hint">· ${esc(e.implementation)}</span>` : "") +
-            ` — ${locatorLinks(e.reference)}` +
+            ` — ${locatorLinks(e.reference, e.links)}` +
             (e.verification === "unverified" || e.platform_unverified ? ' <span class="hint warn">(unverified)</span>' : "") +
             (e.platform_inferred ? ' <span class="hint">(platform inferred)</span>' : "") +
             (e.note ? `<div class="hint">${esc(e.note)}</div>` : "") +
@@ -151,7 +173,10 @@
                 : esc(id)
         ).join(", ");
         const references = (card.references || [])
-            .map((r) => `<li>${esc(r.title)}${r.locator ? " — " + locatorLinks(r.locator) : ""}</li>`)
+            .map((r) => {
+                const title = r.url ? external(r.url, r.title) : esc(r.title);
+                return `<li>${title}${r.locator || r.links?.length ? " — " + locatorLinks(r.locator, r.links) : ""}</li>`;
+            })
             .join("");
 
         const speedup = card.speedup || {};

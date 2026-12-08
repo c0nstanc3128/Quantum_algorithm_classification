@@ -15,7 +15,10 @@
    "hardware.evidence_max": "best level across the six tracked platforms (other_platforms excluded)",
    "hardware.entries.verification": "checked_2026-12-06 = bibliographic data re-checked on publisher/arXiv page; research_report_2026-12-06 = primary source located by the literature search; unverified = cited from memory, check before use",
    "hardware.entries.platform_inferred": "true when the paper gives generic error-correction parameters without naming a platform",
-   "hardware.entries.platform_unverified": "true when the platform attribution itself is uncertain"
+   "hardware.entries.platform_unverified": "true when the platform attribution itself is uncertain",
+   "references.url": "Primary clickable link of the reference (arXiv abstract page, DOI resolver, IACR ePrint page or web page). Added 2026-12-08.",
+   "references.links": "All clickable identifiers of the reference as {label, url}. arXiv ids were checked against the arXiv API (title match), DOIs against Crossref and Quantum Algorithm Zoo anchors against the live Zoo page on 2026-12-08. Zoo entries without an HTML anchor use a text-fragment link (#:~:text=Algorithm:-,<name>).",
+   "hardware.entries.url": "Clickable link(s) for hardware.entries.reference (same format as references.links)."
   },
   "known_gaps": [
    "Published-vs-preprint status of several 2026 items not confirmed.",
@@ -233,11 +236,29 @@
    "references": [
     {
      "title": "Review: Quantum Algorithm Implementations for Beginners (LANL)",
-     "locator": "arXiv:1804.03719"
+     "locator": "arXiv:1804.03719",
+     "url": "https://arxiv.org/abs/1804.03719",
+     "links": [
+      {
+       "label": "arXiv:1804.03719",
+       "url": "https://arxiv.org/abs/1804.03719"
+      },
+      {
+       "label": "DOI:10.1145/3517340",
+       "url": "https://doi.org/10.1145/3517340"
+      }
+     ]
     },
     {
      "title": "Review: A typology of quantum algorithms",
-     "locator": "arXiv:2407.05178"
+     "locator": "arXiv:2407.05178",
+     "url": "https://arxiv.org/abs/2407.05178",
+     "links": [
+      {
+       "label": "arXiv:2407.05178",
+       "url": "https://arxiv.org/abs/2407.05178"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -265,7 +286,14 @@
         "scale": "3 ions 9Be+, semiclassical QFT (Chiaverini et al.)",
         "year": 2005,
         "reference": "doi:10.1126/science.1110335",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1126/science.1110335",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.1110335",
+          "url": "https://doi.org/10.1126/science.1110335"
+         }
+        ]
        }
       ]
      },
@@ -395,11 +423,25 @@
      "title": "Quantum measurements and the Abelian Stabilizer Problem (Kitaev)",
      "locator": "arXiv:quant-ph/9511026",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/9511026",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/9511026",
+       "url": "https://arxiv.org/abs/quant-ph/9511026"
+      }
+     ]
     },
     {
      "title": "Follow-up (early-FT QPE, Kanasugi, Toshio, Maruyama, Oshima): Enabling Chemically Accurate Quantum Phase Estimation in the Early Fault-Tolerant Regime",
-     "locator": "arXiv:2603.22778 (preprint, Mar 2026)"
+     "locator": "arXiv:2603.22778 (preprint, Mar 2026)",
+     "url": "https://arxiv.org/abs/2603.22778",
+     "links": [
+      {
+       "label": "arXiv:2603.22778",
+       "url": "https://arxiv.org/abs/2603.22778"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -423,7 +465,18 @@
         "scale": "H2, Trotterization + QPE on a Google superconducting array (O'Malley et al.)",
         "year": 2016,
         "reference": "doi:10.1103/PhysRevX.6.031007; arXiv:1512.06860",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/1512.06860",
+        "links": [
+         {
+          "label": "arXiv:1512.06860",
+          "url": "https://arxiv.org/abs/1512.06860"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevX.6.031007",
+          "url": "https://doi.org/10.1103/PhysRevX.6.031007"
+         }
+        ]
        }
       ]
      },
@@ -435,14 +488,32 @@
         "scale": "Quantinuum, readout register up to 55 qubits (4612 gates)",
         "year": 2025,
         "reference": "arXiv:2506.17207",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2506.17207",
+        "links": [
+         {
+          "label": "arXiv:2506.17207",
+          "url": "https://arxiv.org/abs/2506.17207"
+         }
+        ]
        },
        {
         "evidence": "toy_demo",
         "scale": "Quantinuum H1-1, Bayesian QPE on [[6,4,2]] logical qubits (8 physical)",
         "year": 2024,
         "reference": "doi:10.1103/PhysRevResearch.6.013221; arXiv:2306.16608",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2306.16608",
+        "links": [
+         {
+          "label": "arXiv:2306.16608",
+          "url": "https://arxiv.org/abs/2306.16608"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevResearch.6.013221",
+          "url": "https://doi.org/10.1103/PhysRevResearch.6.013221"
+         }
+        ]
        }
       ]
      },
@@ -458,7 +529,18 @@
         "scale": "Iterative QPE, H2 in minimal basis, 20 bits of precision (Lanyon et al.)",
         "year": 2010,
         "reference": "doi:10.1038/nchem.483; arXiv:0905.0887",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/0905.0887",
+        "links": [
+         {
+          "label": "arXiv:0905.0887",
+          "url": "https://arxiv.org/abs/0905.0887"
+         },
+         {
+          "label": "DOI:10.1038/nchem.483",
+          "url": "https://doi.org/10.1038/nchem.483"
+         }
+        ]
        }
       ]
      },
@@ -580,11 +662,33 @@
      "title": "Quantum amplitude amplification and estimation",
      "locator": "arXiv:quant-ph/0005055; AMS Contemp. Math. 305 (2002)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0005055",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0005055",
+       "url": "https://arxiv.org/abs/quant-ph/0005055"
+      },
+      {
+       "label": "DOI:10.1090/conm/305/05215",
+       "url": "https://doi.org/10.1090/conm/305/05215"
+      }
+     ]
     },
     {
      "title": "Application only: Quartic quantum speedups for planted inference (Schmidhuber et al.)",
-     "locator": "arXiv:2406.19378"
+     "locator": "arXiv:2406.19378",
+     "url": "https://arxiv.org/abs/2406.19378",
+     "links": [
+      {
+       "label": "arXiv:2406.19378",
+       "url": "https://arxiv.org/abs/2406.19378"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevX.15.021077",
+       "url": "https://doi.org/10.1103/PhysRevX.15.021077"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -608,7 +712,14 @@
         "scale": "via Grover, 2 transmons (DiCarlo et al.)",
         "year": 2009,
         "reference": "doi:10.1038/nature08121",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nature08121",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature08121",
+          "url": "https://doi.org/10.1038/nature08121"
+         }
+        ]
        }
       ]
      },
@@ -620,7 +731,14 @@
         "scale": "via Grover, 3 qubits on 5 ions 171Yb+",
         "year": 2017,
         "reference": "doi:10.1038/s41467-017-01904-7",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41467-017-01904-7",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41467-017-01904-7",
+          "url": "https://doi.org/10.1038/s41467-017-01904-7"
+         }
+        ]
        }
       ]
      },
@@ -640,7 +758,18 @@
         "scale": "via Grover, 2 electron-spin qubits Si/SiGe (Watson et al.)",
         "year": 2018,
         "reference": "doi:10.1038/nature25766; arXiv:1708.04214",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/1708.04214",
+        "links": [
+         {
+          "label": "arXiv:1708.04214",
+          "url": "https://arxiv.org/abs/1708.04214"
+         },
+         {
+          "label": "DOI:10.1038/nature25766",
+          "url": "https://doi.org/10.1038/nature25766"
+         }
+        ]
        }
       ]
      },
@@ -657,7 +786,14 @@
       "scale": "via Grover, 2 qubits",
       "year": 1998,
       "reference": "doi:10.1103/PhysRevLett.80.3408",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1103/PhysRevLett.80.3408",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevLett.80.3408",
+        "url": "https://doi.org/10.1103/PhysRevLett.80.3408"
+       }
+      ]
      }
     ]
    },
@@ -767,7 +903,14 @@
         "scale": "IBM Q 5 qubits, toy risk model",
         "year": 2019,
         "reference": "doi:10.1038/s41534-019-0130-6",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41534-019-0130-6",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41534-019-0130-6",
+          "url": "https://doi.org/10.1038/s41534-019-0130-6"
+         }
+        ]
        }
       ]
      },
@@ -779,7 +922,18 @@
         "scale": "IonQ, low-depth AE, up to 92 two-qubit gates, depth 62",
         "year": 2022,
         "reference": "doi:10.1103/PhysRevResearch.4.033034; arXiv:2109.09685",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2109.09685",
+        "links": [
+         {
+          "label": "arXiv:2109.09685",
+          "url": "https://arxiv.org/abs/2109.09685"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevResearch.4.033034",
+          "url": "https://doi.org/10.1103/PhysRevResearch.4.033034"
+         }
+        ]
        }
       ]
      },
@@ -918,7 +1072,14 @@
    "references": [
     {
      "title": "Review: A typology of quantum algorithms",
-     "locator": "arXiv:2407.05178"
+     "locator": "arXiv:2407.05178",
+     "url": "https://arxiv.org/abs/2407.05178",
+     "links": [
+      {
+       "label": "arXiv:2407.05178",
+       "url": "https://arxiv.org/abs/2407.05178"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -947,7 +1108,18 @@
         "year": 2023,
         "reference": "doi:10.1038/s41534-023-00762-0; arXiv:2303.05533",
         "verification": "research_report_2026-12-06",
-        "note": "No general QSVT (arbitrary block-encoded matrix) found on hardware."
+        "note": "No general QSVT (arbitrary block-encoded matrix) found on hardware.",
+        "url": "https://arxiv.org/abs/2303.05533",
+        "links": [
+         {
+          "label": "arXiv:2303.05533",
+          "url": "https://arxiv.org/abs/2303.05533"
+         },
+         {
+          "label": "DOI:10.1038/s41534-023-00762-0",
+          "url": "https://doi.org/10.1038/s41534-023-00762-0"
+         }
+        ]
        }
       ]
      },
@@ -1081,11 +1253,29 @@
      "title": "Quantum random access memory (Giovannetti, Lloyd, Maccone)",
      "locator": "arXiv:0708.1879; Phys. Rev. Lett. 100, 160501 (2008)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/0708.1879",
+     "links": [
+      {
+       "label": "arXiv:0708.1879",
+       "url": "https://arxiv.org/abs/0708.1879"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.100.160501",
+       "url": "https://doi.org/10.1103/PhysRevLett.100.160501"
+      }
+     ]
     },
     {
      "title": "Exponential quantum advantage in processing massive classical data",
-     "locator": "arXiv:2604.07639"
+     "locator": "arXiv:2604.07639",
+     "url": "https://arxiv.org/abs/2604.07639",
+     "links": [
+      {
+       "label": "arXiv:2604.07639",
+       "url": "https://arxiv.org/abs/2604.07639"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -1109,7 +1299,14 @@
         "scale": "bucket-brigade QRAM, 2-3 layers, 2D processor",
         "year": 2025,
         "reference": "arXiv:2506.16682",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2506.16682",
+        "links": [
+         {
+          "label": "arXiv:2506.16682",
+          "url": "https://arxiv.org/abs/2506.16682"
+         }
+        ]
        }
       ]
      },
@@ -1241,13 +1438,27 @@
    "references": [
     {
      "title": "Universal quantum simulators (Lloyd)",
-     "locator": "Science 273, 1073 (1996)",
+     "locator": "Science 273, 1073 (1996); doi:10.1126/science.273.5278.1073",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1126/science.273.5278.1073",
+     "links": [
+      {
+       "label": "DOI:10.1126/science.273.5278.1073",
+       "url": "https://doi.org/10.1126/science.273.5278.1073"
+      }
+     ]
     },
     {
      "title": "Efficient Simulation of Quantum Chemistry Problems in an Enlarged Basis Set (discusses product formula vs qubitization)",
-     "locator": "arXiv:2407.04432"
+     "locator": "arXiv:2407.04432",
+     "url": "https://arxiv.org/abs/2407.04432",
+     "links": [
+      {
+       "label": "arXiv:2407.04432",
+       "url": "https://arxiv.org/abs/2407.04432"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -1271,7 +1482,14 @@
         "scale": "127 qubits IBM Eagle, kicked Ising ('utility' experiment)",
         "year": 2023,
         "reference": "doi:10.1038/s41586-023-06096-3",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-023-06096-3",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-023-06096-3",
+          "url": "https://doi.org/10.1038/s41586-023-06096-3"
+         }
+        ]
        }
       ]
      },
@@ -1283,7 +1501,14 @@
         "scale": "digital quantum simulation, up to 6 ions (Lanyon et al.)",
         "year": 2011,
         "reference": "doi:10.1126/science.1208001",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1126/science.1208001",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.1208001",
+          "url": "https://doi.org/10.1126/science.1208001"
+         }
+        ]
        },
        {
         "evidence": "resource_estimate",
@@ -1291,7 +1516,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      },
@@ -1316,7 +1548,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      }
@@ -1599,13 +1838,35 @@
      "title": "Optimal Hamiltonian simulation by quantum signal processing",
      "locator": "arXiv:1606.02685; Phys. Rev. Lett. 118, 010501 (2017)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1606.02685",
+     "links": [
+      {
+       "label": "arXiv:1606.02685",
+       "url": "https://arxiv.org/abs/1606.02685"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.118.010501",
+       "url": "https://doi.org/10.1103/PhysRevLett.118.010501"
+      }
+     ]
     },
     {
      "title": "Hamiltonian simulation by qubitization",
-     "locator": "Quantum 3, 163 (2019)",
+     "locator": "Quantum 3, 163 (2019); doi:10.22331/q-2019-07-12-163; arXiv:1610.06546",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1610.06546",
+     "links": [
+      {
+       "label": "arXiv:1610.06546",
+       "url": "https://arxiv.org/abs/1610.06546"
+      },
+      {
+       "label": "DOI:10.22331/q-2019-07-12-163",
+       "url": "https://doi.org/10.22331/q-2019-07-12-163"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge + search",
@@ -1633,7 +1894,18 @@
         "scale": "QSP for 1D Ising dynamics, Quantinuum H1-1",
         "year": 2023,
         "reference": "doi:10.1038/s41534-023-00762-0; arXiv:2303.05533",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2303.05533",
+        "links": [
+         {
+          "label": "arXiv:2303.05533",
+          "url": "https://arxiv.org/abs/2303.05533"
+         },
+         {
+          "label": "DOI:10.1038/s41534-023-00762-0",
+          "url": "https://doi.org/10.1038/s41534-023-00762-0"
+         }
+        ]
        }
       ]
      },
@@ -1763,13 +2035,35 @@
    "references": [
     {
      "title": "Elucidating Reaction Mechanisms on Quantum Computers",
-     "locator": "arXiv:1605.03590"
+     "locator": "arXiv:1605.03590",
+     "url": "https://arxiv.org/abs/1605.03590",
+     "links": [
+      {
+       "label": "arXiv:1605.03590",
+       "url": "https://arxiv.org/abs/1605.03590"
+      },
+      {
+       "label": "DOI:10.1073/pnas.1619152114",
+       "url": "https://doi.org/10.1073/pnas.1619152114"
+      }
+     ]
     },
     {
      "title": "Qubitization of Arbitrary Basis Quantum Chemistry by Low Rank Factorization",
      "locator": "arXiv:1902.02134; Quantum 3, 208 (2019)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1902.02134",
+     "links": [
+      {
+       "label": "arXiv:1902.02134",
+       "url": "https://arxiv.org/abs/1902.02134"
+      },
+      {
+       "label": "DOI:10.22331/q-2019-12-02-208",
+       "url": "https://doi.org/10.22331/q-2019-12-02-208"
+      }
+     ]
     }
    ],
    "evidence_basis": "search + background",
@@ -1794,7 +2088,14 @@
         "year": 2017,
         "reference": "doi:10.1073/pnas.1619152114",
         "verification": "unverified",
-        "platform_inferred": true
+        "platform_inferred": true,
+        "url": "https://doi.org/10.1073/pnas.1619152114",
+        "links": [
+         {
+          "label": "DOI:10.1073/pnas.1619152114",
+          "url": "https://doi.org/10.1073/pnas.1619152114"
+         }
+        ]
        },
        {
         "evidence": "resource_estimate",
@@ -1802,7 +2103,18 @@
         "year": 2021,
         "reference": "arXiv:2011.03494",
         "verification": "research_report_2026-12-06",
-        "platform_inferred": true
+        "platform_inferred": true,
+        "url": "https://arxiv.org/abs/2011.03494",
+        "links": [
+         {
+          "label": "arXiv:2011.03494",
+          "url": "https://arxiv.org/abs/2011.03494"
+         },
+         {
+          "label": "DOI:10.1103/PRXQuantum.2.030305",
+          "url": "https://doi.org/10.1103/PRXQuantum.2.030305"
+         }
+        ]
        }
       ]
      },
@@ -1814,7 +2126,18 @@
         "scale": "H2 by QPE on [[7,1,3]] colour-code logical qubits, Quantinuum H2-2",
         "year": 2025,
         "reference": "arXiv:2505.09133",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2505.09133",
+        "links": [
+         {
+          "label": "arXiv:2505.09133",
+          "url": "https://arxiv.org/abs/2505.09133"
+         },
+         {
+          "label": "DOI:10.1103/m7j3-5sk6",
+          "url": "https://doi.org/10.1103/m7j3-5sk6"
+         }
+        ]
        },
        {
         "evidence": "resource_estimate",
@@ -1822,7 +2145,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      },
@@ -1847,7 +2177,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      }
@@ -1962,7 +2299,14 @@
    "references": [
     {
      "title": "Enabling Chemically Accurate Quantum Phase Estimation in the Early Fault-Tolerant Regime",
-     "locator": "arXiv:2603.22778"
+     "locator": "arXiv:2603.22778",
+     "url": "https://arxiv.org/abs/2603.22778",
+     "links": [
+      {
+       "label": "arXiv:2603.22778",
+       "url": "https://arxiv.org/abs/2603.22778"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -1990,14 +2334,32 @@
         "scale": "H1-1, Bayesian QPE + error detection [[6,4,2]], H2",
         "year": 2024,
         "reference": "doi:10.1103/PhysRevResearch.6.013221",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/PhysRevResearch.6.013221",
+        "links": [
+         {
+          "label": "DOI:10.1103/PhysRevResearch.6.013221",
+          "url": "https://doi.org/10.1103/PhysRevResearch.6.013221"
+         }
+        ]
        },
        {
         "evidence": "toy_demo",
         "scale": "logical QPE (Iceberg code), XAS spectra of FePO4, 8 qubits",
         "year": 2025,
         "reference": "arXiv:2505.08612",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2505.08612",
+        "links": [
+         {
+          "label": "arXiv:2505.08612",
+          "url": "https://arxiv.org/abs/2505.08612"
+         },
+         {
+          "label": "DOI:10.1103/cwj3-xmsg",
+          "url": "https://doi.org/10.1103/cwj3-xmsg"
+         }
+        ]
        }
       ]
      },
@@ -2122,7 +2484,18 @@
      "title": "Quantum-Selected Configuration Interaction (Kanno, Kohda, Imai, Koh, Mitarai, Mizukami, Nakagawa)",
      "locator": "arXiv:2302.11320",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2302.11320",
+     "links": [
+      {
+       "label": "arXiv:2302.11320",
+       "url": "https://arxiv.org/abs/2302.11320"
+      },
+      {
+       "label": "DOI:10.1103/dmn4-snfx",
+       "url": "https://doi.org/10.1103/dmn4-snfx"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search (brief)",
@@ -2146,7 +2519,18 @@
         "scale": "SQD, 77 qubits of IBM Heron + Fugaku ([4Fe-4S], N2, [2Fe-2S])",
         "year": 2025,
         "reference": "doi:10.1126/sciadv.adu9991; arXiv:2405.05068",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2405.05068",
+        "links": [
+         {
+          "label": "arXiv:2405.05068",
+          "url": "https://arxiv.org/abs/2405.05068"
+         },
+         {
+          "label": "DOI:10.1126/sciadv.adu9991",
+          "url": "https://doi.org/10.1126/sciadv.adu9991"
+         }
+        ]
        }
       ]
      },
@@ -2158,7 +2542,18 @@
         "scale": "QSCI, H4 (8 qubits) on IonQ 11 qubits",
         "year": 2023,
         "reference": "arXiv:2302.11320",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2302.11320",
+        "links": [
+         {
+          "label": "arXiv:2302.11320",
+          "url": "https://arxiv.org/abs/2302.11320"
+         },
+         {
+          "label": "DOI:10.1103/dmn4-snfx",
+          "url": "https://doi.org/10.1103/dmn4-snfx"
+         }
+        ]
        }
       ]
      },
@@ -2301,39 +2696,104 @@
      "title": "Efficient quantum thermal simulation",
      "locator": "Nature 646, 561-566 (2025); doi:10.1038/s41586-025-09583-x",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1038/s41586-025-09583-x",
+     "links": [
+      {
+       "label": "DOI:10.1038/s41586-025-09583-x",
+       "url": "https://doi.org/10.1038/s41586-025-09583-x"
+      }
+     ]
     },
     {
      "title": "An efficient and exact noncommutative quantum Gibbs sampler",
      "locator": "arXiv:2311.09207",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2311.09207",
+     "links": [
+      {
+       "label": "arXiv:2311.09207",
+       "url": "https://arxiv.org/abs/2311.09207"
+      }
+     ]
     },
     {
      "title": "Quantum Thermal State Preparation",
-     "locator": "arXiv:2303.18224"
+     "locator": "arXiv:2303.18224",
+     "url": "https://arxiv.org/abs/2303.18224",
+     "links": [
+      {
+       "label": "arXiv:2303.18224",
+       "url": "https://arxiv.org/abs/2303.18224"
+      }
+     ]
     },
     {
      "title": "Optimal quantum algorithm for Gibbs state preparation",
      "locator": "arXiv:2411.04885; doi:10.1103/lhht-svmn",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2411.04885",
+     "links": [
+      {
+       "label": "arXiv:2411.04885",
+       "url": "https://arxiv.org/abs/2411.04885"
+      },
+      {
+       "label": "DOI:10.1103/lhht-svmn",
+       "url": "https://doi.org/10.1103/lhht-svmn"
+      }
+     ]
     },
     {
      "title": "Polynomial-time thermalization and Gibbs sampling from system-bath couplings",
-     "locator": "arXiv:2601.16154 (preprint, Jan 2026)"
+     "locator": "arXiv:2601.16154 (preprint, Jan 2026)",
+     "url": "https://arxiv.org/abs/2601.16154",
+     "links": [
+      {
+       "label": "arXiv:2601.16154",
+       "url": "https://arxiv.org/abs/2601.16154"
+      }
+     ]
     },
     {
      "title": "Rapid mixing for high-temperature Gibbs states with arbitrary external fields",
-     "locator": "arXiv:2604.08408 (preprint, 2026)"
+     "locator": "arXiv:2604.08408 (preprint, 2026)",
+     "verification_note": "checked 2026-12-08: arXiv v1 (Bakshi, Tan) has this title; later versions are retitled 'Algorithmic Aspects of the Fermi--Hubbard Model' (Bakshi, Moitra, Tan)",
+     "url": "https://arxiv.org/abs/2604.08408",
+     "links": [
+      {
+       "label": "arXiv:2604.08408",
+       "url": "https://arxiv.org/abs/2604.08408"
+      }
+     ]
     },
     {
      "title": "Efficient quantum thermal state preparation via local driving",
-     "locator": "Phys. Rev. B 114, 014302 (2026)"
+     "locator": "Phys. Rev. B 114, 014302 (2026); doi:10.1103/b6mc-w34s; arXiv:2505.22816",
+     "url": "https://arxiv.org/abs/2505.22816",
+     "links": [
+      {
+       "label": "arXiv:2505.22816",
+       "url": "https://arxiv.org/abs/2505.22816"
+      },
+      {
+       "label": "DOI:10.1103/b6mc-w34s",
+       "url": "https://doi.org/10.1103/b6mc-w34s"
+      }
+     ]
     },
     {
-     "title": "Nature Physics news item on efficient preparation of a class of thermal states",
-     "locator": "doi:10.1038/s41567-026-03357-6 (Jul 2026)"
+     "title": "Fast thermalization with quantum algorithms (Nature Physics, news & views on efficient thermal-state preparation)",
+     "locator": "Nature Physics 22, 985-986 (Jul 2026), doi:10.1038/s41567-026-03357-6",
+     "url": "https://doi.org/10.1038/s41567-026-03357-6",
+     "links": [
+      {
+       "label": "DOI:10.1038/s41567-026-03357-6",
+       "url": "https://doi.org/10.1038/s41567-026-03357-6"
+      }
+     ]
     }
    ],
    "evidence_basis": "search + background",
@@ -2478,15 +2938,44 @@
    "references": [
     {
      "title": "Deterministic Ground State Preparation via Power-Cosine Filtering of Time Evolution Operators",
-     "locator": "arXiv:2602.19556"
+     "locator": "arXiv:2602.19556",
+     "url": "https://arxiv.org/abs/2602.19556",
+     "links": [
+      {
+       "label": "arXiv:2602.19556",
+       "url": "https://arxiv.org/abs/2602.19556"
+      },
+      {
+       "label": "DOI:10.1016/j.physleta.2026.131813",
+       "url": "https://doi.org/10.1016/j.physleta.2026.131813"
+      }
+     ]
     },
     {
      "title": "Ground State Preparation via Dynamical Cooling",
-     "locator": "arXiv:2404.05810"
+     "locator": "arXiv:2404.05810",
+     "url": "https://arxiv.org/abs/2404.05810",
+     "links": [
+      {
+       "label": "arXiv:2404.05810",
+       "url": "https://arxiv.org/abs/2404.05810"
+      }
+     ]
     },
     {
-     "title": "Symmetry-guided quantum state preparation: B-SAP",
-     "locator": "Cugini, Guarnieri, Gerace (2026)"
+     "title": "Symmetry-guided quantum state preparation: Branched-Subspaces Adiabatic Preparation (B-SAP)",
+     "locator": "Cugini, Guarnieri, Motta, Gerace, Quantum Sci. Technol. 11, 025043 (2026); doi:10.1088/2058-9565/ae5ad0; arXiv:2505.13717",
+     "url": "https://arxiv.org/abs/2505.13717",
+     "links": [
+      {
+       "label": "arXiv:2505.13717",
+       "url": "https://arxiv.org/abs/2505.13717"
+      },
+      {
+       "label": "DOI:10.1088/2058-9565/ae5ad0",
+       "url": "https://doi.org/10.1088/2058-9565/ae5ad0"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -2617,11 +3106,33 @@
    "references": [
     {
      "title": "Scattering Processes from Quantum Simulation Algorithms for Scalar Field Theories",
-     "locator": "PRX Quantum 7, 010343 (2026)"
+     "locator": "PRX Quantum 7, 010343 (2026); doi:10.1103/3krb-wwfx; arXiv:2407.13819",
+     "url": "https://arxiv.org/abs/2407.13819",
+     "links": [
+      {
+       "label": "arXiv:2407.13819",
+       "url": "https://arxiv.org/abs/2407.13819"
+      },
+      {
+       "label": "DOI:10.1103/3krb-wwfx",
+       "url": "https://doi.org/10.1103/3krb-wwfx"
+      }
+     ]
     },
     {
      "title": "Fault-tolerant simulation of Lattice Gauge Theories with gauge covariant codes",
-     "locator": "arXiv:2405.19293; Quantum 10, 1968 (2026)"
+     "locator": "arXiv:2405.19293; Quantum 10, 1968 (2026)",
+     "url": "https://arxiv.org/abs/2405.19293",
+     "links": [
+      {
+       "label": "arXiv:2405.19293",
+       "url": "https://arxiv.org/abs/2405.19293"
+      },
+      {
+       "label": "DOI:10.22331/q-2026-01-16-1968",
+       "url": "https://doi.org/10.22331/q-2026-01-16-1968"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -2647,7 +3158,14 @@
         "year": 2016,
         "reference": "doi:10.1038/nature18318",
         "verification": "research_report_2026-12-06",
-        "note": "Lattice gauge dynamics rather than scattering proper."
+        "note": "Lattice gauge dynamics rather than scattering proper.",
+        "url": "https://doi.org/10.1038/nature18318",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature18318",
+          "url": "https://doi.org/10.1038/nature18318"
+         }
+        ]
        }
       ]
      },
@@ -2790,11 +3308,29 @@
      "title": "Exponential quantum speedup in simulating coupled classical oscillators (Babbush et al.)",
      "locator": "arXiv:2303.13012",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2303.13012",
+     "links": [
+      {
+       "label": "arXiv:2303.13012",
+       "url": "https://arxiv.org/abs/2303.13012"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevX.13.041041",
+       "url": "https://doi.org/10.1103/PhysRevX.13.041041"
+      }
+     ]
     },
     {
      "title": "Quantum Simulation of Coupled Harmonic Oscillators: From Theory to Implementation",
-     "locator": "arXiv:2603.05479 (preprint)"
+     "locator": "arXiv:2603.05479 (preprint)",
+     "url": "https://arxiv.org/abs/2603.05479",
+     "links": [
+      {
+       "label": "arXiv:2603.05479",
+       "url": "https://arxiv.org/abs/2603.05479"
+      }
+     ]
     }
    ],
    "evidence_basis": "search + background",
@@ -2954,7 +3490,14 @@
         "scale": "2 transmons (DiCarlo et al.)",
         "year": 2009,
         "reference": "doi:10.1038/nature08121",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nature08121",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature08121",
+          "url": "https://doi.org/10.1038/nature08121"
+         }
+        ]
        }
       ]
      },
@@ -2966,7 +3509,14 @@
         "scale": "1 ion 40Ca+ (internal + motional qubit)",
         "year": 2003,
         "reference": "doi:10.1038/nature01336",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nature01336",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature01336",
+          "url": "https://doi.org/10.1038/nature01336"
+         }
+        ]
        }
       ]
      },
@@ -2986,7 +3536,18 @@
         "scale": "2 electron-spin qubits Si/SiGe (Watson et al.)",
         "year": 2018,
         "reference": "doi:10.1038/nature25766; arXiv:1708.04214",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/1708.04214",
+        "links": [
+         {
+          "label": "arXiv:1708.04214",
+          "url": "https://arxiv.org/abs/1708.04214"
+         },
+         {
+          "label": "DOI:10.1038/nature25766",
+          "url": "https://doi.org/10.1038/nature25766"
+         }
+        ]
        }
       ]
      },
@@ -3003,7 +3564,14 @@
       "scale": "2 qubits (cytosine)",
       "year": 1998,
       "reference": "doi:10.1063/1.476739",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1063/1.476739",
+      "links": [
+       {
+        "label": "DOI:10.1063/1.476739",
+        "url": "https://doi.org/10.1063/1.476739"
+       }
+      ]
      }
     ]
    },
@@ -3103,7 +3671,18 @@
         "scale": "single-shot BV, IBM 27 qubits, algorithmic speedup with dynamical decoupling",
         "year": 2023,
         "reference": "doi:10.1103/PhysRevLett.130.210602; arXiv:2207.07647",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2207.07647",
+        "links": [
+         {
+          "label": "arXiv:2207.07647",
+          "url": "https://arxiv.org/abs/2207.07647"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevLett.130.210602",
+          "url": "https://doi.org/10.1103/PhysRevLett.130.210602"
+         }
+        ]
        }
       ]
      },
@@ -3115,7 +3694,14 @@
         "scale": "5 qubits (ions vs IBM comparison)",
         "year": 2017,
         "reference": "doi:10.1073/pnas.1618020114",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1073/pnas.1618020114",
+        "links": [
+         {
+          "label": "DOI:10.1073/pnas.1618020114",
+          "url": "https://doi.org/10.1073/pnas.1618020114"
+         }
+        ]
        }
       ]
      },
@@ -3231,7 +3817,18 @@
         "scale": "restricted-Hamming-weight Simon, IBM Eagle 127 qubits, ~60 used",
         "year": 2025,
         "reference": "arXiv:2401.07934",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2401.07934",
+        "links": [
+         {
+          "label": "arXiv:2401.07934",
+          "url": "https://arxiv.org/abs/2401.07934"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevX.15.021082",
+          "url": "https://doi.org/10.1103/PhysRevX.15.021082"
+         }
+        ]
        }
       ]
      },
@@ -3340,11 +3937,25 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo overview",
-     "locator": "https://quantumalgorithmzoo.org"
+     "locator": "https://quantumalgorithmzoo.org",
+     "url": "https://quantumalgorithmzoo.org",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org"
+      }
+     ]
     },
     {
      "title": "A fast quantum mechanical algorithm for database search",
-     "locator": "arXiv:quant-ph/9605043"
+     "locator": "arXiv:quant-ph/9605043",
+     "url": "https://arxiv.org/abs/quant-ph/9605043",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/9605043",
+       "url": "https://arxiv.org/abs/quant-ph/9605043"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge",
@@ -3365,7 +3976,14 @@
         "scale": "2 transmons (DiCarlo et al.)",
         "year": 2009,
         "reference": "doi:10.1038/nature08121",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nature08121",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature08121",
+          "url": "https://doi.org/10.1038/nature08121"
+         }
+        ]
        }
       ]
      },
@@ -3377,7 +3995,14 @@
         "scale": "3 qubits on 5 ions 171Yb+",
         "year": 2017,
         "reference": "doi:10.1038/s41467-017-01904-7",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41467-017-01904-7",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41467-017-01904-7",
+          "url": "https://doi.org/10.1038/s41467-017-01904-7"
+         }
+        ]
        }
       ]
      },
@@ -3397,7 +4022,18 @@
         "scale": "2 electron-spin qubits Si/SiGe (Watson et al.)",
         "year": 2018,
         "reference": "doi:10.1038/nature25766; arXiv:1708.04214",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/1708.04214",
+        "links": [
+         {
+          "label": "arXiv:1708.04214",
+          "url": "https://arxiv.org/abs/1708.04214"
+         },
+         {
+          "label": "DOI:10.1038/nature25766",
+          "url": "https://doi.org/10.1038/nature25766"
+         }
+        ]
        }
       ]
      },
@@ -3414,7 +4050,14 @@
       "scale": "2 qubits (13C chloroform)",
       "year": 1998,
       "reference": "doi:10.1103/PhysRevLett.80.3408",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1103/PhysRevLett.80.3408",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevLett.80.3408",
+        "url": "https://doi.org/10.1103/PhysRevLett.80.3408"
+       }
+      ]
      }
     ]
    },
@@ -3838,7 +4481,14 @@
    "references": [
     {
      "title": "Quantum walk algorithm for element distinctness",
-     "locator": "arXiv:quant-ph/0311001"
+     "locator": "arXiv:quant-ph/0311001",
+     "url": "https://arxiv.org/abs/quant-ph/0311001",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0311001",
+       "url": "https://arxiv.org/abs/quant-ph/0311001"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge",
@@ -3961,7 +4611,14 @@
      "title": "Quantum Speed-Up of Markov Chain Based Algorithms (Szegedy)",
      "locator": "FOCS 2004, pp. 32-41, doi:10.1109/FOCS.2004.53",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1109/FOCS.2004.53",
+     "links": [
+      {
+       "label": "DOI:10.1109/FOCS.2004.53",
+       "url": "https://doi.org/10.1109/FOCS.2004.53"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -4094,11 +4751,29 @@
      "title": "Exponential algorithmic speedup by a quantum walk",
      "locator": "STOC 2003, pp. 59-68; arXiv:quant-ph/0209131",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0209131",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0209131",
+       "url": "https://arxiv.org/abs/quant-ph/0209131"
+      },
+      {
+       "label": "DOI:10.1145/780542.780552",
+       "url": "https://doi.org/10.1145/780542.780552"
+      }
+     ]
     },
     {
      "title": "Related follow-up only: J. Li, 'Exponential speedup of quantum algorithms for the pathfinding problem' (not a primary source for this card)",
-     "locator": "arXiv:2307.12492"
+     "locator": "arXiv:2307.12492",
+     "url": "https://arxiv.org/abs/2307.12492",
+     "links": [
+      {
+       "label": "arXiv:2307.12492",
+       "url": "https://arxiv.org/abs/2307.12492"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -4135,7 +4810,18 @@
         "year": 2018,
         "reference": "doi:10.1038/s41566-018-0282-5; arXiv:1807.06625",
         "verification": "research_report_2026-12-06",
-        "implementation": "analog"
+        "implementation": "analog",
+        "url": "https://arxiv.org/abs/1807.06625",
+        "links": [
+         {
+          "label": "arXiv:1807.06625",
+          "url": "https://arxiv.org/abs/1807.06625"
+         },
+         {
+          "label": "DOI:10.1038/s41566-018-0282-5",
+          "url": "https://doi.org/10.1038/s41566-018-0282-5"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
@@ -4144,7 +4830,14 @@
         "reference": "Optica 7, 613; arXiv:1907.12539",
         "verification": "research_report_2026-12-06",
         "implementation": "analog",
-        "note": "Single-particle walk: classically simulable, validates the dynamics, not an exponential advantage."
+        "note": "Single-particle walk: classically simulable, validates the dynamics, not an exponential advantage.",
+        "url": "https://arxiv.org/abs/1907.12539",
+        "links": [
+         {
+          "label": "arXiv:1907.12539",
+          "url": "https://arxiv.org/abs/1907.12539"
+         }
+        ]
        }
       ]
      },
@@ -4250,7 +4943,18 @@
    "references": [
     {
      "title": "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer",
-     "locator": "arXiv:quant-ph/9508027"
+     "locator": "arXiv:quant-ph/9508027",
+     "url": "https://arxiv.org/abs/quant-ph/9508027",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/9508027",
+       "url": "https://arxiv.org/abs/quant-ph/9508027"
+      },
+      {
+       "label": "DOI:10.1137/S0097539795293172",
+       "url": "https://doi.org/10.1137/S0097539795293172"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -4274,7 +4978,14 @@
         "scale": "4 phase qubits + 5 resonators, compiled N=15",
         "year": 2012,
         "reference": "doi:10.1038/nphys2385",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nphys2385",
+        "links": [
+         {
+          "label": "DOI:10.1038/nphys2385",
+          "url": "https://doi.org/10.1038/nphys2385"
+         }
+        ]
        },
        {
         "evidence": "resource_estimate",
@@ -4282,7 +4993,14 @@
         "year": 2025,
         "reference": "arXiv:2505.15917",
         "verification": "research_report_2026-12-06",
-        "platform_inferred": true
+        "platform_inferred": true,
+        "url": "https://arxiv.org/abs/2505.15917",
+        "links": [
+         {
+          "label": "arXiv:2505.15917",
+          "url": "https://arxiv.org/abs/2505.15917"
+         }
+        ]
        }
       ]
      },
@@ -4294,7 +5012,14 @@
         "scale": "5 ions 40Ca+, N=15",
         "year": 2016,
         "reference": "doi:10.1126/science.aad9480",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1126/science.aad9480",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.aad9480",
+          "url": "https://doi.org/10.1126/science.aad9480"
+         }
+        ]
        },
        {
         "evidence": "resource_estimate",
@@ -4302,7 +5027,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      },
@@ -4314,7 +5046,14 @@
         "scale": "RSA-2048 / ECC-256, from ~10,000 reconfigurable atoms (Cain et al.)",
         "year": 2026,
         "reference": "arXiv:2603.28627",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2603.28627",
+        "links": [
+         {
+          "label": "arXiv:2603.28627",
+          "url": "https://arxiv.org/abs/2603.28627"
+         }
+        ]
        }
       ]
      },
@@ -4326,7 +5065,18 @@
         "scale": "~4 photons, compiled circuit, N=15 (two groups)",
         "year": 2007,
         "reference": "doi:10.1103/PhysRevLett.99.250504; doi:10.1103/PhysRevLett.99.250505",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/PhysRevLett.99.250504",
+        "links": [
+         {
+          "label": "DOI:10.1103/PhysRevLett.99.250504",
+          "url": "https://doi.org/10.1103/PhysRevLett.99.250504"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevLett.99.250505",
+          "url": "https://doi.org/10.1103/PhysRevLett.99.250505"
+         }
+        ]
        }
       ]
      },
@@ -4343,7 +5093,14 @@
         "year": 2022,
         "reference": "arXiv:2211.07629",
         "verification": "checked_2026-12-06",
-        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables."
+        "note": "Parameter-set-level estimate, not a specific device; per-application Majorana figures to read in the paper's figures/tables.",
+        "url": "https://arxiv.org/abs/2211.07629",
+        "links": [
+         {
+          "label": "arXiv:2211.07629",
+          "url": "https://arxiv.org/abs/2211.07629"
+         }
+        ]
        }
       ]
      }
@@ -4356,7 +5113,14 @@
       "scale": "7 qubits, N=15 (Vandersypen et al.)",
       "year": 2001,
       "reference": "doi:10.1038/414883a",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1038/414883a",
+      "links": [
+       {
+        "label": "DOI:10.1038/414883a",
+        "url": "https://doi.org/10.1038/414883a"
+       }
+      ]
      }
     ]
    },
@@ -4479,13 +5243,27 @@
    "references": [
     {
      "title": "An Efficient Quantum Factoring Algorithm",
-     "locator": "arXiv:2308.06572"
+     "locator": "arXiv:2308.06572",
+     "url": "https://arxiv.org/abs/2308.06572",
+     "links": [
+      {
+       "label": "arXiv:2308.06572",
+       "url": "https://arxiv.org/abs/2308.06572"
+      }
+     ]
     },
     {
      "title": "An Efficient Quantum Factoring Algorithm (Regev)",
      "locator": "J. ACM 72(1), art. 10 (2025), doi:10.1145/3708471",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1145/3708471",
+     "links": [
+      {
+       "label": "DOI:10.1145/3708471",
+       "url": "https://doi.org/10.1145/3708471"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge",
@@ -4628,13 +5406,27 @@
      "title": "A subexponential-time quantum algorithm for the dihedral hidden subgroup problem (Kuperberg)",
      "locator": "arXiv:quant-ph/0302112; SIAM J. Comput. 35(1):170-188 (2005)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0302112",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0302112",
+       "url": "https://arxiv.org/abs/quant-ph/0302112"
+      }
+     ]
     },
     {
      "title": "A subexponential time algorithm for the dihedral hidden subgroup problem with polynomial space (Regev)",
      "locator": "arXiv:quant-ph/0406151",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0406151",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0406151",
+       "url": "https://arxiv.org/abs/quant-ph/0406151"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -4756,9 +5548,20 @@
    "references": [
     {
      "title": "Polynomial-time quantum algorithms for Pell's equation and the principal ideal problem (Hallgren)",
-     "locator": "STOC 2002",
+     "locator": "STOC 2002, pp. 653-658, doi:10.1145/509907.510001; J. ACM 54(1) (2007), doi:10.1145/1206035.1206039",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1145/509907.510001",
+     "links": [
+      {
+       "label": "DOI:10.1145/509907.510001",
+       "url": "https://doi.org/10.1145/509907.510001"
+      },
+      {
+       "label": "DOI:10.1145/1206035.1206039",
+       "url": "https://doi.org/10.1145/1206035.1206039"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -4879,7 +5682,14 @@
    "references": [
     {
      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
-     "locator": "arXiv:2505.15917"
+     "locator": "arXiv:2505.15917",
+     "url": "https://arxiv.org/abs/2505.15917",
+     "links": [
+      {
+       "label": "arXiv:2505.15917",
+       "url": "https://arxiv.org/abs/2505.15917"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -4901,7 +5711,14 @@
         "year": 2025,
         "reference": "arXiv:2505.15917",
         "verification": "research_report_2026-12-06",
-        "platform_inferred": true
+        "platform_inferred": true,
+        "url": "https://arxiv.org/abs/2505.15917",
+        "links": [
+         {
+          "label": "arXiv:2505.15917",
+          "url": "https://arxiv.org/abs/2505.15917"
+         }
+        ]
        }
       ]
      },
@@ -5032,11 +5849,25 @@
    "references": [
     {
      "title": "Pinnacle Architecture",
-     "locator": "arXiv:2602.11457"
+     "locator": "arXiv:2602.11457",
+     "url": "https://arxiv.org/abs/2602.11457",
+     "links": [
+      {
+       "label": "arXiv:2602.11457",
+       "url": "https://arxiv.org/abs/2602.11457"
+      }
+     ]
     },
     {
-     "title": "Shor, QLDPC Codes, and the Compression of RSA-2048 Resource Estimates",
-     "locator": "Quantum Computing Report, 6 Mar 2026"
+     "title": "Shor, QLDPC Codes, and the Compression of RSA-2048 Resource Estimates (Part I)",
+     "locator": "Quantum Computing Report, 6 Mar 2026, https://quantumcomputingreport.com/shor-qldpc-codes-and-the-compression-of-rsa-2048-resource-estimates-part-i/",
+     "url": "https://quantumcomputingreport.com/shor-qldpc-codes-and-the-compression-of-rsa-2048-resource-estimates-part-i/",
+     "links": [
+      {
+       "label": "quantumcomputingreport.com",
+       "url": "https://quantumcomputingreport.com/shor-qldpc-codes-and-the-compression-of-rsa-2048-resource-estimates-part-i/"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -5061,7 +5892,14 @@
         "year": 2026,
         "reference": "arXiv:2602.11457",
         "verification": "research_report_2026-12-06",
-        "platform_inferred": true
+        "platform_inferred": true,
+        "url": "https://arxiv.org/abs/2602.11457",
+        "links": [
+         {
+          "label": "arXiv:2602.11457",
+          "url": "https://arxiv.org/abs/2602.11457"
+         }
+        ]
        }
       ]
      },
@@ -5190,10 +6028,17 @@
    ],
    "references": [
     {
-     "title": "Neutral-atom architectures for cryptographically relevant quantum computation (Cain et al.)",
+     "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits (Cain et al.)",
      "locator": "arXiv:2603.28627",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked 2026-12-08 on arXiv: the id is correct but the previous title ('Neutral-atom architectures for cryptographically relevant quantum computation') was descriptive, not the paper's title; replaced by the real arXiv title",
+     "url": "https://arxiv.org/abs/2603.28627",
+     "links": [
+      {
+       "label": "arXiv:2603.28627",
+       "url": "https://arxiv.org/abs/2603.28627"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (primary source checked 2026-11-30)",
@@ -5225,7 +6070,14 @@
         "scale": "RSA-2048 and ECC-256; ~10,000 (space-efficient) to ~102,000 atoms (fast architecture)",
         "year": 2026,
         "reference": "arXiv:2603.28627",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2603.28627",
+        "links": [
+         {
+          "label": "arXiv:2603.28627",
+          "url": "https://arxiv.org/abs/2603.28627"
+         }
+        ]
        }
       ]
      },
@@ -5498,7 +6350,14 @@
    "references": [
     {
      "title": "Quantum Algorithms for Lattice Problems",
-     "locator": "IACR ePrint 2024/555"
+     "locator": "IACR ePrint 2024/555",
+     "url": "https://eprint.iacr.org/2024/555",
+     "links": [
+      {
+       "label": "ePrint 2024/555",
+       "url": "https://eprint.iacr.org/2024/555"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -5612,11 +6471,30 @@
    "references": [
     {
      "title": "A Polynomial-Time Quantum Algorithm for the Dihedral Coset Problem",
-     "locator": "IACR ePrint 2026/1591"
+     "locator": "IACR ePrint 2026/1591",
+     "url": "https://eprint.iacr.org/2026/1591",
+     "links": [
+      {
+       "label": "ePrint 2026/1591",
+       "url": "https://eprint.iacr.org/2026/1591"
+      }
+     ]
     },
     {
      "title": "The ePrint:2026/1591 Quantum Algorithm Does Not Solve DCP",
-     "locator": "IACR ePrint 2026/1693; arXiv:2609.40062"
+     "locator": "IACR ePrint 2026/1693; arXiv:2609.40062",
+     "verification_note": "checked 2026-12-08: ePrint 2026/1693 has this title; arXiv:2609.40062 (same authors: Gupte, Ragavan, Zhandry) is titled 'A Fourier-Label Information-Loss Barrier for Dihedral Coset Algorithms'",
+     "url": "https://arxiv.org/abs/2609.40062",
+     "links": [
+      {
+       "label": "arXiv:2609.40062",
+       "url": "https://arxiv.org/abs/2609.40062"
+      },
+      {
+       "label": "ePrint 2026/1693",
+       "url": "https://eprint.iacr.org/2026/1693"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -5762,7 +6640,14 @@
      "title": "Quasi-polynomial quantum algorithm for EDCP with power-of-two moduli",
      "locator": "IACR ePrint 2025/1046; CRYPTO 2025 Part II, LNCS 16001, pp. 416-448",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://eprint.iacr.org/2025/1046",
+     "links": [
+      {
+       "label": "ePrint 2025/1046",
+       "url": "https://eprint.iacr.org/2025/1046"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (secondary)",
@@ -5887,7 +6772,18 @@
      "title": "Module Learning With Errors and Structured Extrapolated Dihedral Cosets",
      "locator": "IACR ePrint 2026/155; CRYPTO 2026, pp. 263-294, doi:10.1007/978-3-032-35377-1_9",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1007/978-3-032-35377-1_9",
+     "links": [
+      {
+       "label": "DOI:10.1007/978-3-032-35377-1_9",
+       "url": "https://doi.org/10.1007/978-3-032-35377-1_9"
+      },
+      {
+       "label": "ePrint 2026/155",
+       "url": "https://eprint.iacr.org/2026/155"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (secondary)",
@@ -6018,13 +6914,35 @@
    "references": [
     {
      "title": "Review: Quantum Algorithm Implementations for Beginners (LANL)",
-     "locator": "arXiv:1804.03719"
+     "locator": "arXiv:1804.03719",
+     "url": "https://arxiv.org/abs/1804.03719",
+     "links": [
+      {
+       "label": "arXiv:1804.03719",
+       "url": "https://arxiv.org/abs/1804.03719"
+      },
+      {
+       "label": "DOI:10.1145/3517340",
+       "url": "https://doi.org/10.1145/3517340"
+      }
+     ]
     },
     {
      "title": "Quantum algorithm for solving linear systems of equations",
      "locator": "arXiv:0811.3171; Phys. Rev. Lett. 103, 150502 (2009)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/0811.3171",
+     "links": [
+      {
+       "label": "arXiv:0811.3171",
+       "url": "https://arxiv.org/abs/0811.3171"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.103.150502",
+       "url": "https://doi.org/10.1103/PhysRevLett.103.150502"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -6048,7 +6966,18 @@
         "scale": "4 qubits",
         "year": 2017,
         "reference": "doi:10.1103/PhysRevLett.118.210504; arXiv:1703.06613",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/1703.06613",
+        "links": [
+         {
+          "label": "arXiv:1703.06613",
+          "url": "https://arxiv.org/abs/1703.06613"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevLett.118.210504",
+          "url": "https://doi.org/10.1103/PhysRevLett.118.210504"
+         }
+        ]
        }
       ]
      },
@@ -6068,7 +6997,18 @@
         "scale": "4 photonic qubits, 2x2 system",
         "year": 2013,
         "reference": "doi:10.1103/PhysRevLett.110.230501; arXiv:1302.4310",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/1302.4310",
+        "links": [
+         {
+          "label": "arXiv:1302.4310",
+          "url": "https://arxiv.org/abs/1302.4310"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevLett.110.230501",
+          "url": "https://doi.org/10.1103/PhysRevLett.110.230501"
+         }
+        ]
        }
       ]
      },
@@ -6089,7 +7029,18 @@
       "scale": "4 qubits, 2x2 system",
       "year": 2014,
       "reference": "doi:10.1103/PhysRevA.89.022313; arXiv:1302.1946",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://arxiv.org/abs/1302.1946",
+      "links": [
+       {
+        "label": "arXiv:1302.1946",
+        "url": "https://arxiv.org/abs/1302.1946"
+       },
+       {
+        "label": "DOI:10.1103/PhysRevA.89.022313",
+        "url": "https://doi.org/10.1103/PhysRevA.89.022313"
+       }
+      ]
      }
     ]
    },
@@ -6206,16 +7157,34 @@
    ],
    "references": [
     {
-     "title": "Quantum linear systems algorithm with exponentially improved dependence on precision (Childs, Kothari, Somma)",
-     "locator": "SIAM J. Comput. 46 (2017)",
+     "title": "Quantum algorithm for systems of linear equations with exponentially improved dependence on precision (Childs, Kothari, Somma)",
+     "locator": "SIAM J. Comput. 46(6), 1920-1950 (2017); doi:10.1137/16M1087072; arXiv:1511.02306",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1511.02306",
+     "links": [
+      {
+       "label": "arXiv:1511.02306",
+       "url": "https://arxiv.org/abs/1511.02306"
+      },
+      {
+       "label": "DOI:10.1137/16M1087072",
+       "url": "https://doi.org/10.1137/16M1087072"
+      }
+     ]
     },
     {
      "title": "Optimal Scaling Quantum Linear-Systems Solver via Discrete Adiabatic Theorem (Costa, An, Sanders, Su, Babbush, Berry)",
      "locator": "arXiv:2111.08152; PRX Quantum 3, 040303 (2022)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2111.08152",
+     "links": [
+      {
+       "label": "arXiv:2111.08152",
+       "url": "https://arxiv.org/abs/2111.08152"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -6367,11 +7336,25 @@
    "references": [
     {
      "title": "Revisiting dequantization and quantum advantage in learning tasks",
-     "locator": "arXiv:2112.00811"
+     "locator": "arXiv:2112.00811",
+     "url": "https://arxiv.org/abs/2112.00811",
+     "links": [
+      {
+       "label": "arXiv:2112.00811",
+       "url": "https://arxiv.org/abs/2112.00811"
+      }
+     ]
     },
     {
      "title": "An Exponential Separation Between Quantum and Quantum-Inspired Classical Algorithms for Linear Systems",
-     "locator": "arXiv:2411.02087"
+     "locator": "arXiv:2411.02087",
+     "url": "https://arxiv.org/abs/2411.02087",
+     "links": [
+      {
+       "label": "arXiv:2411.02087",
+       "url": "https://arxiv.org/abs/2411.02087"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -6493,11 +7476,29 @@
    "references": [
     {
      "title": "Fast-forwarding quantum algorithms for linear dissipative differential equations",
-     "locator": "Quantum 10, 1986 (2026)"
+     "locator": "Quantum 10, 1986 (2026); doi:10.22331/q-2026-01-27-1986; arXiv:2410.13189",
+     "url": "https://arxiv.org/abs/2410.13189",
+     "links": [
+      {
+       "label": "arXiv:2410.13189",
+       "url": "https://arxiv.org/abs/2410.13189"
+      },
+      {
+       "label": "DOI:10.22331/q-2026-01-27-1986",
+       "url": "https://doi.org/10.22331/q-2026-01-27-1986"
+      }
+     ]
     },
     {
      "title": "Quantum Differential Equation Solvers with Low State Preparation Cost",
-     "locator": "arXiv:2508.15170"
+     "locator": "arXiv:2508.15170",
+     "url": "https://arxiv.org/abs/2508.15170",
+     "links": [
+      {
+       "label": "arXiv:2508.15170",
+       "url": "https://arxiv.org/abs/2508.15170"
+      }
+     ]
     }
    ],
    "evidence_basis": "search + background",
@@ -6543,7 +7544,14 @@
       "scale": "4x4 linear ODE, 4 qubits",
       "year": 2020,
       "reference": "doi:10.1103/PhysRevA.101.032307",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1103/PhysRevA.101.032307",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevA.101.032307",
+        "url": "https://doi.org/10.1103/PhysRevA.101.032307"
+       }
+      ]
      }
     ]
    },
@@ -6651,7 +7659,18 @@
    "references": [
     {
      "title": "Efficient quantum algorithm for dissipative nonlinear differential equations",
-     "locator": "arXiv:2011.03185; PNAS 118(35) 2021"
+     "locator": "arXiv:2011.03185; PNAS 118(35) 2021; doi:10.1073/pnas.2026805118",
+     "url": "https://arxiv.org/abs/2011.03185",
+     "links": [
+      {
+       "label": "arXiv:2011.03185",
+       "url": "https://arxiv.org/abs/2011.03185"
+      },
+      {
+       "label": "DOI:10.1073/pnas.2026805118",
+       "url": "https://doi.org/10.1073/pnas.2026805118"
+      }
+     ]
     }
    ],
    "evidence_basis": "search + background",
@@ -6778,7 +7797,14 @@
    "references": [
     {
      "title": "Quantum simulation of a noisy classical nonlinear dynamics",
-     "locator": "arXiv:2507.06198"
+     "locator": "arXiv:2507.06198",
+     "url": "https://arxiv.org/abs/2507.06198",
+     "links": [
+      {
+       "label": "arXiv:2507.06198",
+       "url": "https://arxiv.org/abs/2507.06198"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -6901,23 +7927,58 @@
    "references": [
     {
      "title": "Quantum Algorithms for Nonlinear DEs via Pivot-Shifted Carleman Linearization",
-     "locator": "arXiv:2605.20071"
+     "locator": "arXiv:2605.20071",
+     "url": "https://arxiv.org/abs/2605.20071",
+     "links": [
+      {
+       "label": "arXiv:2605.20071",
+       "url": "https://arxiv.org/abs/2605.20071"
+      }
+     ]
     },
     {
      "title": "Quantum Homotopy Algorithm for Solving Nonlinear PDEs and Flow Problems",
-     "locator": "arXiv:2512.21033"
+     "locator": "arXiv:2512.21033",
+     "url": "https://arxiv.org/abs/2512.21033",
+     "links": [
+      {
+       "label": "arXiv:2512.21033",
+       "url": "https://arxiv.org/abs/2512.21033"
+      }
+     ]
     },
     {
      "title": "Solving Nonlinear PDEs via a Hybrid Newton Method Using Quantum Linear System Solver",
-     "locator": "arXiv:2603.23258"
+     "locator": "arXiv:2603.23258",
+     "url": "https://arxiv.org/abs/2603.23258",
+     "links": [
+      {
+       "label": "arXiv:2603.23258",
+       "url": "https://arxiv.org/abs/2603.23258"
+      }
+     ]
     },
     {
      "title": "Solving nonlinear DEs on quantum computers: A Fokker-Planck approach",
-     "locator": "arXiv:2401.13500"
+     "locator": "arXiv:2401.13500",
+     "url": "https://arxiv.org/abs/2401.13500",
+     "links": [
+      {
+       "label": "arXiv:2401.13500",
+       "url": "https://arxiv.org/abs/2401.13500"
+      }
+     ]
     },
     {
      "title": "Quantum Solution for Nonlinear DEs: Carleman and Liouville Linearization",
-     "locator": "IEEE QAI 2025 (published 2026)"
+     "locator": "IEEE QAI 2025 (published 2026); pp. 147-152, doi:10.1109/QAI63978.2025.00030",
+     "url": "https://doi.org/10.1109/QAI63978.2025.00030",
+     "links": [
+      {
+       "label": "DOI:10.1109/QAI63978.2025.00030",
+       "url": "https://doi.org/10.1109/QAI63978.2025.00030"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -7238,17 +8299,46 @@
      "title": "Quantum computation by adiabatic evolution (Farhi, Goldstone, Gutmann, Sipser)",
      "locator": "arXiv:quant-ph/0001106",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0001106",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0001106",
+       "url": "https://arxiv.org/abs/quant-ph/0001106"
+      }
+     ]
     },
     {
      "title": "Adiabatic quantum computation is equivalent to standard quantum computation (Aharonov et al.)",
-     "locator": "SIAM J. Comput. 37(1) (2007)",
+     "locator": "SIAM J. Comput. 37(1) (2007); pp. 166-194, doi:10.1137/S0097539705447323; arXiv:quant-ph/0405098",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0405098",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0405098",
+       "url": "https://arxiv.org/abs/quant-ph/0405098"
+      },
+      {
+       "label": "DOI:10.1137/S0097539705447323",
+       "url": "https://doi.org/10.1137/S0097539705447323"
+      }
+     ]
     },
     {
      "title": "Review: Montanaro, 'Quantum algorithms: an overview'",
-     "locator": "arXiv:1511.04206"
+     "locator": "arXiv:1511.04206",
+     "url": "https://arxiv.org/abs/1511.04206",
+     "links": [
+      {
+       "label": "arXiv:1511.04206",
+       "url": "https://arxiv.org/abs/1511.04206"
+      },
+      {
+       "label": "DOI:10.1038/npjqi.2015.23",
+       "url": "https://doi.org/10.1038/npjqi.2015.23"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -7274,7 +8364,14 @@
         "reference": "doi:10.1038/nature17658",
         "verification": "research_report_2026-12-06",
         "implementation": "digitized (gates)",
-        "note": "D-Wave machines belong to quantum-annealing (heuristic), not universal AQC."
+        "note": "D-Wave machines belong to quantum-annealing (heuristic), not universal AQC.",
+        "url": "https://doi.org/10.1038/nature17658",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature17658",
+          "url": "https://doi.org/10.1038/nature17658"
+         }
+        ]
        }
       ]
      },
@@ -7382,7 +8479,18 @@
    "references": [
     {
      "title": "Review: Montanaro, 'Quantum algorithms: an overview'",
-     "locator": "arXiv:1511.04206"
+     "locator": "arXiv:1511.04206",
+     "url": "https://arxiv.org/abs/1511.04206",
+     "links": [
+      {
+       "label": "arXiv:1511.04206",
+       "url": "https://arxiv.org/abs/1511.04206"
+      },
+      {
+       "label": "DOI:10.1038/npjqi.2015.23",
+       "url": "https://doi.org/10.1038/npjqi.2015.23"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -7407,7 +8515,14 @@
         "year": 2011,
         "reference": "doi:10.1038/nature10012",
         "verification": "research_report_2026-12-06",
-        "implementation": "quantum annealing (D-Wave flux qubits)"
+        "implementation": "quantum annealing (D-Wave flux qubits)",
+        "url": "https://doi.org/10.1038/nature10012",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature10012",
+          "url": "https://doi.org/10.1038/nature10012"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
@@ -7416,7 +8531,14 @@
         "reference": "doi:10.1126/science.ado6285",
         "verification": "research_report_2026-12-06",
         "implementation": "quantum annealing (D-Wave flux qubits)",
-        "note": "Quantum dynamics simulation, not optimisation; classical rebuttals arXiv:2503.08247, arXiv:2607.08811."
+        "note": "Quantum dynamics simulation, not optimisation; classical rebuttals arXiv:2503.08247, arXiv:2607.08811.",
+        "url": "https://doi.org/10.1126/science.ado6285",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.ado6285",
+          "url": "https://doi.org/10.1126/science.ado6285"
+         }
+        ]
        }
       ]
      },
@@ -7433,7 +8555,14 @@
         "year": 2022,
         "reference": "doi:10.1126/science.abo6587",
         "verification": "research_report_2026-12-06",
-        "implementation": "analog"
+        "implementation": "analog",
+        "url": "https://doi.org/10.1126/science.abo6587",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.abo6587",
+          "url": "https://doi.org/10.1126/science.abo6587"
+         }
+        ]
        }
       ]
      },
@@ -7621,11 +8750,25 @@
    "references": [
     {
      "title": "Dynamical Lie Algebras Cannot Describe Shallow QAOA",
-     "locator": "arXiv:2608.04252 (preprint, Aug 2026)"
+     "locator": "arXiv:2608.04252 (preprint, Aug 2026)",
+     "url": "https://arxiv.org/abs/2608.04252",
+     "links": [
+      {
+       "label": "arXiv:2608.04252",
+       "url": "https://arxiv.org/abs/2608.04252"
+      }
+     ]
     },
     {
      "title": "A quantum approximate optimization algorithm",
-     "locator": "arXiv:1411.4028"
+     "locator": "arXiv:1411.4028",
+     "url": "https://arxiv.org/abs/1411.4028",
+     "links": [
+      {
+       "label": "arXiv:1411.4028",
+       "url": "https://arxiv.org/abs/1411.4028"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -7646,7 +8789,14 @@
         "scale": "up to 23 qubits Google Sycamore",
         "year": 2021,
         "reference": "doi:10.1038/s41567-020-01105-y",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41567-020-01105-y",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41567-020-01105-y",
+          "url": "https://doi.org/10.1038/s41567-020-01105-y"
+         }
+        ]
        }
       ]
      },
@@ -7658,7 +8808,14 @@
         "scale": "up to 40 ions 171Yb+",
         "year": 2020,
         "reference": "doi:10.1073/pnas.2006373117",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1073/pnas.2006373117",
+        "links": [
+         {
+          "label": "DOI:10.1073/pnas.2006373117",
+          "url": "https://doi.org/10.1073/pnas.2006373117"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
@@ -7666,7 +8823,18 @@
         "year": 2024,
         "reference": "doi:10.1126/sciadv.adm6761; arXiv:2308.02342",
         "verification": "research_report_2026-12-06",
-        "note": "Scaling advantage established in noiseless simulation up to 40 qubits; hardware run is a feasibility demo."
+        "note": "Scaling advantage established in noiseless simulation up to 40 qubits; hardware run is a feasibility demo.",
+        "url": "https://arxiv.org/abs/2308.02342",
+        "links": [
+         {
+          "label": "arXiv:2308.02342",
+          "url": "https://arxiv.org/abs/2308.02342"
+         },
+         {
+          "label": "DOI:10.1126/sciadv.adm6761",
+          "url": "https://doi.org/10.1126/sciadv.adm6761"
+         }
+        ]
        }
       ]
      },
@@ -7679,7 +8847,14 @@
         "year": 2022,
         "reference": "doi:10.1126/science.abo6587",
         "verification": "research_report_2026-12-06",
-        "implementation": "analog"
+        "implementation": "analog",
+        "url": "https://doi.org/10.1126/science.abo6587",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.abo6587",
+          "url": "https://doi.org/10.1126/science.abo6587"
+         }
+        ]
        }
       ]
      },
@@ -7876,7 +9051,14 @@
    "references": [
     {
      "title": "Quantum speedups in solving near-symmetric optimization problems by low-depth QAOA",
-     "locator": "arXiv:2411.04979"
+     "locator": "arXiv:2411.04979",
+     "url": "https://arxiv.org/abs/2411.04979",
+     "links": [
+      {
+       "label": "arXiv:2411.04979",
+       "url": "https://arxiv.org/abs/2411.04979"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -8015,15 +9197,40 @@
      "title": "Optimization by Decoded Quantum Interferometry",
      "locator": "Nature 646, 831-836 (2025), doi:10.1038/s41586-025-09527-5",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1038/s41586-025-09527-5",
+     "links": [
+      {
+       "label": "DOI:10.1038/s41586-025-09527-5",
+       "url": "https://doi.org/10.1038/s41586-025-09527-5"
+      }
+     ]
     },
     {
      "title": "Optimization by Decoded Quantum Interferometry",
-     "locator": "arXiv:2408.08292"
+     "locator": "arXiv:2408.08292",
+     "url": "https://arxiv.org/abs/2408.08292",
+     "links": [
+      {
+       "label": "arXiv:2408.08292",
+       "url": "https://arxiv.org/abs/2408.08292"
+      },
+      {
+       "label": "DOI:10.1038/s41586-025-09527-5",
+       "url": "https://doi.org/10.1038/s41586-025-09527-5"
+      }
+     ]
     },
     {
      "title": "A provable quantum advantage for approximate optimization via DQI",
-     "locator": "arXiv:2610.02145 (preprint)"
+     "locator": "arXiv:2610.02145 (preprint)",
+     "url": "https://arxiv.org/abs/2610.02145",
+     "links": [
+      {
+       "label": "arXiv:2610.02145",
+       "url": "https://arxiv.org/abs/2610.02145"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -8210,7 +9417,18 @@
    "references": [
     {
      "title": "Quartic quantum speedups for planted inference",
-     "locator": "arXiv:2406.19378; PRX 15, 021077"
+     "locator": "arXiv:2406.19378; PRX 15, 021077",
+     "url": "https://arxiv.org/abs/2406.19378",
+     "links": [
+      {
+       "label": "arXiv:2406.19378",
+       "url": "https://arxiv.org/abs/2406.19378"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevX.15.021077",
+       "url": "https://doi.org/10.1103/PhysRevX.15.021077"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -8331,7 +9549,14 @@
    "references": [
     {
      "title": "Exponential Quantum Speedup on Structured Hard Instances of Maximum Independent Set",
-     "locator": "arXiv:2601.17686"
+     "locator": "arXiv:2601.17686",
+     "url": "https://arxiv.org/abs/2601.17686",
+     "links": [
+      {
+       "label": "arXiv:2601.17686",
+       "url": "https://arxiv.org/abs/2601.17686"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -8449,7 +9674,14 @@
    "references": [
     {
      "title": "Review: A typology of quantum algorithms",
-     "locator": "arXiv:2407.05178"
+     "locator": "arXiv:2407.05178",
+     "url": "https://arxiv.org/abs/2407.05178",
+     "links": [
+      {
+       "label": "arXiv:2407.05178",
+       "url": "https://arxiv.org/abs/2407.05178"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -8485,14 +9717,28 @@
         "scale": "GBS Jiuzhang, 100 modes, up to 76 clicks",
         "year": 2020,
         "reference": "doi:10.1126/science.abe8770",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1126/science.abe8770",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.abe8770",
+          "url": "https://doi.org/10.1126/science.abe8770"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
         "scale": "GBS Xanadu Borealis, 216 squeezed modes",
         "year": 2022,
         "reference": "doi:10.1038/s41586-022-04725-x",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-022-04725-x",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-022-04725-x",
+          "url": "https://doi.org/10.1038/s41586-022-04725-x"
+         }
+        ]
        }
       ]
      },
@@ -8623,7 +9869,14 @@
    "references": [
     {
      "title": "A verifiable quantum advantage",
-     "locator": "https://research.google/blog/a-verifiable-quantum-advantage/"
+     "locator": "https://research.google/blog/a-verifiable-quantum-advantage/",
+     "url": "https://research.google/blog/a-verifiable-quantum-advantage/",
+     "links": [
+      {
+       "label": "research.google",
+       "url": "https://research.google/blog/a-verifiable-quantum-advantage/"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -8644,14 +9897,28 @@
         "scale": "RCS 53 qubits Google Sycamore",
         "year": 2019,
         "reference": "doi:10.1038/s41586-019-1666-5",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-019-1666-5",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-019-1666-5",
+          "url": "https://doi.org/10.1038/s41586-019-1666-5"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
         "scale": "RCS 56 of 66 qubits USTC Zuchongzhi",
         "year": 2021,
         "reference": "doi:10.1103/PhysRevLett.127.180501",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/PhysRevLett.127.180501",
+        "links": [
+         {
+          "label": "DOI:10.1103/PhysRevLett.127.180501",
+          "url": "https://doi.org/10.1103/PhysRevLett.127.180501"
+         }
+        ]
        }
       ]
      },
@@ -8663,7 +9930,14 @@
         "scale": "RCS 56 qubits Quantinuum H2-1 (certified-randomness experiment)",
         "year": 2025,
         "reference": "doi:10.1038/s41586-025-08737-1",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-025-08737-1",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-025-08737-1",
+          "url": "https://doi.org/10.1038/s41586-025-08737-1"
+         }
+        ]
        }
       ]
      },
@@ -8675,7 +9949,14 @@
         "scale": "IQP circuits on up to 48 logical qubits (280 atoms)",
         "year": 2024,
         "reference": "doi:10.1038/s41586-023-06927-3",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-023-06927-3",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-023-06927-3",
+          "url": "https://doi.org/10.1038/s41586-023-06927-3"
+         }
+        ]
        }
       ]
      },
@@ -9017,7 +10298,18 @@
      "title": "Certified randomness using a trapped-ion quantum processor",
      "locator": "arXiv:2503.20498; Nature 640, 343-348 (2025), doi:10.1038/s41586-025-08737-1",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2503.20498",
+     "links": [
+      {
+       "label": "arXiv:2503.20498",
+       "url": "https://arxiv.org/abs/2503.20498"
+      },
+      {
+       "label": "DOI:10.1038/s41586-025-08737-1",
+       "url": "https://doi.org/10.1038/s41586-025-08737-1"
+      }
+     ]
     }
    ],
    "evidence_basis": "background_knowledge",
@@ -9045,7 +10337,14 @@
         "scale": "56 qubits Quantinuum H2-1, verification on exascale supercomputers",
         "year": 2025,
         "reference": "doi:10.1038/s41586-025-08737-1",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-025-08737-1",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-025-08737-1",
+          "url": "https://doi.org/10.1038/s41586-025-08737-1"
+         }
+        ]
        }
       ]
      },
@@ -9181,7 +10480,14 @@
      "title": "Observation of constructive interference at the edge of quantum ergodicity",
      "locator": "Nature 646, 825-830 (2025), doi:10.1038/s41586-025-09526-6",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://doi.org/10.1038/s41586-025-09526-6",
+     "links": [
+      {
+       "label": "DOI:10.1038/s41586-025-09526-6",
+       "url": "https://doi.org/10.1038/s41586-025-09526-6"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -9205,7 +10511,14 @@
         "scale": "OTOC(2) on 65 qubits of the 105-qubit Willow chip",
         "year": 2025,
         "reference": "doi:10.1038/s41586-025-09526-6",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-025-09526-6",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-025-09526-6",
+          "url": "https://doi.org/10.1038/s41586-025-09526-6"
+         }
+        ]
        }
       ]
      },
@@ -9580,7 +10893,14 @@
      "title": "Demonstrating an unconditional separation between quantum and classical information resources",
      "locator": "arXiv:2509.07255",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2509.07255",
+     "links": [
+      {
+       "label": "arXiv:2509.07255",
+       "url": "https://arxiv.org/abs/2509.07255"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (snippet)",
@@ -9608,7 +10928,14 @@
         "scale": "12 qubits Quantinuum H1-1; best classical needs provably 62-382 bits",
         "year": 2025,
         "reference": "arXiv:2509.07255",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2509.07255",
+        "links": [
+         {
+          "label": "arXiv:2509.07255",
+          "url": "https://arxiv.org/abs/2509.07255"
+         }
+        ]
        }
       ]
      },
@@ -9721,7 +11048,14 @@
    "references": [
     {
      "title": "Revisiting dequantization and quantum advantage in learning tasks",
-     "locator": "arXiv:2112.00811"
+     "locator": "arXiv:2112.00811",
+     "url": "https://arxiv.org/abs/2112.00811",
+     "links": [
+      {
+       "label": "arXiv:2112.00811",
+       "url": "https://arxiv.org/abs/2112.00811"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -9743,7 +11077,14 @@
         "year": 2022,
         "reference": "doi:10.1126/science.abn7293",
         "verification": "research_report_2026-12-06",
-        "note": "No demo of the Kerenidis-Prakash recommendation system."
+        "note": "No demo of the Kerenidis-Prakash recommendation system.",
+        "url": "https://doi.org/10.1126/science.abn7293",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.abn7293",
+          "url": "https://doi.org/10.1126/science.abn7293"
+         }
+        ]
        }
       ]
      },
@@ -9776,7 +11117,14 @@
       "scale": "variational qPCA, 4 qubits (Xin et al.)",
       "year": 2021,
       "reference": "doi:10.1103/PhysRevLett.126.110502",
-      "verification": "unverified"
+      "verification": "unverified",
+      "url": "https://doi.org/10.1103/PhysRevLett.126.110502",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevLett.126.110502",
+        "url": "https://doi.org/10.1103/PhysRevLett.126.110502"
+       }
+      ]
      },
      {
       "platform": "NV centre",
@@ -9784,7 +11132,18 @@
       "scale": "NV centre + nuclear spins, resonant qPCA on a 4x4 density matrix",
       "year": 2021,
       "reference": "arXiv:2104.02476",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://arxiv.org/abs/2104.02476",
+      "links": [
+       {
+        "label": "arXiv:2104.02476",
+        "url": "https://arxiv.org/abs/2104.02476"
+       },
+       {
+        "label": "DOI:10.1126/sciadv.abg2589",
+        "url": "https://doi.org/10.1126/sciadv.abg2589"
+       }
+      ]
      }
     ]
    },
@@ -9912,11 +11271,33 @@
    "references": [
     {
      "title": "Supervised learning with quantum-enhanced feature spaces",
-     "locator": "arXiv:1804.11326; Nature 567, 209 (2019)"
+     "locator": "arXiv:1804.11326; Nature 567, 209 (2019); doi:10.1038/s41586-019-0980-2",
+     "url": "https://arxiv.org/abs/1804.11326",
+     "links": [
+      {
+       "label": "arXiv:1804.11326",
+       "url": "https://arxiv.org/abs/1804.11326"
+      },
+      {
+       "label": "DOI:10.1038/s41586-019-0980-2",
+       "url": "https://doi.org/10.1038/s41586-019-0980-2"
+      }
+     ]
     },
     {
      "title": "A rigorous and robust quantum speed-up in supervised machine learning",
-     "locator": "arXiv:2010.02174"
+     "locator": "arXiv:2010.02174",
+     "url": "https://arxiv.org/abs/2010.02174",
+     "links": [
+      {
+       "label": "arXiv:2010.02174",
+       "url": "https://arxiv.org/abs/2010.02174"
+      },
+      {
+       "label": "DOI:10.1038/s41567-021-01287-z",
+       "url": "https://doi.org/10.1038/s41567-021-01287-z"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -9937,7 +11318,14 @@
         "scale": "2 qubits of a 5-qubit IBM processor (Havlicek et al.)",
         "year": 2019,
         "reference": "doi:10.1038/s41586-019-0980-2",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41586-019-0980-2",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41586-019-0980-2",
+          "url": "https://doi.org/10.1038/s41586-019-0980-2"
+         }
+        ]
        }
       ]
      },
@@ -10051,7 +11439,14 @@
    "references": [
     {
      "title": "Quantum Advantage in Learning from Experiments",
-     "locator": "https://research.google/blog/quantum-advantage-in-learning-from-experiments/"
+     "locator": "https://research.google/blog/quantum-advantage-in-learning-from-experiments/",
+     "url": "https://research.google/blog/quantum-advantage-in-learning-from-experiments/",
+     "links": [
+      {
+       "label": "research.google",
+       "url": "https://research.google/blog/quantum-advantage-in-learning-from-experiments/"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -10072,7 +11467,14 @@
         "scale": "up to 40 qubits Google Sycamore",
         "year": 2022,
         "reference": "doi:10.1126/science.abn7293",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1126/science.abn7293",
+        "links": [
+         {
+          "label": "DOI:10.1126/science.abn7293",
+          "url": "https://doi.org/10.1126/science.abn7293"
+         }
+        ]
        }
       ]
      },
@@ -10314,7 +11716,14 @@
    "references": [
     {
      "title": "The classical shadow formalism and some implications for quantum machine learning (talk abstract)",
-     "locator": "https://fodok.jku.at/fodok/vortrag.xsql?V_ID=32965"
+     "locator": "https://fodok.jku.at/fodok/vortrag.xsql?V_ID=32965",
+     "url": "https://fodok.jku.at/fodok/vortrag.xsql?V_ID=32965",
+     "links": [
+      {
+       "label": "fodok.jku.at",
+       "url": "https://fodok.jku.at/fodok/vortrag.xsql?V_ID=32965"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -10335,7 +11744,14 @@
         "scale": "Lindblad tomography via shadows, 5 transmons",
         "year": 2026,
         "reference": "arXiv:2602.14694",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2602.14694",
+        "links": [
+         {
+          "label": "arXiv:2602.14694",
+          "url": "https://arxiv.org/abs/2602.14694"
+         }
+        ]
        }
       ]
      },
@@ -10348,7 +11764,14 @@
         "year": 2022,
         "reference": "doi:10.1103/PRXQuantum.3.040310",
         "verification": "research_report_2026-12-06",
-        "platform_unverified": true
+        "platform_unverified": true,
+        "url": "https://doi.org/10.1103/PRXQuantum.3.040310",
+        "links": [
+         {
+          "label": "DOI:10.1103/PRXQuantum.3.040310",
+          "url": "https://doi.org/10.1103/PRXQuantum.3.040310"
+         }
+        ]
        }
       ]
      },
@@ -10364,14 +11787,28 @@
         "scale": "spatial photon states, variable dimension (Struchalin et al.)",
         "year": 2021,
         "reference": "doi:10.1103/PRXQuantum.2.010307",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/PRXQuantum.2.010307",
+        "links": [
+         {
+          "label": "DOI:10.1103/PRXQuantum.2.010307",
+          "url": "https://doi.org/10.1103/PRXQuantum.2.010307"
+         }
+        ]
        },
        {
         "evidence": "demonstrated",
         "scale": "photonic shadows, integrated 12- and 24-mode processors",
         "year": 2025,
         "reference": "doi:10.1103/d6k4-4xrz",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/d6k4-4xrz",
+        "links": [
+         {
+          "label": "DOI:10.1103/d6k4-4xrz",
+          "url": "https://doi.org/10.1103/d6k4-4xrz"
+         }
+        ]
        }
       ]
      },
@@ -10392,7 +11829,14 @@
       "scale": "partial shadow tomography",
       "year": 2025,
       "reference": "arXiv:2503.14491",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://arxiv.org/abs/2503.14491",
+      "links": [
+       {
+        "label": "arXiv:2503.14491",
+        "url": "https://arxiv.org/abs/2503.14491"
+       }
+      ]
      }
     ]
    },
@@ -10518,7 +11962,14 @@
         "scale": "silicon photonic chip learning an NV-spin Hamiltonian (not Heisenberg-limited)",
         "year": 2017,
         "reference": "doi:10.1038/nphys4074",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nphys4074",
+        "links": [
+         {
+          "label": "DOI:10.1038/nphys4074",
+          "url": "https://doi.org/10.1038/nphys4074"
+         }
+        ]
        }
       ]
      },
@@ -10539,7 +11990,14 @@
       "scale": "NV centre as target system, same experiment",
       "year": 2017,
       "reference": "doi:10.1038/nphys4074",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1038/nphys4074",
+      "links": [
+       {
+        "label": "DOI:10.1038/nphys4074",
+        "url": "https://doi.org/10.1038/nphys4074"
+       }
+      ]
      }
     ]
    },
@@ -10634,13 +12092,31 @@
      "title": "Quantum algorithms for topological and geometric analysis of data (Lloyd, Garnerone, Zanardi)",
      "locator": "arXiv:1408.3106; Nature Communications 7, 10138 (2016)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1408.3106",
+     "links": [
+      {
+       "label": "arXiv:1408.3106",
+       "url": "https://arxiv.org/abs/1408.3106"
+      }
+     ]
     },
     {
      "title": "Complexity-Theoretic Limitations on Quantum Algorithms for Topological Data Analysis (Schmidhuber & Lloyd)",
      "locator": "arXiv:2209.14286; PRX Quantum 4, 040349 (2023)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2209.14286",
+     "links": [
+      {
+       "label": "arXiv:2209.14286",
+       "url": "https://arxiv.org/abs/2209.14286"
+      },
+      {
+       "label": "DOI:10.1103/PRXQuantum.4.040349",
+       "url": "https://doi.org/10.1103/PRXQuantum.4.040349"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -10677,7 +12153,18 @@
         "year": 2018,
         "reference": "Optica 5, 193; arXiv:1801.06316",
         "verification": "research_report_2026-12-06",
-        "note": "arXiv:2507.08157 estimates Betti numbers with GBS: different algorithm from LGZ."
+        "note": "arXiv:2507.08157 estimates Betti numbers with GBS: different algorithm from LGZ.",
+        "url": "https://arxiv.org/abs/1801.06316",
+        "links": [
+         {
+          "label": "arXiv:1801.06316",
+          "url": "https://arxiv.org/abs/1801.06316"
+         },
+         {
+          "label": "DOI:10.1364/OPTICA.5.000193",
+          "url": "https://doi.org/10.1364/OPTICA.5.000193"
+         }
+        ]
        }
       ]
      },
@@ -10836,7 +12323,18 @@
         "scale": "end-to-end algorithm (5th root of unity), Quantinuum H2-2",
         "year": 2025,
         "reference": "arXiv:2503.05625",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2503.05625",
+        "links": [
+         {
+          "label": "arXiv:2503.05625",
+          "url": "https://arxiv.org/abs/2503.05625"
+         },
+         {
+          "label": "DOI:10.1103/jgv8-l3j1",
+          "url": "https://doi.org/10.1103/jgv8-l3j1"
+         }
+        ]
        }
       ]
      },
@@ -10865,7 +12363,14 @@
       "scale": "DQC1 one-clean-qubit",
       "year": 2009,
       "reference": "doi:10.1103/PhysRevLett.103.250501",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1103/PhysRevLett.103.250501",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevLett.103.250501",
+        "url": "https://doi.org/10.1103/PhysRevLett.103.250501"
+       }
+      ]
      }
     ]
    },
@@ -10988,7 +12493,14 @@
         "scale": "risk analysis, IBM Q 5 qubits",
         "year": 2019,
         "reference": "doi:10.1038/s41534-019-0130-6",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41534-019-0130-6",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41534-019-0130-6",
+          "url": "https://doi.org/10.1038/s41534-019-0130-6"
+         }
+        ]
        }
       ]
      },
@@ -11000,7 +12512,14 @@
         "scale": "low-depth AE, IonQ",
         "year": 2022,
         "reference": "doi:10.1103/PhysRevResearch.4.033034",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1103/PhysRevResearch.4.033034",
+        "links": [
+         {
+          "label": "DOI:10.1103/PhysRevResearch.4.033034",
+          "url": "https://doi.org/10.1103/PhysRevResearch.4.033034"
+         }
+        ]
        }
       ]
      },
@@ -11126,7 +12645,14 @@
    "references": [
     {
      "title": "Pre-optimization of quantum circuits, barren plateaus and classical simulability: tensor networks to unlock the VQE",
-     "locator": "arXiv:2602.04676"
+     "locator": "arXiv:2602.04676",
+     "url": "https://arxiv.org/abs/2602.04676",
+     "links": [
+      {
+       "label": "arXiv:2602.04676",
+       "url": "https://arxiv.org/abs/2602.04676"
+      }
+     ]
     }
    ],
    "evidence_basis": "background + search",
@@ -11147,7 +12673,14 @@
         "scale": "up to 6 qubits IBM (H2, LiH, BeH2; Kandala et al.)",
         "year": 2017,
         "reference": "doi:10.1038/nature23879",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/nature23879",
+        "links": [
+         {
+          "label": "DOI:10.1038/nature23879",
+          "url": "https://doi.org/10.1038/nature23879"
+         }
+        ]
        }
       ]
      },
@@ -11159,7 +12692,18 @@
         "scale": "up to 4 qubits, H2 and LiH (Hempel et al.)",
         "year": 2018,
         "reference": "doi:10.1103/PhysRevX.8.031022; arXiv:1803.10238",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/1803.10238",
+        "links": [
+         {
+          "label": "arXiv:1803.10238",
+          "url": "https://arxiv.org/abs/1803.10238"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevX.8.031022",
+          "url": "https://doi.org/10.1103/PhysRevX.8.031022"
+         }
+        ]
        }
       ]
      },
@@ -11175,7 +12719,14 @@
         "scale": "2 qubits, HeH+ (first VQE, Peruzzo et al.)",
         "year": 2014,
         "reference": "doi:10.1038/ncomms5213",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/ncomms5213",
+        "links": [
+         {
+          "label": "DOI:10.1038/ncomms5213",
+          "url": "https://doi.org/10.1038/ncomms5213"
+         }
+        ]
        }
       ]
      },
@@ -11187,7 +12738,18 @@
         "scale": "2 qubits Si/SiGe, H2 dissociation energy (Xue et al.)",
         "year": 2022,
         "reference": "doi:10.1038/s41586-021-04273-w; arXiv:2107.00628",
-        "verification": "checked_2026-12-06"
+        "verification": "checked_2026-12-06",
+        "url": "https://arxiv.org/abs/2107.00628",
+        "links": [
+         {
+          "label": "arXiv:2107.00628",
+          "url": "https://arxiv.org/abs/2107.00628"
+         },
+         {
+          "label": "DOI:10.1038/s41586-021-04273-w",
+          "url": "https://doi.org/10.1038/s41586-021-04273-w"
+         }
+        ]
        }
       ]
      },
@@ -11305,15 +12867,45 @@
    "references": [
     {
      "title": "Does provable absence of barren plateaus imply classical simulability?",
-     "locator": "arXiv:2312.09121; Nature Communications"
+     "locator": "arXiv:2312.09121; Nature Communications; doi:10.1038/s41467-025-63099-6",
+     "url": "https://arxiv.org/abs/2312.09121",
+     "links": [
+      {
+       "label": "arXiv:2312.09121",
+       "url": "https://arxiv.org/abs/2312.09121"
+      },
+      {
+       "label": "DOI:10.1038/s41467-025-63099-6",
+       "url": "https://doi.org/10.1038/s41467-025-63099-6"
+      }
+     ]
     },
     {
      "title": "Trainability of Quantum Models Beyond Known Classical Simulability",
-     "locator": "arXiv:2507.06344"
+     "locator": "arXiv:2507.06344",
+     "verification_note": "checked 2026-12-08: arXiv v1 has this title; later version retitled 'Gradient Scalability and Taylor Surrogation of Quantum Cost Landscapes', published in Phys. Rev. Research 8, 023325 (2026)",
+     "url": "https://arxiv.org/abs/2507.06344",
+     "links": [
+      {
+       "label": "arXiv:2507.06344",
+       "url": "https://arxiv.org/abs/2507.06344"
+      },
+      {
+       "label": "DOI:10.1103/l9bp-dccf",
+       "url": "https://doi.org/10.1103/l9bp-dccf"
+      }
+     ]
     },
     {
      "title": "Los Alamos news release",
-     "locator": "https://www.lanl.gov/media/news/0409-quantum-learning-models"
+     "locator": "https://www.lanl.gov/media/news/0409-quantum-learning-models",
+     "url": "https://www.lanl.gov/media/news/0409-quantum-learning-models",
+     "links": [
+      {
+       "label": "lanl.gov",
+       "url": "https://www.lanl.gov/media/news/0409-quantum-learning-models"
+      }
+     ]
     }
    ],
    "evidence_basis": "search",
@@ -11444,12 +13036,27 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: abelian_HSP]",
      "locator": "https://quantumalgorithmzoo.org/#abelian_HSP",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#abelian_HSP",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#abelian_HSP"
+      }
+     ]
     },
     {
      "title": "Boneh & Lipton, Quantum cryptanalysis of hidden linear functions, CRYPTO 1995",
-     "locator": "CRYPTO 1995 (id not verified)",
-     "verified_this_session": false
+     "locator": "CRYPTO 1995, LNCS, pp. 424-437; doi:10.1007/3-540-44750-4_34",
+     "verified_this_session": true,
+     "verification_note": "DOI found and checked 2026-12-08 on Crossref: title and authors match",
+     "url": "https://doi.org/10.1007/3-540-44750-4_34",
+     "links": [
+      {
+       "label": "DOI:10.1007/3-540-44750-4_34",
+       "url": "https://doi.org/10.1007/3-540-44750-4_34"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -11471,7 +13078,18 @@
         "year": 2025,
         "reference": "arXiv:2401.07934",
         "verification": "research_report_2026-12-06",
-        "note": "Every toy Shor demo (NMR, photonic, SC, ions) is also an Abelian-HSP instance."
+        "note": "Every toy Shor demo (NMR, photonic, SC, ions) is also an Abelian-HSP instance.",
+        "url": "https://arxiv.org/abs/2401.07934",
+        "links": [
+         {
+          "label": "arXiv:2401.07934",
+          "url": "https://arxiv.org/abs/2401.07934"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevX.15.021082",
+          "url": "https://doi.org/10.1103/PhysRevX.15.021082"
+         }
+        ]
        }
       ]
      },
@@ -11504,7 +13122,14 @@
       "scale": "via Shor N=15, 7 qubits",
       "year": 2001,
       "reference": "doi:10.1038/414883a",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1038/414883a",
+      "links": [
+       {
+        "label": "DOI:10.1038/414883a",
+        "url": "https://doi.org/10.1038/414883a"
+       }
+      ]
      }
     ]
    },
@@ -11596,12 +13221,31 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: nonabelian_HSP]",
      "locator": "https://quantumalgorithmzoo.org/#nonabelian_HSP",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#nonabelian_HSP",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#nonabelian_HSP"
+      }
+     ]
     },
     {
      "title": "Ettinger, Hoyer, Knill, The quantum query complexity of the hidden subgroup problem is polynomial",
-     "locator": "quant-ph/0401083 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0401083",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0401083",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0401083",
+       "url": "https://arxiv.org/abs/quant-ph/0401083"
+      },
+      {
+       "label": "DOI:10.1016/j.ipl.2004.01.024",
+       "url": "https://doi.org/10.1016/j.ipl.2004.01.024"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -11722,13 +13366,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Gauss Sums]",
-     "locator": "https://quantumalgorithmzoo.org/#Gauss Sums",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Gauss%20Sums",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Gauss%20Sums",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Gauss%20Sums"
+      }
+     ]
     },
     {
      "title": "van Dam & Seroussi, Efficient quantum algorithms for estimating Gauss sums",
-     "locator": "quant-ph/0207131 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0207131",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0207131",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0207131",
+       "url": "https://arxiv.org/abs/quant-ph/0207131"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -11849,8 +13508,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Primality Proving]",
-     "locator": "https://quantumalgorithmzoo.org/#Primality Proving",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Primality%20Proving",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Primality%20Proving",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Primality%20Proving"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -11971,8 +13637,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Solving Exponential Congruences]",
-     "locator": "https://quantumalgorithmzoo.org/#Solving Exponential Congruences",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Exponential%20Congruences",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Exponential%20Congruences",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Exponential%20Congruences"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12100,8 +13773,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Matrix Elements and Multiplicity Coefficients of Group Representations]",
-     "locator": "https://quantumalgorithmzoo.org/#Matrix Elements and Multiplicity Coefficients of Group Representations",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Elements%20and%20Multiplicity%20Coefficients%20of%20Group%20Representations",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Elements%20and%20Multiplicity%20Coefficients%20of%20Group%20Representations",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Elements%20and%20Multiplicity%20Coefficients%20of%20Group%20Representations"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12221,8 +13901,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Group Order and Membership]",
-     "locator": "https://quantumalgorithmzoo.org/#Group Order and Membership",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Order%20and%20Membership",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Order%20and%20Membership",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Order%20and%20Membership"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12341,7 +14028,14 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: group_isomorphism]",
      "locator": "https://quantumalgorithmzoo.org/#group_isomorphism",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#group_isomorphism",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#group_isomorphism"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12473,8 +14167,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Finite Rings and Ideals]",
-     "locator": "https://quantumalgorithmzoo.org/#Finite Rings and Ideals",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Finite%20Rings%20and%20Ideals",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Finite%20Rings%20and%20Ideals",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Finite%20Rings%20and%20Ideals"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12599,13 +14300,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Formula Evaluation]",
-     "locator": "https://quantumalgorithmzoo.org/#Formula Evaluation",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#formula_evaluation",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#formula_evaluation",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#formula_evaluation"
+      }
+     ]
     },
     {
      "title": "Farhi, Goldstone, Gutmann, A quantum algorithm for the Hamiltonian NAND tree",
-     "locator": "quant-ph/0702144 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0702144",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0702144",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0702144",
+       "url": "https://arxiv.org/abs/quant-ph/0702144"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12735,8 +14451,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Hidden Shift]",
-     "locator": "https://quantumalgorithmzoo.org/#Hidden Shift",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Hidden%20Shift",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Hidden%20Shift",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Hidden%20Shift"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -12757,7 +14480,14 @@
         "scale": "IBM 5 qubits",
         "year": 2017,
         "reference": "doi:10.1073/pnas.1618020114",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1073/pnas.1618020114",
+        "links": [
+         {
+          "label": "DOI:10.1073/pnas.1618020114",
+          "url": "https://doi.org/10.1073/pnas.1618020114"
+         }
+        ]
        }
       ]
      },
@@ -12769,7 +14499,14 @@
         "scale": "5 qubits",
         "year": 2017,
         "reference": "doi:10.1073/pnas.1618020114",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1073/pnas.1618020114",
+        "links": [
+         {
+          "label": "DOI:10.1073/pnas.1618020114",
+          "url": "https://doi.org/10.1073/pnas.1618020114"
+         }
+        ]
        }
       ]
      },
@@ -12882,8 +14619,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Polynomial interpolation]",
-     "locator": "https://quantumalgorithmzoo.org/#Polynomial interpolation",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20interpolation",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20interpolation",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20interpolation"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13002,8 +14746,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Pattern matching]",
-     "locator": "https://quantumalgorithmzoo.org/#Pattern matching",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#pattern_matching",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#pattern_matching",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#pattern_matching"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13124,20 +14875,45 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Ordered Search]",
-     "locator": "https://quantumalgorithmzoo.org/#Ordered Search",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Ordered%20Search",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Ordered%20Search",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Ordered%20Search"
+      }
+     ]
     },
     {
      "title": "Invariant quantum algorithms for insertion into an ordered list (FGGS)",
      "locator": "arXiv:quant-ph/9901059",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/9901059",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/9901059",
+       "url": "https://arxiv.org/abs/quant-ph/9901059"
+      }
+     ]
     },
     {
      "title": "Quantum algorithms for the ordered search problem via semidefinite programming",
      "locator": "arXiv:quant-ph/0608161; Phys. Rev. A 75, 032335 (2007)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0608161",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0608161",
+       "url": "https://arxiv.org/abs/quant-ph/0608161"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevA.75.032335",
+       "url": "https://doi.org/10.1103/PhysRevA.75.032335"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13263,13 +15039,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Graph Properties in the Adjacency Matrix Model]",
-     "locator": "https://quantumalgorithmzoo.org/#Graph Properties in the Adjacency Matrix Model",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20Matrix%20Model",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20Matrix%20Model",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20Matrix%20Model"
+      }
+     ]
     },
     {
      "title": "Durr et al., Quantum query complexity of some graph problems",
-     "locator": "quant-ph/0401091 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0401091",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0401091",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0401091",
+       "url": "https://arxiv.org/abs/quant-ph/0401091"
+      },
+      {
+       "label": "DOI:10.1137/050644719",
+       "url": "https://doi.org/10.1137/050644719"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13392,8 +15187,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Graph Properties in the Adjacency List Model]",
-     "locator": "https://quantumalgorithmzoo.org/#Graph Properties in the Adjacency List Model",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20List%20Model",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20List%20Model",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Graph%20Properties%20in%20the%20Adjacency%20List%20Model"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13516,7 +15318,14 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: graph_collision]",
      "locator": "https://quantumalgorithmzoo.org/#graph_collision",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#graph_collision",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#graph_collision"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13635,8 +15444,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Matrix Commutativity]",
-     "locator": "https://quantumalgorithmzoo.org/#Matrix Commutativity",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Commutativity",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Commutativity",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Commutativity"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13755,13 +15571,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Group Commutativity]",
-     "locator": "https://quantumalgorithmzoo.org/#Group Commutativity",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Commutativity",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Commutativity",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Group%20Commutativity"
+      }
+     ]
     },
     {
      "title": "Magniez & Nayak, Quantum complexity of testing group commutativity",
-     "locator": "quant-ph/0506265 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0506265",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0506265",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0506265",
+       "url": "https://arxiv.org/abs/quant-ph/0506265"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -13881,13 +15712,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Hidden Nonlinear Structures]",
-     "locator": "https://quantumalgorithmzoo.org/#Hidden Nonlinear Structures",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#hidden_nonlinear",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#hidden_nonlinear",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#hidden_nonlinear"
+      }
+     ]
     },
     {
      "title": "Childs, Schulman, Vazirani, Quantum algorithms for hidden nonlinear structures",
-     "locator": "arXiv:0705.2784 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:0705.2784",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/0705.2784",
+     "links": [
+      {
+       "label": "arXiv:0705.2784",
+       "url": "https://arxiv.org/abs/0705.2784"
+      },
+      {
+       "label": "DOI:10.1109/FOCS.2007.18",
+       "url": "https://doi.org/10.1109/FOCS.2007.18"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14002,8 +15852,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Center of Radial Function]",
-     "locator": "https://quantumalgorithmzoo.org/#Center of Radial Function",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Center%20of%20Radial%20Function",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Center%20of%20Radial%20Function",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Center%20of%20Radial%20Function"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14118,13 +15975,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Statistical Difference]",
-     "locator": "https://quantumalgorithmzoo.org/#Statistical Difference",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#probability_distributions",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#probability_distributions",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#probability_distributions"
+      }
+     ]
     },
     {
      "title": "Bravyi, Harrow, Hassidim, Quantum algorithms for testing properties of distributions",
-     "locator": "arXiv:0907.3920 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:0907.3920",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/0907.3920",
+     "links": [
+      {
+       "label": "arXiv:0907.3920",
+       "url": "https://arxiv.org/abs/0907.3920"
+      },
+      {
+       "label": "DOI:10.1109/TIT.2011.2134250",
+       "url": "https://doi.org/10.1109/TIT.2011.2134250"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14246,14 +16122,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Counterfeit Coins]",
-     "locator": "https://quantumalgorithmzoo.org/#Counterfeit Coins",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Counterfeit%20Coins",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Counterfeit%20Coins",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Counterfeit%20Coins"
+      }
+     ]
     },
     {
      "title": "Quantum counterfeit coin problems (Iwama, Nishimura, Raymond, Teruyama, ISAAC 2010, LNCS 6506)",
      "locator": "arXiv:1009.0416",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/1009.0416",
+     "links": [
+      {
+       "label": "arXiv:1009.0416",
+       "url": "https://arxiv.org/abs/1009.0416"
+      },
+      {
+       "label": "DOI:10.1016/j.tcs.2012.05.039",
+       "url": "https://doi.org/10.1016/j.tcs.2012.05.039"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14377,8 +16271,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Matrix Rank]",
-     "locator": "https://quantumalgorithmzoo.org/#Matrix Rank",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Rank",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Rank",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Rank"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14493,8 +16394,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Matrix Multiplication over Semirings]",
-     "locator": "https://quantumalgorithmzoo.org/#Matrix Multiplication over Semirings",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Multiplication%20over%20Semirings",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Multiplication%20over%20Semirings",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Matrix%20Multiplication%20over%20Semirings"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14613,8 +16521,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Verifying Matrix Products]",
-     "locator": "https://quantumalgorithmzoo.org/#Verifying Matrix Products",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Verifying%20Matrix%20Products",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Verifying%20Matrix%20Products",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Verifying%20Matrix%20Products"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14733,8 +16648,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Subset finding]",
-     "locator": "https://quantumalgorithmzoo.org/#Subset finding",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Subset%20finding",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Subset%20finding",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Subset%20finding"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14853,13 +16775,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Search with Wildcards]",
-     "locator": "https://quantumalgorithmzoo.org/#Search with Wildcards",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Search%20with%20Wildcards",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Search%20with%20Wildcards",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Search%20with%20Wildcards"
+      }
+     ]
     },
     {
      "title": "Ambainis & Montanaro, Quantum algorithms for search with wildcards and combinatorial group testing",
-     "locator": "arXiv:1210.1148 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:1210.1148",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/1210.1148",
+     "links": [
+      {
+       "label": "arXiv:1210.1148",
+       "url": "https://arxiv.org/abs/1210.1148"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -14976,13 +16913,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Junta Testing and Group Testing]",
-     "locator": "https://quantumalgorithmzoo.org/#Junta Testing and Group Testing",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Junta%20Testing%20and%20Group%20Testing",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Junta%20Testing%20and%20Group%20Testing",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Junta%20Testing%20and%20Group%20Testing"
+      }
+     ]
     },
     {
      "title": "Ambainis, Belovs, Regev, de Wolf, Efficient quantum algorithms for (gapped) group testing and junta testing",
-     "locator": "arXiv:1507.03126 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:1507.03126",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/1507.03126",
+     "links": [
+      {
+       "label": "arXiv:1507.03126",
+       "url": "https://arxiv.org/abs/1507.03126"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15099,13 +17051,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Network flows]",
-     "locator": "https://quantumalgorithmzoo.org/#Network flows",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Network%20flows",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Network%20flows",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Network%20flows"
+      }
+     ]
     },
     {
      "title": "Ambainis & Spalek, Quantum algorithms for matching and network flows",
-     "locator": "quant-ph/0508205 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0508205",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0508205",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0508205",
+       "url": "https://arxiv.org/abs/quant-ph/0508205"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15225,8 +17192,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Electrical Resistance]",
-     "locator": "https://quantumalgorithmzoo.org/#Electrical Resistance",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Electrical%20Resistance",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Electrical%20Resistance",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Electrical%20Resistance"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15350,7 +17324,14 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: part_func]",
      "locator": "https://quantumalgorithmzoo.org/#part_func",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#part_func",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#part_func"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15466,14 +17447,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Zeta Functions]",
-     "locator": "https://quantumalgorithmzoo.org/#Zeta Functions",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Zeta%20Functions",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Zeta%20Functions",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Zeta%20Functions"
+      }
+     ]
     },
     {
      "title": "Quantum computation of zeta functions of curves (Kedlaya)",
      "locator": "arXiv:math/0411623; Comput. Complexity 15:1-19 (2006)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/math/0411623",
+     "links": [
+      {
+       "label": "arXiv:math/0411623",
+       "url": "https://arxiv.org/abs/math/0411623"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15593,8 +17588,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Weight Enumerators]",
-     "locator": "https://quantumalgorithmzoo.org/#Weight Enumerators",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Weight%20Enumerators",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Weight%20Enumerators",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Weight%20Enumerators"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15709,13 +17711,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Three-manifold Invariants]",
-     "locator": "https://quantumalgorithmzoo.org/#Three-manifold Invariants",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Three%2Dmanifold%20Invariants",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Three%2Dmanifold%20Invariants",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Three%2Dmanifold%20Invariants"
+      }
+     ]
     },
     {
      "title": "Alagic, Jordan, Konig, Reichardt, Approximating Turaev-Viro 3-manifold invariants is universal",
-     "locator": "arXiv:1003.0923 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:1003.0923",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/1003.0923",
+     "links": [
+      {
+       "label": "arXiv:1003.0923",
+       "url": "https://arxiv.org/abs/1003.0923"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevA.82.040302",
+       "url": "https://doi.org/10.1103/PhysRevA.82.040302"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15834,13 +17855,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Simulated Annealing]",
-     "locator": "https://quantumalgorithmzoo.org/#Simulated Annealing",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Simulated%20Annealing",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Simulated%20Annealing",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Simulated%20Annealing"
+      }
+     ]
     },
     {
      "title": "Somma, Boixo, Barnum, Knill, Quantum simulations of classical annealing processes",
-     "locator": "arXiv:0712.1008 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:0712.1008; Phys. Rev. Lett. 101, 130504 (2008), doi:10.1103/PhysRevLett.101.130504",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match (arXiv title is 'Quantum simulated annealing'; the cited title is the PRL title)",
+     "url": "https://arxiv.org/abs/0712.1008",
+     "links": [
+      {
+       "label": "arXiv:0712.1008",
+       "url": "https://arxiv.org/abs/0712.1008"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.101.130504",
+       "url": "https://doi.org/10.1103/PhysRevLett.101.130504"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -15985,8 +18025,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Matrix Powers / String Rewriting]",
-     "locator": "https://quantumalgorithmzoo.org/#Matrix Powers / String Rewriting",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,String%20Rewriting",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,String%20Rewriting",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,String%20Rewriting"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16107,13 +18154,28 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Polynomial Quantum Speedups for Constraint Satisfaction Problems]",
-     "locator": "https://quantumalgorithmzoo.org/#Polynomial Quantum Speedups for Constraint Satisfaction Problems",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20Quantum%20Speedups%20for%20Constraint%20Satisfaction%20Problems",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20Quantum%20Speedups%20for%20Constraint%20Satisfaction%20Problems",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Polynomial%20Quantum%20Speedups%20for%20Constraint%20Satisfaction%20Problems"
+      }
+     ]
     },
     {
      "title": "Montanaro, Quantum-walk speedup of backtracking algorithms",
-     "locator": "arXiv:1509.02374 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:1509.02374",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/1509.02374",
+     "links": [
+      {
+       "label": "arXiv:1509.02374",
+       "url": "https://arxiv.org/abs/1509.02374"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16249,12 +18311,31 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: gradients]",
      "locator": "https://quantumalgorithmzoo.org/#gradients",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#gradients",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#gradients"
+      }
+     ]
     },
     {
      "title": "Jordan, Fast quantum algorithm for numerical gradient estimation",
-     "locator": "quant-ph/0405146 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:quant-ph/0405146",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/quant-ph/0405146",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0405146",
+       "url": "https://arxiv.org/abs/quant-ph/0405146"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.95.050501",
+       "url": "https://doi.org/10.1103/PhysRevLett.95.050501"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16371,7 +18452,14 @@
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: convex_optimization]",
      "locator": "https://quantumalgorithmzoo.org/#convex_optimization",
-     "verified_this_session": true
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#convex_optimization",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#convex_optimization"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16492,8 +18580,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Estimating Determinants and Other Spectral Sums]",
-     "locator": "https://quantumalgorithmzoo.org/#Estimating Determinants and Other Spectral Sums",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Estimating%20Determinants%20and%20Other%20Spectral%20Sums",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Estimating%20Determinants%20and%20Other%20Spectral%20Sums",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Estimating%20Determinants%20and%20Other%20Spectral%20Sums"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16612,8 +18707,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Quantum Dynamic Programming for path-in-the-hypercube]",
-     "locator": "https://quantumalgorithmzoo.org/#Quantum Dynamic Programming for path-in-the-hypercube",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Quantum%20Dynamic%20Programming%20for%20path%2Din%2Dthe%2Dhypercube",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Quantum%20Dynamic%20Programming%20for%20path%2Din%2Dthe%2Dhypercube",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Quantum%20Dynamic%20Programming%20for%20path%2Din%2Dthe%2Dhypercube"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16737,8 +18839,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Computing the Principal Eigenvector]",
-     "locator": "https://quantumalgorithmzoo.org/#Computing the Principal Eigenvector",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#principal_eigenvector",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#principal_eigenvector",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#principal_eigenvector"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16856,8 +18965,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Approximating Nash Equilibria]",
-     "locator": "https://quantumalgorithmzoo.org/#Approximating Nash Equilibria",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Approximating%20Nash%20Equilibria",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Approximating%20Nash%20Equilibria",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Approximating%20Nash%20Equilibria"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -16978,8 +19094,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Lattice Problems by Filtering]",
-     "locator": "https://quantumalgorithmzoo.org/#Lattice Problems by Filtering",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#lattice_filtering",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#lattice_filtering",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#lattice_filtering"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17104,8 +19227,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: Double-bracket quantum algorithms]",
-     "locator": "https://quantumalgorithmzoo.org/#Double-bracket quantum algorithms",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Double%2Dbracket%20quantum%20algorithms",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Double%2Dbracket%20quantum%20algorithms",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Double%2Dbracket%20quantum%20algorithms"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17246,14 +19376,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Oracular Algorithms [entry: Searching]",
-     "locator": "https://quantumalgorithmzoo.org/#Searching",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#spatial_search",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#spatial_search",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#spatial_search"
+      }
+     ]
     },
     {
      "title": "Spatial search by quantum walk",
      "locator": "arXiv:quant-ph/0306054; Phys. Rev. A 70, 022314 (2004)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/quant-ph/0306054",
+     "links": [
+      {
+       "label": "arXiv:quant-ph/0306054",
+       "url": "https://arxiv.org/abs/quant-ph/0306054"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevA.70.022314",
+       "url": "https://doi.org/10.1103/PhysRevA.70.022314"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17290,7 +19438,14 @@
         "year": 2022,
         "reference": "doi:10.1103/PhysRevLett.128.050501",
         "verification": "research_report_2026-12-06",
-        "implementation": "analog"
+        "implementation": "analog",
+        "url": "https://doi.org/10.1103/PhysRevLett.128.050501",
+        "links": [
+         {
+          "label": "DOI:10.1103/PhysRevLett.128.050501",
+          "url": "https://doi.org/10.1103/PhysRevLett.128.050501"
+         }
+        ]
        },
        {
         "evidence": "toy_demo",
@@ -17298,7 +19453,18 @@
         "year": 2021,
         "reference": "arXiv:2106.03867",
         "verification": "research_report_2026-12-06",
-        "implementation": "analog"
+        "implementation": "analog",
+        "url": "https://arxiv.org/abs/2106.03867",
+        "links": [
+         {
+          "label": "arXiv:2106.03867",
+          "url": "https://arxiv.org/abs/2106.03867"
+         },
+         {
+          "label": "DOI:10.1103/PhysRevApplied.16.054036",
+          "url": "https://doi.org/10.1103/PhysRevApplied.16.054036"
+         }
+        ]
        }
       ]
      },
@@ -17396,8 +19562,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Simulating Quantum Hamiltonian Dynamics]",
-     "locator": "https://quantumalgorithmzoo.org/#Simulating Quantum Hamiltonian Dynamics",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#hamiltonian_simulation",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#hamiltonian_simulation",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#hamiltonian_simulation"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17528,13 +19701,32 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Approximation and Simulation Algorithms [entry: Simulating Quantum Hamiltonian Dynamics]",
-     "locator": "https://quantumalgorithmzoo.org/#Simulating Quantum Hamiltonian Dynamics",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#hamiltonian_simulation",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#hamiltonian_simulation",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#hamiltonian_simulation"
+      }
+     ]
     },
     {
      "title": "Berry et al., Simulating Hamiltonian dynamics with a truncated Taylor series",
-     "locator": "arXiv:1412.4687 (id from memory, not verified)",
-     "verified_this_session": false
+     "locator": "arXiv:1412.4687",
+     "verified_this_session": true,
+     "verification_note": "arXiv id checked 2026-12-08 against the arXiv API: title and authors match",
+     "url": "https://arxiv.org/abs/1412.4687",
+     "links": [
+      {
+       "label": "arXiv:1412.4687",
+       "url": "https://arxiv.org/abs/1412.4687"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.114.090502",
+       "url": "https://doi.org/10.1103/PhysRevLett.114.090502"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17679,8 +19871,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Optimization, Numerics, and Machine Learning [entry: ML]",
-     "locator": "https://quantumalgorithmzoo.org/#ML",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#neural_probabilistic_models",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#neural_probabilistic_models",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#neural_probabilistic_models"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17818,8 +20017,15 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo (S. Jordan) - Algebraic and Number Theoretic Algorithms [entry: Decoding]",
-     "locator": "https://quantumalgorithmzoo.org/#Decoding",
-     "verified_this_session": true
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Decoding",
+     "verified_this_session": true,
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Decoding",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Decoding"
+      }
+     ]
     }
    ],
    "evidence_basis": "zoo_fetched_2026-10-14 + background_knowledge (year/authors not re-verified)",
@@ -17955,25 +20161,65 @@
      "title": "Quantum Krylov subspace algorithms for ground and excited state energy estimation (Cortes & Gray)",
      "locator": "arXiv:2109.06868",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/2109.06868",
+     "links": [
+      {
+       "label": "arXiv:2109.06868",
+       "url": "https://arxiv.org/abs/2109.06868"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevA.105.022417",
+       "url": "https://doi.org/10.1103/PhysRevA.105.022417"
+      }
+     ]
     },
     {
      "title": "Sample-based Krylov Quantum Diagonalization",
      "locator": "arXiv:2501.09702",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14 (authors not captured)"
+     "verification_note": "abstract page fetched/searched 2026-10-14 (authors not captured)",
+     "url": "https://arxiv.org/abs/2501.09702",
+     "links": [
+      {
+       "label": "arXiv:2501.09702",
+       "url": "https://arxiv.org/abs/2501.09702"
+      }
+     ]
     },
     {
      "title": "Measurement-efficient quantum Krylov subspace diagonalisation",
      "locator": "arXiv:2301.13353 (Quantum 2024-08-13)",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/2301.13353",
+     "links": [
+      {
+       "label": "arXiv:2301.13353",
+       "url": "https://arxiv.org/abs/2301.13353"
+      },
+      {
+       "label": "DOI:10.22331/q-2024-08-13-1438",
+       "url": "https://doi.org/10.22331/q-2024-08-13-1438"
+      }
+     ]
     },
     {
      "title": "Mirror subspace diagonalization: a quantum Krylov algorithm with near-optimal sampling cost",
      "locator": "arXiv:2511.20998",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14 (snippet only)"
+     "verification_note": "abstract page fetched/searched 2026-10-14 (snippet only)",
+     "url": "https://arxiv.org/abs/2511.20998",
+     "links": [
+      {
+       "label": "arXiv:2511.20998",
+       "url": "https://arxiv.org/abs/2511.20998"
+      },
+      {
+       "label": "DOI:10.1038/s41534-026-01384-y",
+       "url": "https://doi.org/10.1038/s41534-026-01384-y"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -17994,7 +20240,18 @@
         "scale": "Krylov diagonalisation, 2D lattices up to 56 qubits, IBM Heron",
         "year": 2025,
         "reference": "doi:10.1038/s41467-025-59716-z; arXiv:2407.14431",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://arxiv.org/abs/2407.14431",
+        "links": [
+         {
+          "label": "arXiv:2407.14431",
+          "url": "https://arxiv.org/abs/2407.14431"
+         },
+         {
+          "label": "DOI:10.1038/s41467-025-59716-z",
+          "url": "https://doi.org/10.1038/s41467-025-59716-z"
+         }
+        ]
        }
       ]
      },
@@ -18147,7 +20404,18 @@
      "title": "Determining eigenstates and thermal states on a quantum computer using quantum imaginary time evolution",
      "locator": "arXiv:1901.07653; Nature Physics 16, 205-210 (2020), doi:10.1038/s41567-019-0704-4",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/1901.07653",
+     "links": [
+      {
+       "label": "arXiv:1901.07653",
+       "url": "https://arxiv.org/abs/1901.07653"
+      },
+      {
+       "label": "DOI:10.1038/s41567-019-0704-4",
+       "url": "https://doi.org/10.1038/s41567-019-0704-4"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -18171,7 +20439,14 @@
         "scale": "QITE/QLanczos, 1-2 qubits Rigetti",
         "year": 2020,
         "reference": "doi:10.1038/s41567-019-0704-4",
-        "verification": "research_report_2026-12-06"
+        "verification": "research_report_2026-12-06",
+        "url": "https://doi.org/10.1038/s41567-019-0704-4",
+        "links": [
+         {
+          "label": "DOI:10.1038/s41567-019-0704-4",
+          "url": "https://doi.org/10.1038/s41567-019-0704-4"
+         }
+        ]
        }
       ]
      },
@@ -18291,7 +20566,18 @@
      "title": "Constructing elliptic curve isogenies in quantum subexponential time",
      "locator": "arXiv:1012.4019; DOI 10.1515/jmc-2012-0016",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/1012.4019",
+     "links": [
+      {
+       "label": "arXiv:1012.4019",
+       "url": "https://arxiv.org/abs/1012.4019"
+      },
+      {
+       "label": "DOI:10.1515/jmc-2012-0016",
+       "url": "https://doi.org/10.1515/jmc-2012-0016"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -18438,13 +20724,31 @@
      "title": "Breaking Symmetric Cryptosystems using Quantum Period Finding",
      "locator": "arXiv:1602.05973; CRYPTO 2016, DOI 10.1007/978-3-662-53008-5_8",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/1602.05973",
+     "links": [
+      {
+       "label": "arXiv:1602.05973",
+       "url": "https://arxiv.org/abs/1602.05973"
+      },
+      {
+       "label": "DOI:10.1007/978-3-662-53008-5_8",
+       "url": "https://doi.org/10.1007/978-3-662-53008-5_8"
+      }
+     ]
     },
     {
      "title": "Quantum Algorithm Zoo - Quantum Cryptanalysis (third category: superposition queries to block ciphers)",
-     "locator": "https://quantumalgorithmzoo.org/#algebraic",
+     "locator": "https://quantumalgorithmzoo.org/#quantum_cryptanalysis",
      "verified_this_session": true,
-     "verification_note": "Zoo page fetched 2026-10-14"
+     "verification_note": "Zoo page fetched 2026-10-14",
+     "url": "https://quantumalgorithmzoo.org/#quantum_cryptanalysis",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#quantum_cryptanalysis"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -18599,13 +20903,27 @@
      "title": "An efficient quantum algorithm for lattice problems achieving subexponential approximation factor",
      "locator": "arXiv:2201.13450",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/2201.13450",
+     "links": [
+      {
+       "label": "arXiv:2201.13450",
+       "url": "https://arxiv.org/abs/2201.13450"
+      }
+     ]
     },
     {
      "title": "Classical and quantum algorithms for lattice problems achieving subexponential approximation factor (Hallgren, Fields Institute talk, 2022-04-20)",
      "locator": "https://www1.fields.utoronto.ca/talks/Classical-and-quantum-algorithms-lattice-problems-achieving-subexponential-approximation",
      "verified_this_session": true,
-     "verification_note": "talk abstract fetched/searched 2026-10-14"
+     "verification_note": "talk abstract fetched/searched 2026-10-14",
+     "url": "https://www1.fields.utoronto.ca/talks/Classical-and-quantum-algorithms-lattice-problems-achieving-subexponential-approximation",
+     "links": [
+      {
+       "label": "www1.fields.utoronto.ca",
+       "url": "https://www1.fields.utoronto.ca/talks/Classical-and-quantum-algorithms-lattice-problems-achieving-subexponential-approximation"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -18746,13 +21064,35 @@
      "title": "Quantum support vector machine for big data classification",
      "locator": "arXiv:1307.0471; Phys. Rev. Lett. 113, 130503 (2014)",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/1307.0471",
+     "links": [
+      {
+       "label": "arXiv:1307.0471",
+       "url": "https://arxiv.org/abs/1307.0471"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevLett.113.130503",
+       "url": "https://doi.org/10.1103/PhysRevLett.113.130503"
+      }
+     ]
     },
     {
      "title": "Quantum-Inspired Support Vector Machine (dequantization)",
      "locator": "arXiv:1906.08902",
      "verified_this_session": true,
-     "verification_note": "search snippet only (authors not captured)"
+     "verification_note": "search snippet only (authors not captured)",
+     "url": "https://arxiv.org/abs/1906.08902",
+     "links": [
+      {
+       "label": "arXiv:1906.08902",
+       "url": "https://arxiv.org/abs/1906.08902"
+      },
+      {
+       "label": "DOI:10.1109/TNNLS.2021.3084467",
+       "url": "https://doi.org/10.1109/TNNLS.2021.3084467"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -18801,7 +21141,14 @@
       "scale": "4 qubits, 6-vs-9 recognition",
       "year": 2015,
       "reference": "doi:10.1103/PhysRevLett.114.140504",
-      "verification": "research_report_2026-12-06"
+      "verification": "research_report_2026-12-06",
+      "url": "https://doi.org/10.1103/PhysRevLett.114.140504",
+      "links": [
+       {
+        "label": "DOI:10.1103/PhysRevLett.114.140504",
+        "url": "https://doi.org/10.1103/PhysRevLett.114.140504"
+       }
+      ]
      }
     ]
    },
@@ -18890,13 +21237,31 @@
      "title": "Exponential speedups for quantum walks in random hierarchical graphs",
      "locator": "arXiv:2307.15062",
      "verified_this_session": false,
-     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read"
+     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read",
+     "url": "https://arxiv.org/abs/2307.15062",
+     "links": [
+      {
+       "label": "arXiv:2307.15062",
+       "url": "https://arxiv.org/abs/2307.15062"
+      },
+      {
+       "label": "DOI:10.1007/s00220-025-05370-x",
+       "url": "https://doi.org/10.1007/s00220-025-05370-x"
+      }
+     ]
     },
     {
      "title": "Related follow-up only: J. Li, 'Exponential speedup of quantum algorithms for the pathfinding problem' (not a primary source for this card)",
      "locator": "arXiv:2307.12492",
      "verified_this_session": true,
-     "verification_note": "fetched 2026-10-14"
+     "verification_note": "fetched 2026-10-14",
+     "url": "https://arxiv.org/abs/2307.12492",
+     "links": [
+      {
+       "label": "arXiv:2307.12492",
+       "url": "https://arxiv.org/abs/2307.12492"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19026,13 +21391,31 @@
      "title": "Quantum algorithm for path-edge sampling",
      "locator": "arXiv:2303.03319",
      "verified_this_session": false,
-     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read"
+     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read",
+     "url": "https://arxiv.org/abs/2303.03319",
+     "links": [
+      {
+       "label": "arXiv:2303.03319",
+       "url": "https://arxiv.org/abs/2303.03319"
+      },
+      {
+       "label": "DOI:10.4230/LIPIcs.TQC.2023.5",
+       "url": "https://doi.org/10.4230/LIPIcs.TQC.2023.5"
+      }
+     ]
     },
     {
      "title": "Related follow-up only: J. Li, 'Exponential speedup of quantum algorithms for the pathfinding problem' (not a primary source for this card)",
      "locator": "arXiv:2307.12492",
      "verified_this_session": true,
-     "verification_note": "fetched 2026-10-14"
+     "verification_note": "fetched 2026-10-14",
+     "url": "https://arxiv.org/abs/2307.12492",
+     "links": [
+      {
+       "label": "arXiv:2307.12492",
+       "url": "https://arxiv.org/abs/2307.12492"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19160,7 +21543,18 @@
      "title": "Symmetries, graph properties, and quantum speedups",
      "locator": "arXiv:2006.12760 (FOCS 2020)",
      "verified_this_session": false,
-     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read"
+     "verification_note": "citation seen in a fetched paper (title/authors/id only); abstract not read",
+     "url": "https://arxiv.org/abs/2006.12760",
+     "links": [
+      {
+       "label": "arXiv:2006.12760",
+       "url": "https://arxiv.org/abs/2006.12760"
+      },
+      {
+       "label": "DOI:10.1109/FOCS46700.2020.00066",
+       "url": "https://doi.org/10.1109/FOCS46700.2020.00066"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19285,7 +21679,18 @@
      "title": "Multidimensional quantum walks (Jeffery & Zur)",
      "locator": "arXiv:2208.13492; TheoretiCS, doi:10.46298/theoretics.25.7; STOC 2023 (pages not verified)",
      "verified_this_session": true,
-     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30"
+     "verification_note": "checked against Quantum Algorithm Zoo / primary source in verification pass 2026-11-30",
+     "url": "https://arxiv.org/abs/2208.13492",
+     "links": [
+      {
+       "label": "arXiv:2208.13492",
+       "url": "https://arxiv.org/abs/2208.13492"
+      },
+      {
+       "label": "DOI:10.46298/theoretics.25.7",
+       "url": "https://doi.org/10.46298/theoretics.25.7"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19433,7 +21838,14 @@
      "title": "Exponential Quantum Speedup for Simulation-Based Optimization Applications",
      "locator": "arXiv:2305.08482",
      "verified_this_session": true,
-     "verification_note": "full paper fetched 2026-10-14"
+     "verification_note": "full paper fetched 2026-10-14",
+     "url": "https://arxiv.org/abs/2305.08482",
+     "links": [
+      {
+       "label": "arXiv:2305.08482",
+       "url": "https://arxiv.org/abs/2305.08482"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19572,7 +21984,14 @@
      "title": "Non-linear transformations of quantum amplitudes: Exponential improvement, generalization, and applications",
      "locator": "arXiv:2309.09839",
      "verified_this_session": false,
-     "verification_note": "cited and restated in Stein et al. (fetched); original not read"
+     "verification_note": "cited and restated in Stein et al. (fetched); original not read",
+     "url": "https://arxiv.org/abs/2309.09839",
+     "links": [
+      {
+       "label": "arXiv:2309.09839",
+       "url": "https://arxiv.org/abs/2309.09839"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19699,15 +22118,33 @@
    "references": [
     {
      "title": "Quantum algorithm for simulating the wave equation",
-     "locator": "Phys. Rev. A 99, 012323 (2019)",
-     "verified_this_session": false,
-     "verification_note": "citation seen in Stein et al. (fetched)"
+     "locator": "Phys. Rev. A 99, 012323 (2019); doi:10.1103/PhysRevA.99.012323; arXiv:1711.05394",
+     "verified_this_session": true,
+     "verification_note": "identifiers found and checked 2026-12-08 on Crossref/arXiv: title and authors match",
+     "url": "https://arxiv.org/abs/1711.05394",
+     "links": [
+      {
+       "label": "arXiv:1711.05394",
+       "url": "https://arxiv.org/abs/1711.05394"
+      },
+      {
+       "label": "DOI:10.1103/PhysRevA.99.012323",
+       "url": "https://doi.org/10.1103/PhysRevA.99.012323"
+      }
+     ]
     },
     {
      "title": "Quantum Algorithm Zoo - Solving Linear Differential Equations",
-     "locator": "https://quantumalgorithmzoo.org/#ONML",
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations",
      "verified_this_session": true,
-     "verification_note": "Zoo page fetched 2026-10-14"
+     "verification_note": "Zoo page fetched 2026-10-14",
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19831,15 +22268,33 @@
    "references": [
     {
      "title": "Quantum vs. Classical Algorithms for Solving the Heat Equation",
-     "locator": "Commun. Math. Phys. 395, 601-641 (2022)",
-     "verified_this_session": false,
-     "verification_note": "citation seen in Stein et al. (fetched)"
+     "locator": "Commun. Math. Phys. 395, 601-641 (2022); doi:10.1007/s00220-022-04442-6; arXiv:2004.06516",
+     "verified_this_session": true,
+     "verification_note": "identifiers found and checked 2026-12-08 on Crossref/arXiv: title and authors match",
+     "url": "https://arxiv.org/abs/2004.06516",
+     "links": [
+      {
+       "label": "arXiv:2004.06516",
+       "url": "https://arxiv.org/abs/2004.06516"
+      },
+      {
+       "label": "DOI:10.1007/s00220-022-04442-6",
+       "url": "https://doi.org/10.1007/s00220-022-04442-6"
+      }
+     ]
     },
     {
      "title": "Quantum Algorithm Zoo - Solving Linear Differential Equations",
-     "locator": "https://quantumalgorithmzoo.org/#ONML",
+     "locator": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations",
      "verified_this_session": true,
-     "verification_note": "Zoo page fetched 2026-10-14"
+     "verification_note": "Zoo page fetched 2026-10-14",
+     "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#:~:text=Algorithm%3A-,Solving%20Linear%20Differential%20Equations"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -19966,15 +22421,33 @@
    "references": [
     {
      "title": "Quantum Algorithm Zoo - Linear Systems / Linear Differential Equations (cites CJS13)",
-     "locator": "https://quantumalgorithmzoo.org/#ONML",
+     "locator": "https://quantumalgorithmzoo.org/#linear_systems",
      "verified_this_session": true,
-     "verification_note": "Zoo page fetched 2026-10-14"
+     "verification_note": "Zoo page fetched 2026-10-14",
+     "url": "https://quantumalgorithmzoo.org/#linear_systems",
+     "links": [
+      {
+       "label": "Quantum Algorithm Zoo",
+       "url": "https://quantumalgorithmzoo.org/#linear_systems"
+      }
+     ]
     },
     {
-     "title": "Report analysing exponential-speedup algorithms incl. the CJS algorithm (Parker, O'Donoughue, Moon, Robles; title not captured)",
-     "locator": "arXiv:2602.20553",
-     "verified_this_session": false,
-     "verification_note": "search snippet only"
+     "title": "Assessing the Practical Feasibility of the Clader-Jacobs-Sprouse Quantum Algorithm for Calculating Radar Cross Sections (Parker, O'Donoughue, Moon et al., RAND)",
+     "locator": "arXiv:2602.20553; doi:10.7249/RRA4086-1",
+     "verified_this_session": true,
+     "verification_note": "title captured from the arXiv API 2026-12-08",
+     "url": "https://arxiv.org/abs/2602.20553",
+     "links": [
+      {
+       "label": "arXiv:2602.20553",
+       "url": "https://arxiv.org/abs/2602.20553"
+      },
+      {
+       "label": "DOI:10.7249/RRA4086-1",
+       "url": "https://doi.org/10.7249/RRA4086-1"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -20135,7 +22608,14 @@
      "title": "(Sub)Exponential Quantum Speedup for Optimization",
      "locator": "arXiv:2504.14841",
      "verified_this_session": true,
-     "verification_note": "abstract page fetched/searched 2026-10-14"
+     "verification_note": "abstract page fetched/searched 2026-10-14",
+     "url": "https://arxiv.org/abs/2504.14841",
+     "links": [
+      {
+       "label": "arXiv:2504.14841",
+       "url": "https://arxiv.org/abs/2504.14841"
+      }
+     ]
     }
    ],
    "evidence_basis": "search (sources retrieved 2026-10-14)",
@@ -20161,7 +22641,14 @@
         "reference": "arXiv:2303.01471",
         "verification": "research_report_2026-12-06",
         "implementation": "quantum annealing (D-Wave flux qubits)",
-        "note": "The (sub)exponential separation (arXiv:2504.14841) is theoretical."
+        "note": "The (sub)exponential separation (arXiv:2504.14841) is theoretical.",
+        "url": "https://arxiv.org/abs/2303.01471",
+        "links": [
+         {
+          "label": "arXiv:2303.01471",
+          "url": "https://arxiv.org/abs/2303.01471"
+         }
+        ]
        }
       ]
      },
