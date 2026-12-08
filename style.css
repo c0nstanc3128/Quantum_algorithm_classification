@@ -1,0 +1,433 @@
+:root {
+    --c-bg: #ffffff;
+    --c-text: #1d2939;
+    --c-muted: #667085;
+    --c-border: #dfe3e8;
+
+    --c-head: #f7f8fa;           /* fond du bandeau et du footer */
+    --c-head-text: #1d2939;
+    --c-head-muted: #667085;
+    --c-bar: #eceff3;            /* barre d'outils sous le bandeau */
+
+    --c-accent: #4f46e5;
+    --c-accent-hover: #4338ca;
+    --c-on-accent: #ffffff;      /* texte sur les boutons indigo */
+    --c-btn-top: #ffffff;
+    --c-btn-bottom: #f1f3f6;
+
+    --c-shadow-inset: rgba(0, 0, 0, 0.06);
+    --c-shadow-btn: rgba(0, 0, 0, 0.05);
+
+    --menu-w: 230px;
+    --menu-speed: 0.2s;
+    --radius: 0.25em;
+    --pad-x: 1.25rem;
+    --font: "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif;
+    --font-title: Georgia, "Times New Roman", serif;
+}
+
+[data-theme="dark"] {
+    --c-bg: #0f1117;
+    --c-text: #e6e8ee;
+    --c-muted: #9aa3b5;
+    --c-border: #2e3442;
+
+    --c-head: #161a23;
+    --c-head-text: #e6e8ee;
+    --c-head-muted: #9aa3b5;
+    --c-bar: #1c212c;
+
+    --c-accent: #818cf8;
+    --c-accent-hover: #a5b4fc;
+    --c-on-accent: #0f1117;
+    --c-btn-top: #242a37;
+    --c-btn-bottom: #1d222d;
+
+    --c-shadow-inset: rgba(0, 0, 0, 0.3);
+    --c-shadow-btn: rgba(0, 0, 0, 0.3);
+}
+
+html { overflow-x: hidden; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    box-sizing: border-box;
+    transition: padding-left var(--menu-speed) ease, margin var(--menu-speed) ease;
+    font-family: var(--font);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--c-text);
+    background: var(--c-bg);
+}
+
+body > main { flex: 1 0 auto; }
+body > header,
+body > footer { flex-shrink: 0; }
+
+body > header {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "toggle title  mode"
+        "toggle sub    mode"
+        "search search actions";
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.6rem var(--pad-x) 0;
+    background: var(--c-head);
+    color: var(--c-head-text);
+    border-bottom: 1px solid var(--c-border);
+}
+
+/* Fond gris de la 3e ligne (pleine largeur) */
+body > header::after {
+    content: "";
+    grid-row: 3;
+    grid-column: 1 / -1;
+    align-self: stretch;
+    margin: 0 calc(-1 * var(--pad-x));
+    background: var(--c-bar);
+    border-top: 1px solid var(--c-border);
+    z-index: 0;
+}
+body > header form[role="search"],
+body > header section[aria-label="Card collection actions"] {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    padding: 0.45rem 0;
+}
+
+/* Labels masqués visuellement (gardés pour l'accessibilité) */
+body > header form[role="search"] > label,
+body > header section[aria-label="Card collection actions"] > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Titre + sous-titre */
+body > header h1 {
+    grid-area: title;
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: normal;
+    line-height: 1.2;
+    align-self: end;
+}
+body > header > p {
+    grid-area: sub;
+    align-self: start;
+    margin: 0.1rem 0 0.6rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--c-head-muted);
+}
+
+/* Bouton burger */
+#menu-toggle {
+    grid-area: toggle;
+    margin-bottom: 0.6rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    color: var(--c-head-text);
+    background: transparent;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+#menu-toggle:hover { background: var(--c-bar); }
+#menu-toggle[aria-expanded="true"] {
+    color: var(--c-accent);
+    border-color: var(--c-accent);
+    background: var(--c-bg);
+}
+
+/* Menu ouvert : toute la page se décale de la largeur du menu */
+body:has(#menu-toggle[aria-expanded="true"]) {
+    padding-left: var(--menu-w);
+}
+
+/* Menu latéral */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: var(--menu-w);
+    height: 100vh;
+    padding: 0.75rem 0 1rem;
+    box-sizing: border-box;
+    background: var(--c-head);
+    border-right: 1px solid var(--c-border);
+    overflow-y: auto;
+}
+.side-menu[hidden] { display: none; }
+.side-menu a {
+    padding: 0.4rem var(--pad-x);
+    color: var(--c-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--c-bar);
+}
+.side-menu a:first-child {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--c-text);
+}
+.side-menu a:hover,
+.side-menu a:focus-visible {
+    background: var(--c-bar);
+    color: var(--c-accent);
+}
+
+/* Mode de données : bloc rangé en colonne fixe
+   ligne 1 : "Data mode" [select] [thème]
+   dessous : infos en petite note, alignées à gauche */
+.qc-mode-switch {
+    grid-area: mode;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.4rem;
+    width: 24rem;
+    max-width: 100%;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--c-head-muted);
+}
+.qc-mode-switch select { width: 100%; }
+.qc-mode-switch .qc-theme-toggle { order: 0; }
+
+/* Lignes d'info : sous les contrôles, avec un filet à gauche */
+.qc-mode-switch p {
+    order: 1;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.1rem 0 0.1rem 0.6rem;
+    border-left: 2px solid var(--c-border);
+    font-size: 0.7rem;
+    line-height: 1.4;
+}
+.qc-mode-switch p:not([hidden]):not(:empty) ~ p { padding-top: 0; }
+#qc-mode-status { margin-top: 0.5rem; }
+.qc-mode-switch p:empty { display: none; }
+
+/* Lignes avec lien : sur une ligne, URL tronquée avec "…" */
+#qc-official-link-row,
+#qc-shared-link-row {
+    display: flex;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+#qc-official-link-row[hidden],
+#qc-shared-link-row[hidden] { display: none; }
+.qc-mode-switch a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--c-accent);
+}
+
+/* Recherche */
+body > header form[role="search"] {
+    grid-area: search;
+    display: flex;
+    gap: 0.3rem;
+}
+body > header input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 22rem;
+}
+
+/* Actions */
+body > header section[aria-label="Card collection actions"] {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+}
+
+/* Champs façon formulaire classique */
+body > header input[type="search"],
+body > header select {
+    height: 1.9rem;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--c-text);
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 2px var(--c-shadow-inset);
+}
+body > header select { height: 1.7rem; }
+
+body > header input[type="file"] {
+    max-width: 14rem;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+}
+
+/* Boutons gris en dégradé léger */
+body > header button:not([id="menu-toggle"]),
+body > header input[type="file"]::file-selector-button {
+    height: 1.9rem;
+    padding: 0 0.7rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--c-text);
+    background: linear-gradient(var(--c-btn-top) 0%, var(--c-btn-bottom) 100%);
+    border: 1px solid var(--c-border);
+    
+    border-radius: var(--radius);
+    box-shadow: 0 1px 1px var(--c-shadow-btn);
+    cursor: pointer;
+}
+body > header input[type="file"]::file-selector-button { margin-right: 0.4rem; }
+
+body > header button:not([id="menu-toggle"]):hover,
+body > header input[type="file"]::file-selector-button:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+    background: linear-gradient(var(--c-btn-bottom) 0%, var(--c-btn-top) 100%);
+}
+
+/* Boutons principaux : Search + Add card */
+body > header button[type="submit"],
+#add-card-button {
+    color: var(--c-on-accent);
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+}
+body > header button[type="submit"]:hover,
+#add-card-button:hover {
+    color: var(--c-on-accent);
+    background: var(--c-accent-hover);
+}
+
+/* Bouton thème : plus discret */
+body > header .qc-theme-toggle {
+    height: 1.7rem;
+    font-size: 0.72rem;
+}
+
+body > header button:disabled,
+body > header button:disabled:hover {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+body > header input:focus-visible,
+body > header select:focus-visible,
+body > header button:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 1px;
+}
+
+/* =========================================================
+   FOOTER — colonnes de liens compactes
+   ========================================================= */
+body > footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem 2rem;
+    margin-top: 2rem;
+    padding: 1rem var(--pad-x) 0.75rem;
+    background: var(--c-head);
+    border-top: 1px solid var(--c-border);
+    color: var(--c-head-muted);
+    font-size: 0.75rem;
+}
+
+body > footer > div > a {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--c-head-text);
+    text-decoration: none;
+}
+body > footer > div p { margin: 0.2rem 0 0; }
+
+body > footer h2 {
+    margin: 0 0 0.3rem;
+    padding-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--c-head-text);
+    border-bottom: 1px solid var(--c-border);
+}
+
+body > footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+body > footer li { padding: 0.1rem 0; }
+
+body > footer address { font-style: normal; }
+
+body > footer a { color: var(--c-head-muted); }
+body > footer > div > a { color: var(--c-head-text); }
+body > footer nav a,
+body > footer address a { text-decoration: none; }
+body > footer nav a:hover,
+body > footer address a:hover { color: var(--c-accent); }
+
+body > footer > p:last-child {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--c-border);
+    text-align: center;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 760px) {
+    body > header {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "toggle  title"
+            "toggle  sub"
+            "mode    mode"
+            "search  search"
+            "actions actions";
+    }
+    body > header::after { grid-row: 4 / 6; }
+    .qc-mode-switch {
+        justify-self: stretch;
+        width: auto;
+        margin-top: 0.4rem;
+    }
+    body > header section[aria-label="Card collection actions"] {
+        justify-content: flex-start;
+        margin-top: 0;
+        padding-top: 0;
+    }
+    body > header input[type="search"] { max-width: none; }
+
+    /* Sur petit écran, la page glisse à droite (en partie hors écran)
+       au lieu d'être compressée dans l'espace restant */
+    body:has(#menu-toggle[aria-expanded="true"]) {
+        padding-left: 0;
+        margin-left: var(--menu-w);
+        margin-right: calc(-1 * var(--menu-w));
+    }
+}

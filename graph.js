@@ -4,6 +4,8 @@
         minShared: 2,
         colorAxis: "category",
         scope: "deck",
+        confidence: "",
+        hardwareEvidence: "",
         hide: false,
         positions: new Map(),
         view: { x: 0, y: 0, width: 1000, height: 640 },
@@ -12,6 +14,8 @@
         to: null,
         nodes: [],
         edges: [],
+        layoutNodes: [],
+        layoutEdges: [],
         frame: 0,
         alpha: 0,
         hasFitted: false
@@ -41,13 +45,13 @@
     }
 
     function fit() {
-        if (!graph.nodes.length) {
+        if (!graph.layoutNodes.length) {
             graph.view = { x: 0, y: 0, width: 1000, height: 640 };
             setViewBox();
             return;
         }
-        const xs = graph.nodes.map((node) => node.x);
-        const ys = graph.nodes.map((node) => node.y);
+        const xs = graph.layoutNodes.map((node) => node.x);
+        const ys = graph.layoutNodes.map((node) => node.y);
         const x0 = Math.min(...xs) - 65;
         const x1 = Math.max(...xs) + 65;
         const y0 = Math.min(...ys) - 65;
@@ -63,15 +67,15 @@
 
     function updatePositions() {
         if (!graph.svg) return;
-        graph.edges.forEach((edge) => {
-            const line = graph.svg.querySelector(`[data-edge="${CSS.escape(edge.key)}"]`);
-            if (!line) return;
-            line.setAttribute("x1", edge.from.x);
-            line.setAttribute("y1", edge.from.y);
-            line.setAttribute("x2", edge.to.x);
-            line.setAttribute("y2", edge.to.y);
+        graph.layoutEdges.forEach((edge) => {
+            graph.svg.querySelectorAll(`[data-edge="${CSS.escape(edge.key)}"]`).forEach((line) => {
+                line.setAttribute("x1", edge.from.x);
+                line.setAttribute("y1", edge.from.y);
+                line.setAttribute("x2", edge.to.x);
+                line.setAttribute("y2", edge.to.y);
+            });
         });
-        graph.nodes.forEach((node) => {
+        graph.layoutNodes.forEach((node) => {
             const element = graph.svg.querySelector(`[data-node="${CSS.escape(node.key)}"]`);
             if (element) element.setAttribute("transform", `translate(${node.x},${node.y})`);
         });
@@ -79,7 +83,7 @@
 
     function tick() {
         graph.frame = 0;
-        const nodes = graph.nodes;
+        const nodes = graph.layoutNodes;
         if (!nodes.length) return;
         const alpha = graph.alpha;
         nodes.forEach((node) => { node.fx = 0; node.fy = 0; });
@@ -104,7 +108,7 @@
                 b.fy -= force * dy / d;
             }
         }
-        graph.edges.forEach((edge) => {
+        graph.layoutEdges.forEach((edge) => {
             const dx = edge.to.x - edge.from.x;
             const dy = edge.to.y - edge.from.y;
             const d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -138,16 +142,26 @@
     function makeEdges(nodes) {
         const byDeckId = new Map(nodes.map((node) => [`${node.deckId}::${node.card.id}`, node]));
         const edgeMap = new Map();
-        const add = (a, b, weight, type) => {
+        const add = (a, b, weight, type, sharedTags = []) => {
             if (a.key === b.key) return;
             const key = pair(a.key, b.key);
             let edge = edgeMap.get(key);
             if (!edge) {
-                edge = { key, from: a.key < b.key ? a : b, to: a.key < b.key ? b : a, weight: 0, types: new Set() };
+                edge = {
+                    key,
+                    from: a.key < b.key ? a : b,
+                    to: a.key < b.key ? b : a,
+                    weight: 0,
+                    types: new Set(),
+                    relatedLinks: new Map(),
+                    sharedTags: new Set()
+                };
                 edgeMap.set(key, edge);
             }
             edge.weight += weight;
             edge.types.add(type);
+            if (type === "related") edge.relatedLinks.set(`${a.key}\u0000${b.key}`, { from: a, to: b });
+            sharedTags.forEach((tag) => edge.sharedTags.add(tag));
         };
         if (graph.source !== "shared") {
             nodes.forEach((node) => {
@@ -164,15 +178,33 @@
         if (graph.source !== "related") {
             for (let i = 0; i < nodes.length; i += 1) {
                 for (let j = i + 1; j < nodes.length; j += 1) {
-                    let shared = 0;
-                    nodes[i].tags.forEach((tag) => {
-                        if (nodes[j].tags.has(tag)) shared += 1;
-                    });
-                    if (shared >= graph.minShared) add(nodes[i], nodes[j], shared, "shared");
+                    const sharedTags = [...nodes[i].tags].filter((tag) => nodes[j].tags.has(tag));
+                    if (sharedTags.length >= graph.minShared) {
+                        add(nodes[i], nodes[j], sharedTags.length, "shared", sharedTags);
+                    }
                 }
             }
         }
         return [...edgeMap.values()];
+    }
+
+    function edgeExplanation(edge) {
+        const details = [];
+        if (edge.relatedLinks.size) {
+            const links = [...edge.relatedLinks.values()]
+                .map(({ from, to }) => `${from.card.name} → ${to.card.name}`);
+            details.push(`Related link${links.length === 1 ? "" : "s"}: ${links.join("; ")}`);
+        }
+        if (edge.sharedTags.size) {
+            const labels = new Map(graph.options.axes.map(([key, label]) => [key, label]));
+            const tags = [...edge.sharedTags].sort().map((tag) => {
+                const separator = tag.indexOf("::");
+                const axis = tag.slice(0, separator);
+                return `${labels.get(axis) ?? axis}: ${tag.slice(separator + 2)}`;
+            });
+            details.push(`Shared classification${tags.length === 1 ? "" : "s"}: ${tags.join("; ")}`);
+        }
+        return details.join(" · ");
     }
 
     function statsFor(nodes, edges) {
@@ -270,7 +302,8 @@
     }
 
     function findPath() {
-        if (!graph.from || !graph.to || !graph.adjacency?.has(graph.from) || !graph.adjacency.has(graph.to)) return null;
+        if (!graph.from || !graph.to) return null;
+        if (!graph.adjacency?.has(graph.from) || !graph.adjacency.has(graph.to)) return [];
         const previous = new Map([[graph.from, null]]);
         const queue = [graph.from];
         while (queue.length) {
@@ -303,25 +336,45 @@
         return `hsl(${Math.round((210 + index * 360 / Math.max(1, values.length)) % 360)} 65% 52%)`;
     }
 
-    function renderSide(side, stats, options) {
-        const selected = graph.nodes.find((node) => node.key === graph.selected);
+    function renderSide(side, stats, options, metricNodes, metricEdges) {
+        const selected = metricNodes.find((node) => node.key === graph.selected);
         const matches = graph.nodes.filter((node) => node.matches).length;
+        const details = selected ? [
+            ["Year", selected.card.year],
+            ["Confidence", selected.card.confidence],
+            ["Evidence basis", selected.card.evidence_basis],
+            ["Hardware regime", selected.card.hardware_regime],
+            ["Hardware evidence level", selected.card.hardware?.evidence_max]
+        ].filter(([, value]) => value != null && value !== "") : [];
         side.innerHTML = `${selected
-            ? `<h3>${esc(selected.card.name)}</h3><p>${esc(selected.deckName)} · ${selected.degree} connections</p>
+            ? `<h3>${esc(selected.card.name)}</h3>
+                <p>
+                    ${esc(selected.deckName)} · ${selected.degree} connections
+                </p>
+                ${details.length ? `<ul>
+                    ${details.map(([label, value]) => `
+                    <li><strong>${esc(label)}:</strong> ${esc(value)}</li>`).join("")}
+                </ul>` : ""}
                 <button type="button" data-open>Open card</button>
-                <button type="button" data-path-from>Path from</button><button type="button" data-path-to>Path to</button>`
+                <button type="button" data-path-from>Path from</button>
+                <button type="button" data-path-to>Path to</button>`
             : "<p>Click a node to select it; double-click a node to open its card.</p>"}
-            <h3>Graph metrics</h3><ul><li>${graph.nodes.length} nodes · ${graph.edges.length} edges</li>
-            <li>${stats.components} components (largest ${stats.largest})</li><li>${stats.isolated} isolated nodes</li>
-            <li>${matches} cards pass the active filters</li>
-            <li>Density ${(stats.density * 100).toFixed(1)}% · average degree ${stats.averageDegree.toFixed(2)}</li>
-            <li>Largest-component diameter ${stats.diameter == null ? "skipped for large graph" : stats.diameter}</li></ul>
+            <h3>Graph metrics</h3>
+            <ul>
+                <li>${metricNodes.length} nodes · ${metricEdges.length} edges</li>
+                <li>${stats.components} components (largest ${stats.largest})</li>
+                <li>${stats.isolated} isolated nodes</li>
+                <li>${matches} cards pass the active filters</li>
+                <li>Density ${(stats.density * 100).toFixed(1)}% · average degree ${stats.averageDegree.toFixed(2)}</li>
+                <li>Largest-component diameter ${stats.diameter == null ? "skipped for large graph" : stats.diameter}</li>
+            </ul>
             <h3>Highest betweenness</h3>${stats.centralityAvailable
-                ? `<ol>${graph.nodes.filter((node) => stats.betweenness.get(node.key) > 0)
+                ? `<ol>${metricNodes.filter((node) => stats.betweenness.get(node.key) > 0)
                     .sort((a, b) => stats.betweenness.get(b.key) - stats.betweenness.get(a.key))
                     .slice(0, 5).map((node) => `<li>${esc(node.card.name)} (${stats.betweenness.get(node.key).toFixed(1)})</li>`).join("") || "<li>None</li>"}</ol>`
                 : "<p>Skipped for large graph.</p>"}
-            <h3>Shortest path</h3><p>${graphPathText()}</p>
+            <h3>Shortest path</h3>
+            <p>${graphPathText()}</p>
             ${(graph.from || graph.to) ? '<button type="button" data-clear-path>Clear path</button>' : ""}
             <h3>Legend · click to stage a filter</h3><div class="qc-graph-legend">${graph.values.map((value) => {
                 const tag = `${graph.colorAxis}::${value}`;
@@ -361,17 +414,17 @@
         let mime;
         if (format === "csv") {
             const rows = [["source", "target", "weight", "type"]];
-            graph.edges.forEach((edge) => rows.push([
+            graph.layoutEdges.forEach((edge) => rows.push([
                 edge.from.card.id, edge.to.card.id, edge.weight, [...edge.types].join("+")
             ]));
             content = rows.map((row) => row.map(quote).join(",")).join("\r\n");
             mime = "text/csv";
         } else if (format === "dot") {
             const safe = (value) => String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-            content = `graph quantum {\n${graph.nodes.map((node) => `  "${safe(node.key)}" [label="${safe(node.card.name)}"];`).join("\n")}\n${graph.edges.map((edge) => `  "${safe(edge.from.key)}" -- "${safe(edge.to.key)}" [weight=${edge.weight}];`).join("\n")}\n}\n`;
+            content = `graph quantum {\n${graph.layoutNodes.map((node) => `  "${safe(node.key)}" [label="${safe(node.card.name)}"];`).join("\n")}\n${graph.layoutEdges.map((edge) => `  "${safe(edge.from.key)}" -- "${safe(edge.to.key)}" [weight=${edge.weight}];`).join("\n")}\n}\n`;
             mime = "text/vnd.graphviz";
         } else {
-            content = `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="name" for="node" attr.name="name" attr.type="string"/><key id="weight" for="edge" attr.name="weight" attr.type="double"/><graph edgedefault="undirected">${graph.nodes.map((node) => `<node id="${esc(node.key)}"><data key="name">${esc(node.card.name)}</data></node>`).join("")}${graph.edges.map((edge) => `<edge source="${esc(edge.from.key)}" target="${esc(edge.to.key)}"><data key="weight">${edge.weight}</data></edge>`).join("")}</graph></graphml>`;
+            content = `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="name" for="node" attr.name="name" attr.type="string"/><key id="weight" for="edge" attr.name="weight" attr.type="double"/><graph edgedefault="undirected">${graph.layoutNodes.map((node) => `<node id="${esc(node.key)}"><data key="name">${esc(node.card.name)}</data></node>`).join("")}${graph.layoutEdges.map((edge) => `<edge source="${esc(edge.from.key)}" target="${esc(edge.to.key)}"><data key="weight">${edge.weight}</data></edge>`).join("")}</graph></graphml>`;
             mime = "application/xml";
         }
         const blob = new Blob([content], { type: `${mime};charset=utf-8` });
@@ -428,6 +481,24 @@
                 vx: 0, vy: 0, degree: 0
             };
         }));
+        const allCards = options.groups.flatMap((group) => group.cards);
+        const unspecified = "__unspecified__";
+        const filterOptions = (getValue, selected) => {
+            const values = [...new Set(allCards
+                .map(getValue)
+                .filter((value) => value != null && value !== "")
+                .map(String))].sort();
+            if (selected && selected !== unspecified && !values.includes(selected)) values.push(selected);
+            return `<option value="" ${selected === "" ? "selected" : ""}>Any</option>
+                ${values.map((value) => `<option value="${esc(value)}" ${selected === value ? "selected" : ""}>${esc(value)}</option>`).join("")}
+                <option value="${unspecified}" ${selected === unspecified ? "selected" : ""}>Not specified</option>`;
+        };
+        const matchesFilter = (value, selected) => !selected ||
+            (selected === unspecified ? value == null || value === "" : String(value) === selected);
+        const passesGraphFilters = (node) =>
+            matchesFilter(node.card.confidence, graph.confidence) &&
+            matchesFilter(node.card.hardware?.evidence_max, graph.hardwareEvidence);
+        const graphFiltersActive = Boolean(graph.confidence || graph.hardwareEvidence);
         graph.edges = makeEdges(graph.nodes);
         const nodesByKey = new Map(graph.nodes.map((node) => [node.key, node]));
         graph.edges.forEach((edge) => {
@@ -441,7 +512,25 @@
         });
         graph.adjacency = adjacency;
         graph.nodes.forEach((node) => { node.degree = adjacency.get(node.key).size; });
-        const stats = statsFor(graph.nodes, graph.edges);
+        const drawnNodes = graph.nodes.filter((node) =>
+            passesGraphFilters(node) && (!graph.hide || node.matches)
+        );
+        const visibleKeys = new Set(drawnNodes.map((node) => node.key));
+        const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
+        const visibleAdjacency = new Map(drawnNodes.map((node) => [node.key, new Set()]));
+        drawnEdges.forEach((edge) => {
+            visibleAdjacency.get(edge.from.key).add(edge.to.key);
+            visibleAdjacency.get(edge.to.key).add(edge.from.key);
+        });
+        drawnNodes.forEach((node) => {
+            node.degree = (graph.hide || graphFiltersActive ? visibleAdjacency : adjacency).get(node.key).size;
+        });
+        graph.layoutNodes = drawnNodes;
+        graph.layoutEdges = drawnEdges;
+        graph.adjacency = graph.hide || graphFiltersActive ? visibleAdjacency : adjacency;
+        const metricNodes = graph.hide || graphFiltersActive ? drawnNodes : graph.nodes;
+        const metricEdges = graph.hide || graphFiltersActive ? drawnEdges : graph.edges;
+        const stats = statsFor(metricNodes, metricEdges);
         graph.values = [...new Set(graph.nodes.map((node) => node.card[graph.colorAxis]).filter(Boolean))].sort();
         target.innerHTML = `
             <div class="qc-graph-tools">
@@ -449,26 +538,73 @@
                 <label>Minimum shared values <input data-min type="number" min="1" max="8" value="${graph.minShared}"></label>
                 <label>Colour by <select data-color>${options.axes.map(([key, label]) => `<option value="${key}">${label}</option>`).join("")}</select></label>
                 <label>Scope <select data-scope><option value="deck">This deck</option><option value="all">All decks</option></select></label>
-                <label><input data-hide type="checkbox" ${graph.hide ? "checked" : ""}> Hide non-matching</label>
+                <label>Confidence <select data-confidence>${filterOptions((card) => card.confidence, graph.confidence)}</select></label>
+                <label>Hardware evidence <select data-hardware-evidence>${filterOptions((card) => card.hardware?.evidence_max, graph.hardwareEvidence)}</select></label>
+                <label>
+                    <input data-hide type="checkbox" ${graph.hide ? "checked" : ""}> 
+                    Hide non-matching
+                </label>
                 <button type="button" data-fit>Fit view</button><button type="button" data-out aria-label="Zoom out">−</button>
                 <button type="button" data-in aria-label="Zoom in">+</button><button type="button" data-layout>Re-layout</button>
                 <button type="button" data-export>Export edges CSV</button>
             </div>
-            <p aria-live="polite">${graph.nodes.filter((node) => node.matches).length} of ${graph.nodes.length} cards pass active filters${graph.hide ? " (others hidden)" : " (others dimmed)"}</p>
+            <p aria-live="polite">${drawnNodes.length} of ${graph.nodes.length} cards shown; ${graph.nodes.filter((node) => node.matches).length} pass active card filters${graph.hide ? " (other card-filter mismatches hidden)" : " (other card-filter mismatches dimmed)"}</p>
             <div class="qc-graph-layout"><svg class="qc-graph-svg" viewBox="0 0 1000 640" role="img" aria-label="Graph of quantum algorithm cards"></svg><aside class="qc-graph-side"></aside></div>
         `;
         graph.svg = target.querySelector(".qc-graph-svg");
-        const drawnNodes = graph.nodes.filter((node) => !graph.hide || node.matches);
-        const visibleKeys = new Set(drawnNodes.map((node) => node.key));
-        const drawnEdges = graph.edges.filter((edge) => visibleKeys.has(edge.from.key) && visibleKeys.has(edge.to.key));
         const path = findPath();
         const pathEdges = new Set(path?.slice(1).map((key, index) => pair(path[index], key)) || []);
         graph.svg.innerHTML = `
-            <g>${drawnEdges.map((edge) => `<line data-edge="${esc(edge.key)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/>`).join("")}</g>
+            <g>${drawnEdges.map((edge) => {
+                const explanation = esc(edgeExplanation(edge));
+                return `<line data-edge="${esc(edge.key)}" tabindex="0" role="img" aria-label="${explanation}" aria-describedby="qc-graph-edge-tooltip" stroke="currentColor" stroke-opacity=".55" stroke-width="${pathEdges.has(edge.key) ? 3 : 1 + Math.min(edge.weight, 4) * .5}" ${edge.types.has("related") ? "" : 'stroke-dasharray="4 3"'}/>`;
+            }).join("")}</g>
             <g>${drawnNodes.map((node) => `<g class="qc-graph-node" data-node="${esc(node.key)}" transform="translate(${node.x},${node.y})" opacity="${node.matches ? 1 : .16}">
                 <circle r="${6 + Math.min(10, node.degree * 1.2)}" fill="${color(node.card[graph.colorAxis], graph.values)}" stroke="currentColor" stroke-width="1.5"></circle>
                 <text y="${19 + Math.min(10, node.degree * 1.2)}" text-anchor="middle" font-size="11" fill="currentColor" display="${graph.nodes.length <= 45 || node.key === graph.selected ? "inline" : "none"}" pointer-events="none" paint-order="stroke" stroke="Canvas" stroke-width="3">${esc(node.card.name)}</text>
             </g>`).join("")}</g>`;
+
+        let edgeTooltip = document.getElementById("qc-graph-edge-tooltip");
+        if (!edgeTooltip) {
+            edgeTooltip = document.createElement("div");
+            edgeTooltip.id = "qc-graph-edge-tooltip";
+            edgeTooltip.setAttribute("role", "tooltip");
+            document.body.append(edgeTooltip);
+        }
+        edgeTooltip.hidden = true;
+        Object.assign(edgeTooltip.style, {
+            position: "fixed",
+            zIndex: "10",
+            maxWidth: "min(22rem, calc(100vw - 1rem))",
+            padding: "0.5rem 0.65rem",
+            border: "1px solid CanvasText",
+            borderRadius: "0.3rem",
+            background: "Canvas",
+            color: "CanvasText",
+            boxShadow: "0 2px 8px #0005",
+            pointerEvents: "none"
+        });
+        const hideEdgeTooltip = () => { edgeTooltip.hidden = true; };
+        const showEdgeTooltip = (edge, event, element) => {
+            edgeTooltip.textContent = edgeExplanation(edge);
+            edgeTooltip.hidden = false;
+            const rect = element.getBoundingClientRect();
+            const x = event?.clientX ?? rect.left + rect.width / 2;
+            const y = event?.clientY ?? rect.top + rect.height / 2;
+            edgeTooltip.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - edgeTooltip.offsetWidth - 8))}px`;
+            edgeTooltip.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - edgeTooltip.offsetHeight - 8))}px`;
+        };
+        graph.svg.querySelectorAll("[data-edge]").forEach((element) => {
+            const edge = drawnEdges.find((item) => item.key === element.dataset.edge);
+            if (!edge) return;
+            element.addEventListener("pointerdown", (event) => event.preventDefault());
+            element.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+            });
+            element.addEventListener("focus", () => showEdgeTooltip(edge, null, element));
+            element.addEventListener("blur", hideEdgeTooltip);
+        });
 
         graph.svg.querySelectorAll("[data-node]").forEach((element) => {
             element.addEventListener("pointerdown", (event) => {
@@ -484,11 +620,44 @@
             });
         });
         graph.svg.addEventListener("pointermove", (event) => {
-            if (!graph.drag) return;
             const point = graph.svg.createSVGPoint();
             point.x = event.clientX;
             point.y = event.clientY;
             const local = point.matrixTransform(graph.svg.getScreenCTM().inverse());
+            if (!graph.drag) {
+                if (event.target.closest?.("[data-node]")) {
+                    hideEdgeTooltip();
+                    return;
+                }
+                const rect = graph.svg.getBoundingClientRect();
+                if (!rect.width || !rect.height) {
+                    hideEdgeTooltip();
+                    return;
+                }
+                const tolerance = 18 * Math.max(graph.view.width / rect.width, graph.view.height / rect.height);
+                let nearest = null;
+                let nearestDistance = Infinity;
+                drawnEdges.forEach((edge) => {
+                    const dx = edge.to.x - edge.from.x;
+                    const dy = edge.to.y - edge.from.y;
+                    const lengthSquared = dx * dx + dy * dy;
+                    const ratio = lengthSquared
+                        ? Math.max(0, Math.min(1, ((local.x - edge.from.x) * dx + (local.y - edge.from.y) * dy) / lengthSquared))
+                        : 0;
+                    const distance = Math.hypot(
+                        local.x - (edge.from.x + ratio * dx),
+                        local.y - (edge.from.y + ratio * dy)
+                    );
+                    if (distance < nearestDistance) {
+                        nearest = edge;
+                        nearestDistance = distance;
+                    }
+                });
+                if (nearest && nearestDistance <= tolerance) showEdgeTooltip(nearest, event, graph.svg);
+                else hideEdgeTooltip();
+                return;
+            }
+            hideEdgeTooltip();
             if (Math.hypot(event.clientX - graph.dragStart.x, event.clientY - graph.dragStart.y) > 2) {
                 graph.drag.fixed = true;
                 graph.drag.x = local.x;
@@ -496,6 +665,7 @@
                 updatePositions();
             }
         });
+        graph.svg.addEventListener("pointerleave", hideEdgeTooltip);
         graph.svg.addEventListener("pointerup", () => {
             if (!graph.drag) return;
             graph.drag.fixed = false;
@@ -511,7 +681,7 @@
                     );
                 }
             });
-            renderSide(target.querySelector(".qc-graph-side"), stats, options);
+            renderSide(target.querySelector(".qc-graph-side"), stats, options, metricNodes, metricEdges);
             restart(0.2);
         });
         graph.svg.addEventListener("pointercancel", () => {
@@ -525,12 +695,18 @@
         source.value = graph.source;
         colorSelect.value = graph.colorAxis;
         scope.value = graph.scope;
+        const confidence = target.querySelector("[data-confidence]");
+        const hardwareEvidence = target.querySelector("[data-hardware-evidence]");
+        confidence.value = graph.confidence;
+        hardwareEvidence.value = graph.hardwareEvidence;
         source.onchange = (event) => { graph.source = event.target.value; render(target, options); };
         target.querySelector("[data-min]").onchange = (event) => {
             graph.minShared = Math.max(1, Number(event.target.value) || 1);
             render(target, options);
         };
         colorSelect.onchange = (event) => { graph.colorAxis = event.target.value; render(target, options); };
+        confidence.onchange = (event) => { graph.confidence = event.target.value; render(target, options); };
+        hardwareEvidence.onchange = (event) => { graph.hardwareEvidence = event.target.value; render(target, options); };
         scope.onchange = (event) => { graph.scope = event.target.value; graph.selected = null; render(target, options); };
         target.querySelector("[data-hide]").onchange = (event) => { graph.hide = event.target.checked; render(target, options); };
         target.querySelector("[data-fit]").onclick = fit;
@@ -550,7 +726,7 @@
         } else {
             setViewBox();
         }
-        renderSide(target.querySelector(".qc-graph-side"), stats, options);
+        renderSide(target.querySelector(".qc-graph-side"), stats, options, metricNodes, metricEdges);
         updatePositions();
         restart();
     }
