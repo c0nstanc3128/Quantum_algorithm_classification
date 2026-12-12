@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Community — "Submissions" tab (js/community.js)
+   ========================================================================== */
+
+/* Type + title side by side, wrapping on small screens */
+.cm-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.cm-row > label {
+    margin-top: 0;
+}
+
+.cm-row .cm-grow,
+.cm-row input[type=search] {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+#cm-type {
+    min-width: 150px;
+}
+
+/* Card results, selected cards and recent issues */
+.cm-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    max-height: 260px;
+    overflow: auto;
+}
+
+.cm-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 5px 2px;
+    border-top: 1px solid var(--bd);
+}
+
+.cm-list li:first-child {
+    border-top: 0;
+}
+
+.cm-list small {
+    color: var(--mu);
+    margin-left: 4px;
+}
+
+#cm-recent {
+    max-height: none;
+}
+
+#cm-recent li {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Checkbox row: undo the uppercase block style of base labels */
+.cm-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    text-transform: none;
+    color: var(--tx);
+    cursor: pointer;
+}
+
+.cm-check input {
+    width: auto;
+    margin: 0;
+}
+
+#cm-data {
+    font: 13px/1.4 ui-monospace, monospace;
+}
+
+/* Submit bar: the status message takes the remaining width */
+.cm-actions {
+    margin: 4px 0 18px;
+}
+
+#cm-status {
+    flex: 1 1 260px;
+    margin: 0;
+}
+
+#cm-status:empty {
+    display: none;
+}

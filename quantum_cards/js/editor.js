@@ -53,6 +53,7 @@
     }
 
     function save() {
+        if (!QE.mode.requireSandbox("save cards")) return;
         const edited = clone(card());
         const oldId = edited.id;
 
@@ -95,6 +96,7 @@
     }
 
     function remove() {
+        if (!QE.mode.requireSandbox("delete cards")) return;
         if (!confirm(`Delete "${card().name}"? This cannot be undone (except by re-importing).`)) return;
         removeCurrentCard();
         persist();
@@ -102,7 +104,7 @@
     }
 
     function duplicate() {
-        if (state.editing) return;
+        if (state.editing || !QE.mode.requireSandbox("duplicate cards", duplicate)) return;
         const copy = clone(card());
         copy.id = uniqueId(copy.id + "-copy", deck());
         copy.name += " (copy)";
@@ -145,13 +147,19 @@
     });
 
     function add() {
-        if (!confirmDiscard()) return;
+        if (!confirmDiscard() || !QE.mode.requireSandbox("add cards", add)) return;
         state.graph.on = false;
         /* Pre-fill the category when the header filters on one */
         const category = ($("#ax").value || "category") === "category" ? $("#cat").value : "";
         cards().push(blankCard(uniqueId("new-card", deck()), category));
         $("#q").value = "";
         state.cur = cards().length - 1;
+        state.editing = true;
+        QE.app.render();
+    }
+
+    function edit() {
+        if (!QE.mode.requireSandbox("edit cards", edit)) return;
         state.editing = true;
         QE.app.render();
     }
@@ -163,11 +171,11 @@
         QE.actions.register({
             "edit-save": save,
             "edit-cancel": () => QE.browse.go(state.cur),
-            "card-edit": () => { state.editing = true; QE.app.render(); },
+            "card-edit": edit,
             "card-duplicate": duplicate,
             "card-delete": remove
         });
     }
 
-    QE.editor = Object.freeze({ render, save, add, duplicate, remove, removeCurrentCard, bind });
+    QE.editor = Object.freeze({ render, save, add, edit, duplicate, remove, removeCurrentCard, bind });
 })();

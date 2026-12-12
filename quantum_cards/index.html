@@ -12,6 +12,9 @@
         <link rel="stylesheet" href="css/cards.css">
         <link rel="stylesheet" href="css/graph.css">
         <link rel="stylesheet" href="css/dialog.css">
+        <link rel="stylesheet" href="css/pages.css">
+        <link rel="stylesheet" href="css/community.css">
+        <link rel="stylesheet" href="css/mode.css">
         <link rel="stylesheet" href="css/responsive.css">
 
         <!-- Scripts: executed in this order once the page is parsed (defer) -->
@@ -21,6 +24,7 @@
         <script src="js/model.js" defer></script>
         <script src="js/theme.js" defer></script>
         <script src="js/dialog.js" defer></script>
+        <script src="js/mode.js" defer></script>
         <script src="js/responsive.js" defer></script>
         <script src="js/filters.js" defer></script>
         <script src="js/card-view.js" defer></script>
@@ -33,12 +37,16 @@
         <script src="js/graph-layout.js" defer></script>
         <script src="js/graph-view.js" defer></script>
         <script src="js/graph-panel.js" defer></script>
+        <script src="js/pages.js" defer></script>
+        <script src="js/community.js" defer></script>
         <script src="js/app.js" defer></script>
     </head>
 
     <body>
         <header>
             <h1 id="theme" title="Tap to change theme">Quantum cards</h1>
+            <!-- Data mode: Verified (read-only) or Sandbox (editable), js/mode.js -->
+            <button id="mode-badge" class="mode-badge" type="button" aria-haspopup="dialog">Verified</button>
 
             <input id="q" type="search" placeholder="Search all fields in this deck…" aria-label="Search all fields in this deck">
 
@@ -64,9 +72,9 @@
                 <div class="row2">
                     <span>Deck</span>
                     <select id="deck" title="Current deck" aria-label="Current deck"></select>
-                    <button id="dnew" type="button">+ New deck</button>
-                    <button id="dren" type="button">Rename</button>
-                    <button id="ddel" type="button" class="dng">Delete deck</button>
+                    <button id="dnew" type="button" class="sandbox-only">+ New deck</button>
+                    <button id="dren" type="button" class="sandbox-only">Rename</button>
+                    <button id="ddel" type="button" class="dng sandbox-only">Delete deck</button>
                 </div>
             </div>
         </header>
@@ -160,7 +168,10 @@
                 <nav id="tabs" aria-label="Views">
                     <button class="tab" type="button" data-tab="browse">Browse</button>
                     <button class="tab" type="button" data-tab="graph">Graph</button>
-                    <button class="tab" type="button" data-tab="edit">Edit</button>
+                    <button class="tab sandbox-only" type="button" data-tab="edit">Edit</button>
+                    <button class="tab" type="button" data-tab="community">Submissions</button>
+                    <button class="tab" type="button" data-tab="help">Help</button>
+                    <button class="tab" type="button" data-tab="references">References</button>
                     <span class="sp"></span>
                     <button id="fbtn" class="tb" type="button" aria-controls="fp" aria-expanded="false">Filters</button>
                     <button id="ibtn" class="tb" type="button" aria-controls="insp">Inspector</button>
@@ -237,6 +248,200 @@
                         <button type="button" data-action="graph-fit" aria-label="Fit view" title="Fit view">&#10530;</button>
                     </div>
                 </div>
+            </div>
+        </template>
+        <!-- Submissions tab (cloned once by js/pages.js, wired by js/community.js) -->
+        <template id="tpl-community">
+            <div class="page" id="page-community">
+                <h2>Submissions &amp; tickets</h2>
+                <p class="hint">
+                    Submit a new card, flag existing cards or report an issue, all in one submission.
+                    Submitting opens a pre-filled GitHub issue in a new tab: nothing is published
+                    until you confirm it there (a GitHub account is needed).
+                </p>
+
+                <form id="cm-form">
+                    <section class="psec">
+                        <h3>Subject</h3>
+                        <div class="cm-row">
+                            <label>Type
+                                <select id="cm-type"></select>
+                            </label>
+                            <label class="cm-grow">Title
+                                <input id="cm-title" type="text" required>
+                            </label>
+                        </div>
+                        <label>Describe the submission or issue
+                            <textarea id="cm-details" rows="5" required></textarea>
+                        </label>
+                    </section>
+
+                    <section class="psec">
+                        <h3>Flag existing cards <span class="hint">(optional)</span></h3>
+                        <div class="cm-row">
+                            <input id="cm-search" type="search" autocomplete="off"
+                                placeholder="Search cards by name, alias or ID…" aria-label="Search cards to flag">
+                            <button id="cm-select-all" type="button" disabled>Select all matches</button>
+                        </div>
+                        <ul id="cm-results" class="cm-list" aria-label="Matching cards"></ul>
+                        <h4>Selected cards <span id="cm-selected-count"></span></h4>
+                        <ul id="cm-selected" class="cm-list" aria-label="Cards included in this submission"></ul>
+                    </section>
+
+                    <section class="psec">
+                        <h3>Attach a new card or collection <span class="hint">(optional)</span></h3>
+                        <label>Choose a .txt or .json file
+                            <input id="cm-file" type="file" accept=".txt,.json,text/plain,application/json">
+                        </label>
+                        <label>File contents
+                            <textarea id="cm-data" rows="8" spellcheck="false"></textarea>
+                        </label>
+                    </section>
+
+                    <div class="bar cm-actions">
+                        <button type="submit" class="pri">Open GitHub issue</button>
+                        <button type="reset">Clear form</button>
+                        <p id="cm-status" class="hint" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+
+                <section class="psec" aria-labelledby="cm-recent-heading">
+                    <div class="bar">
+                        <h3 id="cm-recent-heading">Recent submissions &amp; tickets</h3>
+                        <span class="sp"></span>
+                        <button id="cm-refresh" type="button">Refresh</button>
+                    </div>
+                    <ul id="cm-recent" class="cm-list"></ul>
+                </section>
+            </div>
+        </template>
+
+        <!-- Help tab (cloned by js/pages.js) -->
+        <template id="tpl-help">
+            <div class="page" id="page-help">
+                <h2>Help</h2>
+                <p class="hint">
+                    Quick answers about this site. Your changes are saved in this browser only:
+                    use Export to keep a copy as a file.
+                </p>
+
+                <div class="faq">
+                    <details open>
+                        <summary>What is this site?</summary>
+                        <p>
+                            A collection of quantum algorithm cards, classified by category, technique,
+                            speedup, hardware regime and more. Browse the cards, compare them in the graph,
+                            edit them, and share corrections or new cards with the community.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Verified or Sandbox: what are the two modes for?</summary>
+                        <p>
+                            The badge next to the title shows the data mode; click it to change it.
+                        </p>
+                        <ul>
+                            <li>
+                                <b>Verified</b> (default): the official collection of the repository, loaded at
+                                every visit and <i>read-only</i>. You always see the reference data, never a copy
+                                you changed by mistake. Browsing, filters, graph and Export work as usual.
+                            </li>
+                            <li>
+                                <b>Sandbox</b>: your editable copy, saved in this browser only. It starts as a copy
+                                of the official collection; import, add, edit, delete and manage decks here without
+                                touching the official data.
+                            </li>
+                        </ul>
+                        <p>
+                            To get a change into the official collection, prepare it in the Sandbox, export it,
+                            and send it from the <b>Submissions</b> tab.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What are the Browse, Graph and Edit tabs?</summary>
+                        <ul>
+                            <li><b>Browse</b>: every card as a grid or a table; click one to open it in the Inspector.</li>
+                            <li><b>Graph</b>: the cards as a network (see below).</li>
+                            <li><b>Edit</b>: the form of the selected card (Sandbox only).</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>How do filters work?</summary>
+                        <p>
+                            Open <b>Filters</b> and pick classification tags (find one by typing its name).
+                            Choose whether a card must match <i>any</i> or <i>all</i> selected tags, then narrow
+                            further by year, confidence, speedup evidence, links, references or status.
+                            Filters combine, apply to both Browse and Graph, and show as chips above the results:
+                            click a chip to remove it. The search box at the top looks in every field.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Why the network graph?</summary>
+                        <p>
+                            We found no reliable way to evaluate how similar quantum algorithms are across many
+                            parameters and characteristics. The graph links cards by their related links, by the
+                            tags they share, or both. Click a node to see its neighbours, double-click to open
+                            its card, drag to move it and use the wheel to zoom. The side panel also finds the
+                            shortest path between two cards and the most connected ones.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What can I import?</summary>
+                        <p>
+                            In the Sandbox, one or more JSON files of quantum algorithm cards, with <b>Import JSON…</b>
+                            or by dropping the files anywhere on the page. Each file becomes a new deck, or is merged
+                            into the current deck (you choose what happens to cards whose ID already exists).
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I add or change a card?</summary>
+                        <p>
+                            In the Sandbox, <b>+ Add card</b> creates an empty card in the current deck and opens the Edit tab.
+                            To change a card, select it and press <b>Edit</b> in the Inspector. To have a card
+                            added to or corrected in the shared collection, send it from the <b>Submissions</b> tab.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What are decks?</summary>
+                        <p>
+                            Separate sets of cards in the Sandbox (for example a copy of the official collection and
+                            your own drafts). Create, rename or delete them from the deck row of the header; the graph can show
+                            the current deck or all decks.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where are my changes saved?</summary>
+                        <p>
+                            Sandbox changes are saved in this browser's local storage, automatically (the Verified
+                            collection cannot be changed). They are not shared and are lost if
+                            the browser data is cleared: use <b>Export…</b> (JSON, CSV, Markdown or HTML) to keep a copy.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do submissions and tickets work?</summary>
+                        <p>
+                            The <b>Submissions</b> tab prepares a GitHub issue with your text, the cards you flagged
+                            and an optional attached file, then opens it in a new tab. Check it and press
+                            <i>Submit new issue</i> on GitHub to publish it. Open issues are listed under the form.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Shortcuts and tips</summary>
+                        <ul>
+                            <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd>: previous / next card.</li>
+                            <li><kbd>Esc</kbd>: close the filters drawer or the details sheet.</li>
+                            <li>Click the title “Quantum cards” to switch between light, dark and automatic themes.</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </template>
+
+        <!-- References tab (cloned by js/pages.js) -->
+        <template id="tpl-references">
+            <div class="page" id="page-references">
+                <h2>References</h2>
+                <!-- ToDo: list the sources (papers, surveys, databases) used to build the cards. -->
+                <p class="hint">[ToDo] References to be added.</p>
             </div>
         </template>
     </body>

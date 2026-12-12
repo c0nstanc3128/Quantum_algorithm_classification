@@ -29,6 +29,7 @@
     }
 
     function newDeck() {
+        if (!QE.mode.requireSandbox("create decks", newDeck)) return;
         const name = askDeckName("Name of the new deck:");
         if (!name) return;
         state.data.decks.push(createDeck(name));
@@ -36,6 +37,7 @@
     }
 
     function renameDeck() {
+        if (!QE.mode.requireSandbox("rename decks")) return;
         const name = askDeckName("Rename deck:", deck().name);
         if (!name) return;
         deck().name = name;
@@ -44,6 +46,7 @@
     }
 
     function deleteDeck() {
+        if (!QE.mode.requireSandbox("delete decks")) return;
         if (!confirm(`Delete deck "${deck().name}" and its ${cards().length} card(s)? This cannot be undone.`)) return;
         state.data.decks.splice(state.data.active, 1);
         if (!state.data.decks.length) state.data.decks.push(createDeck("My deck"));
@@ -55,6 +58,7 @@
     }
 
     function sendCardDialog() {
+        if (!QE.mode.requireSandbox("copy or move cards")) return;
         const others = state.data.decks.map((d, i) => [d, i]).filter(([, i]) => i !== state.data.active);
         const options = others.map(([d, i]) => `<option value="${i}">${esc(d.name)}</option>`).join("");
 

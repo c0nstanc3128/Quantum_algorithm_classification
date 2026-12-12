@@ -8,9 +8,12 @@
     /* ---------- Storage and data ---------- */
 
     const STORAGE = Object.freeze({
+        /* Sandbox decks (js/mode.js) */
         decks: "quantum-cards-v3",
         legacyDecks: "quantum-cards-v2",
-        ui: "qc-ui"
+        ui: "qc-ui",
+        /* "verified" or "sandbox" (js/mode.js) */
+        mode: "quantum-cards-mode"
     });
 
     /* This page lives in Quantum_cards/: repository files are one level up. */
@@ -20,6 +23,23 @@
 
     const THEME_MODES = ["light", "dark", "auto"];
     const BROWSE_PAGE_SIZE = 300;
+
+    /* ---------- Community submissions & tickets (GitHub issues) ---------- */
+
+    const REPOSITORY = "c0nstanc3128/Quantum_algorithm_classification";
+
+    const COMMUNITY = Object.freeze({
+        /* Public list of open issues, shown under "Recent submissions & tickets" */
+        issuesApi: `https://api.github.com/repos/${REPOSITORY}/issues`,
+        /* Pre-filled "New issue" form, opened in a new tab on submit */
+        newIssueUrl: `https://github.com/${REPOSITORY}/issues/new`,
+        /* GitHub rejects very long URLs: longer attachments are truncated */
+        maxAttachment: 6000,
+        /* Card search results shown at once */
+        maxResults: 40,
+        /* Issues fetched for the recent list */
+        recentCount: 20
+    });
 
     /* ---------- Hardware platforms ---------- */
 
@@ -182,6 +202,7 @@
         DEFAULT_DATA_URL,
         THEME_MODES,
         BROWSE_PAGE_SIZE,
+        COMMUNITY,
         PLATFORMS,
         PLATFORM_LABELS,
         RUN_RANK,

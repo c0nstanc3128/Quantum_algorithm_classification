@@ -250,6 +250,15 @@
     .tiles {
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
+
+    /* Pages (Submissions, Help, References) */
+    .psec {
+        padding: 12px 14px;
+    }
+
+    .faq {
+        padding: 0 14px;
+    }
 }
 
 /* ---------- Narrow phones: the search gets its own full-width row ---------- */

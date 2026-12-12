@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Pages — full-width text pages in the centre pane
+   (Submissions, Help, References; built by js/pages.js)
+   ========================================================================== */
+
+.page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding-bottom: 32px;
+}
+
+.page h2 {
+    margin: 4px 0 6px;
+    font-size: 22px;
+}
+
+.page > .hint {
+    margin: 0 0 16px;
+    max-width: 70ch;
+}
+
+/* Boxed section with a small uppercase title */
+.psec {
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+}
+
+.psec h3,
+.psec h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--mu);
+}
+
+.psec h4 {
+    margin-top: 14px;
+}
+
+.psec h3 .hint,
+.psec h4 .hint {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: normal;
+}
+
+/* Section title + buttons on one line */
+.psec .bar h3 {
+    margin: 0;
+}
+
+/* ---------- Help: questions / answers ---------- */
+
+.faq {
+    background: var(--pn);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 0 18px;
+}
+
+.faq details {
+    border-bottom: 1px solid var(--bd);
+    padding: 10px 0;
+}
+
+.faq details:last-child {
+    border-bottom: 0;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.faq summary:hover {
+    color: var(--ac);
+}
+
+.faq details > :not(summary) {
+    margin: 8px 0 4px;
+    max-width: 70ch;
+}
+
+.faq ul {
+    padding-left: 20px;
+}
+
+.faq li + li {
+    margin-top: 4px;
+}
+
+kbd {
+    font: 12px/1 ui-monospace, monospace;
+    padding: 2px 5px;
+    border: 1px solid var(--bd);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg);
+}

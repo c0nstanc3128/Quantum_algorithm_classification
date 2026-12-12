@@ -15,13 +15,29 @@
         algorithms: options.algorithms || []
     });
 
+    /* Decks: { decks: [...], active: index of the current deck } */
+    const official = { decks: [createDeck("Verified collection")], active: 0 };
+    const sandbox = { decks: [createDeck("My deck")], active: 0 };
+
     const state = {
-        /* Persisted decks: { decks: [...], active: index of the current deck } */
-        data: { decks: [createDeck("My deck")], active: 0 },
+        /* Data mode (js/mode.js): "verified" (read-only) or "sandbox" (editable) */
+        mode: "verified",
+        /* Verified collection, loaded from the repository; never stored */
+        official,
+        /* "loading" | "ready" | "error" */
+        officialStatus: "loading",
+        /* Sandbox decks, saved in this browser */
+        sandbox,
+        /* True once the sandbox exists in storage (otherwise it is seeded from the official data) */
+        sandboxSaved: false,
+        /* The decks shown and edited: `official` or `sandbox` */
+        data: official,
         /* Index of the selected card in the current deck */
         cur: 0,
         /* True while the edit form is open */
         editing: false,
+        /* Open page tab ("community", "help", "references" — js/pages.js), or null */
+        page: null,
         storageWarned: false,
 
         /* Persisted layout preferences: inspector width, inspector hidden, open sections */
@@ -103,10 +119,15 @@
 
     /* ---------- Persistence (localStorage) ---------- */
 
+    /* Changes are only saved in Sandbox mode: the verified collection is read-only */
     function persist() {
         state.graph.dirty = true;
+        if (state.mode === "sandbox") saveSandbox();
+    }
+
+    function saveSandbox() {
         try {
-            localStorage.setItem(STORAGE.decks, JSON.stringify(state.data));
+            localStorage.setItem(STORAGE.decks, JSON.stringify(state.sandbox));
         } catch (error) {
             if (!state.storageWarned) {
                 state.storageWarned = true;
@@ -115,21 +136,25 @@
         }
     }
 
+    /* Sandbox decks from storage (filled in place: state.data may point to them) */
     function loadDecks() {
+        const target = state.sandbox;
         try {
             const saved = localStorage.getItem(STORAGE.decks);
             const legacy = localStorage.getItem(STORAGE.legacyDecks);
             if (saved) {
-                state.data = JSON.parse(saved);
+                Object.assign(target, JSON.parse(saved));
+                state.sandboxSaved = true;
             } else if (legacy) {
                 const json = JSON.parse(legacy);
-                state.data = { decks: [createDeck(json.metadata?.title || "Main deck", json)], active: 0 };
+                Object.assign(target, { decks: [createDeck(json.metadata?.title || "Main deck", json)], active: 0 });
+                state.sandboxSaved = true;
             }
         } catch (error) {
             /* Corrupted storage: start from an empty deck. */
         }
-        if (!state.data.decks?.length) state.data = { decks: [createDeck("My deck")], active: 0 };
-        state.data.active = Math.min(state.data.active || 0, state.data.decks.length - 1);
+        if (!target.decks?.length) Object.assign(target, { decks: [createDeck("My deck")], active: 0 });
+        target.active = Math.min(target.active || 0, target.decks.length - 1);
     }
 
     function loadUI() {
@@ -156,6 +181,7 @@
         card,
         confirmDiscard,
         persist,
+        saveSandbox,
         loadDecks,
         loadUI,
         saveUI

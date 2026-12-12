@@ -131,10 +131,13 @@
             `<button data-action="card-next" title="Next card">→</button>` +
             `<span class="hint">${position ? position + " / " + visible.length : "not in filter"}</span>` +
             `<span class="sp"></span>` +
-            `<button data-action="card-edit">Edit</button>` +
-            `<button data-action="card-duplicate">Duplicate</button>` +
-            `<button data-action="card-send">Copy / move…</button>` +
-            `<button data-action="card-delete" class="dng">Delete</button>` +
+            (QE.mode.isSandbox()
+                ? `<button data-action="card-edit">Edit</button>` +
+                  `<button data-action="card-duplicate">Duplicate</button>` +
+                  `<button data-action="card-send">Copy / move…</button>` +
+                  `<button data-action="card-delete" class="dng">Delete</button>`
+                : `<span class="hint ro-note">Verified · read-only</span>` +
+                  `<button data-action="card-edit" title="Switch to the Sandbox to edit this card">Edit in Sandbox…</button>`) +
             `</div>` +
             QE.cardView.render(card());
     }
@@ -197,8 +200,7 @@
             const item = e.target.closest("[data-i]");
             if (item) {
                 state.cur = +item.dataset.i;
-                state.editing = true;
-                QE.app.render();
+                QE.editor.edit();
             }
         });
 

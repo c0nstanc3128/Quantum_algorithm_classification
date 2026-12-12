@@ -120,7 +120,10 @@
 
     function bind() {
         const input = $("#file");
-        $("#imp").addEventListener("click", () => input.click());
+        const pick = () => {
+            if (QE.mode.requireSandbox("import files", pick)) input.click();
+        };
+        $("#imp").addEventListener("click", pick);
         input.addEventListener("change", (e) => {
             readFiles(e.target.files);
             e.target.value = "";
@@ -137,7 +140,9 @@
         window.addEventListener("drop", (e) => {
             e.preventDefault();
             document.body.classList.remove("dz");
-            readFiles(e.dataTransfer.files);
+            const files = [...e.dataTransfer.files];
+            if (!files.length) return;
+            if (QE.mode.requireSandbox("import files", () => readFiles(files))) readFiles(files);
         });
     }
 
