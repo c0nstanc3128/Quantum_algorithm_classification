@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Theme toggle — round light / dark button in the header (js/theme.js)
+   ========================================================================== */
+
+.theme-toggle {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.theme-toggle:hover:not(:disabled) {
+    background: var(--a2);
+}
+
+/* Touch screens: same size as the other targets */
+@media (pointer: coarse) {
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+}

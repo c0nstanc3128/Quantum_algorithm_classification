@@ -129,6 +129,7 @@
             `<div class="bar">` +
             `<button data-action="card-prev" title="Previous card">←</button>` +
             `<button data-action="card-next" title="Next card">→</button>` +
+            `<button data-action="card-link" title="Copy a link to this card">Copy link</button>` +
             `<span class="hint">${position ? position + " / " + visible.length : "not in filter"}</span>` +
             `<span class="sp"></span>` +
             (QE.mode.isSandbox()
@@ -148,6 +149,7 @@
         state.cur = i;
         $$("#pane [data-i]").forEach((el) => el.classList.toggle("on", +el.dataset.i === state.cur));
         renderInspector();
+        QE.router.sync();
         /* Small screens: show the card in the bottom sheet */
         if (QE.responsive.isCompact()) QE.responsive.setSheetOpen(true);
     }

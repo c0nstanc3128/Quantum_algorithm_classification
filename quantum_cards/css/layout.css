@@ -15,18 +15,9 @@ header {
     background: var(--pn);
 }
 
-/* The title doubles as the theme switch */
 h1 {
     font-size: 16px;
     margin: 0 8px 0 0;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-h1:hover {
-    opacity: .9;
-    transform: scale(1.05);
 }
 
 #q {

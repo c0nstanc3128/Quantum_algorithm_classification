@@ -38,7 +38,7 @@
     function show(name) {
         const pane = $("#pane");
         const element = root(name);
-        if (pane.firstElementChild !== element || pane.childElementCount !== 1) {
+        if (pane.firstElementChild !== element) {
             pane.replaceChildren(element);
             pane.scrollTop = 0;
         }

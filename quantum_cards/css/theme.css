@@ -4,7 +4,7 @@
    --tx  text                 --mu  muted text
    --bd  borders              --ac  accent
    --a2  accent (soft)        --dg  danger
-   Clicking the title cycles: light → dark → auto (system preference).
+   No saved choice: follow the system. The header button (js/theme.js) saves light or dark.
    ========================================================================== */
 
 /* Default: light */

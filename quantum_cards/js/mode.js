@@ -136,6 +136,7 @@
         if (!location.protocol.startsWith("http")) {
             state.officialStatus = "error";
             QE.app.render();
+            QE.router.dataReady();
             return;
         }
         fetch(DEFAULT_DATA_URL)
@@ -168,11 +169,14 @@
                     state.graph.on = true;
                 }
                 QE.app.render();
+                /* A card or tab named in the address now wins over the default graph */
+                QE.router.dataReady();
                 if (state.graph.on) setTimeout(QE.graphLayout.fitView, 1200);
             })
             .catch(() => {
                 state.officialStatus = "error";
                 QE.app.render();
+                QE.router.dataReady();
             });
     }
 

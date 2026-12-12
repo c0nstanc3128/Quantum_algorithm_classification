@@ -57,7 +57,13 @@
         button.setAttribute("aria-pressed", String(show));
     }
 
+    /* Draw the current view, then put it in the address bar (js/router.js) */
     function render() {
+        draw();
+        QE.router.sync();
+    }
+
+    function draw() {
         if (state.editing && !cards().length) state.editing = false;
         if (state.editing) graph.on = false;
         /* Opening a card or the graph from elsewhere (import, graph node…) leaves the page */
@@ -79,11 +85,13 @@
         }
         if (QE.pages.isPage(tab)) {
             QE.pages.show(tab);
+            QE.footer.attach(pane);
             return;
         }
         if (!cards().length) {
             pane.innerHTML = emptyDeckHtml();
             inspector.innerHTML = "";
+            QE.footer.attach(pane);
             return;
         }
         if (tab === "edit") {
@@ -91,6 +99,7 @@
             return;
         }
         pane.innerHTML = QE.browse.render(QE.filters.visibleIndices());
+        QE.footer.attach(pane);
         QE.browse.renderInspector();
         pane.querySelector(".on")?.scrollIntoView?.({ block: "nearest" });
     }
@@ -189,6 +198,8 @@
         if (graph.on) setTimeout(fitView, 1200);
 
         /* Verified collection (and first sandbox copy) from the repository */
+        /* Open the view or card named in the address (#graph, #card/<id>…) */
+        QE.router.start();
         QE.mode.loadOfficial();
     }
 

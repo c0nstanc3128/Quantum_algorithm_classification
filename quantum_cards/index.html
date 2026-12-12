@@ -16,6 +16,11 @@
         <link rel="stylesheet" href="css/community.css">
         <link rel="stylesheet" href="css/references.css">
         <link rel="stylesheet" href="css/mode.css">
+        <link rel="stylesheet" href="css/footer.css">
+        <link rel="stylesheet" href="css/theme-toggle.css">
+
+        <!-- Saved light / dark theme, applied before the first paint (not deferred) -->
+        <script src="js/theme-init.js"></script>
         <link rel="stylesheet" href="css/responsive.css">
 
         <!-- Scripts: executed in this order once the page is parsed (defer) -->
@@ -41,16 +46,21 @@
         <script src="js/pages.js" defer></script>
         <script src="js/community.js" defer></script>
         <script src="js/references.js" defer></script>
+        <script src="js/footer.js" defer></script>
+        <script src="js/router.js" defer></script>
         <script src="js/app.js" defer></script>
     </head>
 
     <body>
         <header>
-            <h1 id="theme" title="Tap to change theme">Quantum cards</h1>
+            <h1>Quantum cards</h1>
             <!-- Data mode: Verified (read-only) or Sandbox (editable), js/mode.js -->
             <button id="mode-badge" class="mode-badge" type="button" aria-haspopup="dialog">Verified</button>
 
             <input id="q" type="search" placeholder="Search all fields in this deck…" aria-label="Search all fields in this deck">
+
+            <!-- Light / dark theme, remembered in this browser (js/theme.js) -->
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
 
             <!-- Small screens: the actions below collapse behind this button -->
             <button
@@ -252,6 +262,57 @@
                 </div>
             </div>
         </template>
+        <!-- Footer (cloned by js/footer.js, shown at the end of Browse and of the pages) -->
+        <template id="tpl-footer">
+            <footer class="site-footer" role="contentinfo">
+                <div class="ft-brand">
+                    <b>Quantum cards</b>
+                    <p>Explore and compare quantum algorithms by their properties and evidence.</p>
+                </div>
+
+                <nav aria-label="Footer navigation">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="#browse">Browse cards</a></li>
+                        <li><a href="#graph">Graph</a></li>
+                        <li><a href="#help">Help</a></li>
+                        <li><a href="#references">References</a></li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Project">
+                    <h2>Project</h2>
+                    <ul>
+                        <li><a data-footer="repo" target="_blank" rel="noopener">Source code (GitHub)</a></li>
+                        <li><a data-footer="data" target="_blank" rel="noopener">Verified data (JSON)</a></li>
+                        <li><a href="https://quantumalgorithmzoo.org" target="_blank" rel="noopener">Quantum Algorithm Zoo</a></li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Get in touch">
+                    <h2>Get in touch</h2>
+                    <ul>
+                        <li><a href="#community">Submit a card or a ticket</a></li>
+                        <li><a data-footer="issue" target="_blank" rel="noopener">Report an issue on GitHub</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2>Legal</h2>
+                    <ul>
+                        <li><a data-footer="license" target="_blank" rel="noopener">MIT License</a></li>
+                        <li>Cards may contain errors: check the sources before citing them.</li>
+                        <li>No account, no tracker: your Sandbox stays in this browser.</li>
+                    </ul>
+                </div>
+
+                <p class="ft-bottom">
+                    <small>&copy; <span data-footer="year">2026</span> c0nstanc3128 · MIT License</small>
+                    <small data-footer="version"></small>
+                </p>
+            </footer>
+        </template>
+
         <!-- Submissions tab (cloned once by js/pages.js, wired by js/community.js) -->
         <template id="tpl-community">
             <div class="page" id="page-community">
@@ -431,7 +492,15 @@
                         <ul>
                             <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd>: previous / next card.</li>
                             <li><kbd>Esc</kbd>: close the filters drawer or the details sheet.</li>
-                            <li>Click the title “Quantum cards” to switch between light, dark and automatic themes.</li>
+                            <li>
+                                The address bar follows the view: share it, or use <b>Copy link</b> in the
+                                Inspector, to open a card directly (<code>#card/&lt;id&gt;</code>) or a tab
+                                (<code>#graph</code>, <code>#help</code>…). Back and Forward switch between tabs.
+                            </li>
+                            <li>
+                                The &#9790; / &#9728; button at the top switches between light and dark themes;
+                                your choice is remembered. Until you choose, the site follows your system setting.
+                            </li>
                         </ul>
                     </details>
                 </div>

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Footer — end of the Browse list and of the pages (js/footer.js)
+   Layout taken from site2: columns that wrap, copyright line across.
+   ========================================================================== */
+
+.site-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 12px 32px;
+    /* Full width of the pane: cancel its padding (16px 20px, see layout.css) */
+    margin: 40px -20px -16px;
+    padding: 18px 20px 12px;
+    background: var(--pn);
+    border-top: 1px solid var(--bd);
+    color: var(--mu);
+    font-size: 13px;
+}
+
+/* Name + short description */
+.site-footer .ft-brand b {
+    display: block;
+    font-size: 16px;
+    color: var(--tx);
+}
+
+.site-footer .ft-brand p {
+    margin: 4px 0 0;
+    max-width: 32ch;
+}
+
+.site-footer h2 {
+    margin: 0 0 6px;
+    padding-bottom: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--tx);
+    border-bottom: 1px solid var(--bd);
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer li {
+    padding: 2px 0;
+}
+
+.site-footer a {
+    color: var(--mu);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: var(--ac);
+    text-decoration: underline;
+}
+
+/* Bottom line: copyright, licence, data version */
+.site-footer .ft-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    justify-content: space-between;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--bd);
+    font-size: 12px;
+}
+
+@media (max-width: 899px) {
+    /* Pane padding is 8px 10px on small screens */
+    .site-footer {
+        margin: 32px -10px -8px;
+        padding: 16px 14px calc(12px + env(safe-area-inset-bottom));
+        gap: 12px 20px;
+    }
+
+    .site-footer .ft-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
