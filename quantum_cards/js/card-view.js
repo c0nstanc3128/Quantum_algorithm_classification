@@ -279,5 +279,5 @@
         }, true);
     }
 
-    QE.cardView = Object.freeze({ tag, provenTag, render, bind });
+    QE.cardView = Object.freeze({ tag, provenTag, external, locatorLinks, render, bind });
 })();

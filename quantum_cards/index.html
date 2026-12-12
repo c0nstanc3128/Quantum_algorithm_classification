@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="css/dialog.css">
         <link rel="stylesheet" href="css/pages.css">
         <link rel="stylesheet" href="css/community.css">
+        <link rel="stylesheet" href="css/references.css">
         <link rel="stylesheet" href="css/mode.css">
         <link rel="stylesheet" href="css/responsive.css">
 
@@ -39,6 +40,7 @@
         <script src="js/graph-panel.js" defer></script>
         <script src="js/pages.js" defer></script>
         <script src="js/community.js" defer></script>
+        <script src="js/references.js" defer></script>
         <script src="js/app.js" defer></script>
     </head>
 
@@ -436,12 +438,36 @@
             </div>
         </template>
 
-        <!-- References tab (cloned by js/pages.js) -->
+        <!-- References tab (cloned by js/pages.js, filled from the cards by js/references.js) -->
         <template id="tpl-references">
             <div class="page" id="page-references">
                 <h2>References</h2>
-                <!-- ToDo: list the sources (papers, surveys, databases) used to build the cards. -->
-                <p class="hint">[ToDo] References to be added.</p>
+                <p class="hint">
+                    Every source cited by the cards: their references, the sources of their regime
+                    classification and their hardware demonstrations. The list follows the cards: adding,
+                    editing or deleting a card updates it.
+                </p>
+
+                <section class="psec" aria-labelledby="ref-general-heading">
+                    <h3 id="ref-general-heading">General sources</h3>
+                    <ul id="ref-general"></ul>
+                </section>
+
+                <section class="psec" aria-labelledby="ref-cards-heading">
+                    <h3 id="ref-cards-heading">Cited by the cards</h3>
+                    <div class="ref-tools">
+                        <input id="ref-q" type="search" autocomplete="off"
+                            placeholder="Search titles, authors, IDs, cards…" aria-label="Search references">
+                        <select id="ref-kind" aria-label="Kind of source"></select>
+                        <select id="ref-sort" aria-label="Sort references">
+                            <option value="title">Title A–Z</option>
+                            <option value="year">Newest first</option>
+                            <option value="cited">Most cited</option>
+                        </select>
+                    </div>
+                    <p id="ref-sum" class="hint" aria-live="polite"></p>
+                    <ul id="ref-list" class="ref-list"></ul>
+                </section>
             </div>
         </template>
     </body>
